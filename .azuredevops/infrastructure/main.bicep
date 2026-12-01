@@ -1,5 +1,6 @@
 param logAnalyticsWorkspaceResourceId string
 param environmentSuffix string
+param applicationInsightsDailyCapGb int
 param customDomainName string
 
 param location string = resourceGroup().location
@@ -8,9 +9,13 @@ param availabilityTestLocationSet 'northAndWestEurope' | 'northEurope'
 
 var productPrefix = 'docs'
 
-module appInsights 'br:crtapiobicep.azurecr.io/application-insights:1.1.0' = {
+module appInsights 'br:crtapiobicep.azurecr.io/application-insights:1.3.0' = {
   params: {
     logAnalyticsWorkspaceResourceId: logAnalyticsWorkspaceResourceId
+    pricingPlanProperties: {
+      cap: applicationInsightsDailyCapGb
+      stopSendNotificationWhenHitCap: false
+    }
     nameSuffix: '${productPrefix}${environmentSuffix}'
     location: location
   }
