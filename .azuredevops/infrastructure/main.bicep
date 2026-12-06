@@ -21,34 +21,21 @@ module appInsights 'br:crtapiobicep.azurecr.io/application-insights:1.3.0' = {
   }
 }
 
+var disabledSmartDetectorConfig = {
+  enabled: false
+  severity: 'Sev3'
+}
+
 module appInsightsSmartDetectionAlerts 'br:crtapiobicep.azurecr.io/smart-detection-alerts:1.0.0' = {
   params: {
-    alertNamePrefix: appInsights.outputs.name
+    alertNamePrefix: '${toUpper(take(productPrefix, 2))}${uniqueString(appInsights.outputs.id)}'
     applicationInsightsName: appInsights.outputs.name
-    failureAnomalies: {
-      enabled: false
-      severity: 'Sev3'
-    }
-    requestPerformanceDegradationConfig: {
-      enabled: false
-      severity: 'Sev3'
-    }
-    dependencyPerformanceDegradationConfig: {
-      enabled: false
-      severity: 'Sev3'
-    }
-    traceSeverityDegradationConfig: {
-      enabled: false
-      severity: 'Sev3'
-    }
-    exceptionVolumeChangedConfig: {
-      enabled: false
-      severity: 'Sev3'
-    }
-    memoryLeakConfig: {
-      enabled: false
-      severity: 'Sev3'
-    }
+    failureAnomalies: disabledSmartDetectorConfig
+    requestPerformanceDegradationConfig: disabledSmartDetectorConfig
+    dependencyPerformanceDegradationConfig: disabledSmartDetectorConfig
+    traceSeverityDegradationConfig: disabledSmartDetectorConfig
+    exceptionVolumeChangedConfig: disabledSmartDetectorConfig
+    memoryLeakConfig: disabledSmartDetectorConfig
   }
 }
 
