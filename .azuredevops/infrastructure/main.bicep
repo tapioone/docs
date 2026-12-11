@@ -6,6 +6,16 @@ param customDomainName string
 param location string = resourceGroup().location
 param availabilityTestFrequencyInSeconds int
 param availabilityTestLocationSet 'northAndWestEurope' | 'northEurope'
+param monthlyBudgetAmount int
+param budgetActionGroupResourceId string
+
+module resourceGroupMonthlyCostBudget 'br:crtapiobicep.azurecr.io/resource-group-monthly-cost-budget:1.0.0' = {
+  params: {
+    alertNamePrefix: toUpper(resourceGroup().name)
+    monthlyBudgetAmount: monthlyBudgetAmount
+    budgetActionGroupResourceId: budgetActionGroupResourceId
+  }
+}
 
 var productPrefix = 'docs'
 
