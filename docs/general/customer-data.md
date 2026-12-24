@@ -20,13 +20,24 @@ To be prepared for that situation we recommend tagging a customers data with the
 }
 ```
 
-> ⚠ **We encourage you to always double check any remaining licenses whenever you receive this event**. The data deletion notification and confirmation is based on the `applicationId`. If your logical application consists of multiple tapio applications, you can receive notifications about required data deletion even though the customer still has licenses for other `applicationIds`. What this means to your application depends on your requirements.
+:::warning
+
+**We encourage you to always double check any remaining licenses whenever you receive this event**.
+The data deletion notification and confirmation is based on the `applicationId`.
+If your logical application consists of multiple tapio applications, you can receive notifications about required data deletion even though the customer still has licenses for other `applicationIds`.
+What this means to your application depends on your requirements.
+
+:::
 
 ## Confirmation by the Application
 
 When your application has deleted the data of a given customer, you can notify tapio. This will be persisted and can be used for traceability even when the application might have deleted its logs. You should not call this endpoint if your application did not actually delete any data.
 
-> POST `https://globaldisco.tapio.one/api/subscriptionDataDeletion/confirmation`
+:::info[Endpoint]
+
+POST `https://globaldisco.tapio.one/api/subscriptionDataDeletion/confirmation`
+
+:::
 
 **Request Body:**
 

@@ -12,7 +12,11 @@ This document aims to explain what user experience should be possible when using
 | Mobile Application (e.g. Xamarin)             | Auth Code + PKCE   | Initial login                                                | 90d without authentication |
 | Daemon/Service Application                    | Client Credentials | -                                                            | -                          |
 
-> 💡 For most applications, "_without authentication_" is equivalent to "_without using the application_".
+:::tip
+
+For most applications, "_without authentication_" is equivalent to "_without using the application_".
+
+:::
 
 1: When using PKCE, refresh tokens can be used to get new tokens for up to 24hrs, after which silent token renewal via iFrames can be used ([MSAL.js documentation](https://github.com/AzureAD/microsoft-authentication-library-for-js/blob/dev/lib/msal-browser/docs/token-lifetimes.md#token-renewal)). This was chosen as a balance between user experience and security. See also "[Security implications of refresh tokens in the browser](https://docs.microsoft.com/en-us/azure/active-directory/develop/reference-third-party-cookies-spas#security-implications-of-refresh-tokens-in-the-browser)".
 
@@ -22,15 +26,19 @@ Whenever a user experiences a redirect or sees a popup, we call this _interactiv
 
 If the user has a valid session, interactive authentication can be avoided by using _silent token renewal_. This will acquire new tokens by using a hidden iFrame (implicit flow) or refresh tokens(PKCE). If you use MSAL.js, the method to use is called `acquireTokenSilent`. MSAL.js handles token caching and expiry internally, you do not check the expiry time of the token yourself.
 
-> 💡 An application can always force the user to explicitly sign in by using the `prompt` parameter.
->
-> ```javascript
-> var request = {
->   scopes: ["user.read"],
->   prompt: "login",
-> };
-> userAgentApplication.loginRedirect(request);
-> ```
+:::tip
+
+An application can always force the user to explicitly sign in by using the `prompt` parameter.
+
+```javascript
+var request = {
+  scopes: ["user.read"],
+  prompt: "login",
+};
+userAgentApplication.loginRedirect(request);
+```
+
+:::
 
 ## About the implicit flow
 
@@ -53,7 +61,11 @@ If you use MSAL.JS, it is recommended to sign out the user after changing their 
 
 Open the developer console and check the network log. Make sure you enable `Preserve Log`. Then take a closer look at the redirect from B2C back to your application. The error is usually part of the redirect response. The most common issues are related to missing reply urls.
 
-> When you use an **invalid redirect url**, the browser will be redirected to a **valid redirect url** with an information about the error.
+:::note
+
+When you use an **invalid redirect url**, the browser will be redirected to a **valid redirect url** with an information about the error.
+
+:::
 
 ```text
 https://localhost:6420/#error=redirect_uri_mismatch&error_description=AADB2C90006%3a+The+redirect+URI+%27http%3a%2f%2flocalhost%3a6421%2f%27+provided+in+the+request+is+not+registered+for+the+client+id+%27a76b9dc0-aa0f-4088-98ed-8e34b07c9c4b%27.%0d%0aCorrelation+ID%3a+01ed07ff-2d46-4e84-bd79-8a06d338422d%0d%0aTimestamp%3a+2020-06-30+15%3a17%3a44Z%0d%0a&state=eyJpZC....
@@ -90,4 +102,10 @@ This means that non-interactive authentication requests will **always fail** whe
 
 The answer to these issues will be to use [PKCE for Single Page Applications](https://docs.microsoft.com/en-us/azure/active-directory/develop/reference-third-party-cookies-spas).
 
-> 💡 Redirect Urls must be explicitly enabled in order to use PKCE. Otherwise CORS requests will be rejected. If you want to try out PKCE, let us know so we can update your application accordingly.
+:::tip
+
+Redirect Urls must be explicitly enabled in order to use PKCE.
+Otherwise CORS requests will be rejected.
+If you want to try out PKCE, let us know so we can update your application accordingly.
+
+:::

@@ -10,7 +10,11 @@ tapio's manufacturer API enables clients to create, update or manage manufacture
 
 If you are also an app developer, you are able to issue licenses for the application you created. As a manufacturer, you can assign your machines to applications for the customer.
 
-> It is also possible to interact with machines that are not tapio-ready through this API.
+:::note
+
+It is also possible to interact with machines that are not tapio-ready through this API.
+
+:::
 
 ## General
 
@@ -18,15 +22,15 @@ To be able to make requests to the manufacturer API, you first need to [register
 **You won't be able to manage machines** which are not machines you created.\
 **Authentication** for Management API is done via Azure AAD. See our [guide on authentication](../general/authentication#non-interactive-authentication) for more details.
 
-> Use `Content-Type: application/json;charset=UTF-8` in your request headers for all requests
+:::note
 
-<!-- -->
+Use `Content-Type: application/json;charset=UTF-8` in your request headers for all requests
 
-> To request a token, use the ResourceId `https://tapiousers.onmicrosoft.com/ManagementApiGateway` otherwise you'll get an unauthorized.
+To request a token, use the ResourceId `https://tapiousers.onmicrosoft.com/ManagementApiGateway` otherwise you'll get an unauthorized.
 
-<!-- -->
+Use the `Authorization: Bearer ey...` header with your token for all requests.
 
-> Use the `Authorization: Bearer ey...` header with your token for all requests.
+:::
 
 ## Overview
 

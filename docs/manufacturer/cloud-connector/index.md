@@ -15,7 +15,11 @@ The installer will ask you to accept our [legal information](#legal-information-
 - [Linux ARM](https://github.com/tapioone/CloudConnector/releases/latest/download/tapio.cloudconnector.linux-arm.tar.gz)
 - [Windows x86](https://github.com/tapioone/CloudConnector/releases/latest/download/Tapio.CloudConnector.Setup.msi)
 
-> Further information how to install the Linux CloudConnector can you find [here](#installation-guide-for-linux)
+:::tip
+
+Further information how to install the Linux CloudConnector can you find [here](#installation-guide-for-linux)
+
+:::
 
 ### System requirements
 
@@ -35,7 +39,11 @@ You will be asked to accept our legal information when installing the CloudConne
 
 [Imprint (en)](https://info.tapio.one/en/imprint-only) / [Imprint (de)](https://info.tapio.one/de/imprint-only)
 
-> Make sure when you run the installation in `quiet` mode that we assume that you have read the information and accepted them.
+:::warning
+
+Make sure when you run the installation in `quiet` mode that we assume that you have read the information and accepted them.
+
+:::
 
 ## How to activate a CloudConnector
 
@@ -44,7 +52,11 @@ In order to connect your device to the tapio ecosystem you need to activate your
 1. Recommended since version 5.1.x: On Windows and Linux, you can use your browser to activate your CloudConnector. Find more information about browser based activation [here](./ui).
 2. Deprecated - only available in older versions: On Windows, you can use the activator application that is installed alongside the tapio CloudConnector. Find more information about the Activator application [here](./activator).
 
-> In any case, you can also use **EasyAdd** if you know the manufacturer serial number of your device.
+:::tip
+
+In any case, you can also use **EasyAdd** if you know the manufacturer serial number of your device.
+
+:::
 
 ## Installation guide for linux
 
@@ -68,7 +80,11 @@ chmod +x install.sh # optional to make sure executable bit is set
 sudo ./install.sh config.json # path to a valid ui config (could be '{}' for using default settings)
 ```
 
-> For quiet installation add `-q` as argument
+:::tip
+
+For quiet installation add `-q` as argument
+
+:::
 
 ### Deinstallation
 
@@ -97,7 +113,11 @@ sudo groupdel tapio
 
 To run the tapio CloudConnector on your machine, you can use the `run.sh` script. This is included in the tar.gz file which you receive from the tapio developer support by E-Mail. Unzip the archive on your machine and follow the step. You can also find those steps in the `readme.md` file which is included in the archive.
 
-> Be aware when you only run the CloudConnector without installing, you also accept our [legal information](#legal-information-of-the-cloudconnector).
+:::warning
+
+Be aware when you only run the CloudConnector without installing, you also accept our [legal information](#legal-information-of-the-cloudconnector).
+
+:::
 
 ```bash
 cp ./TapioCloudConnector.xml Tapio.CloudConnector.Service
@@ -110,9 +130,13 @@ chmod +x run.sh
 
 The tapio CloudConnector has some requirements to the file system about write rights. The CloudConnector is default configured to write logs to the file system. Also it need write permissions in the `data` directory for internal processes. It is possible to run the CloudConnector on an read-only file system, for this you need to configure the given directories with write rights (see below in the table).
 
-> If the system has the configuration stored in a read-only file system path, then the function for uploading a new config will not work.
->
-> You want to provide a configuration with manufacture information which should not be able to change you need to use a split configuration where the `GlobalConfig` is stored in read-only file system (more information [here](./configuration#-global--configuration)).
+:::note
+
+If the system has the configuration stored in a read-only file system path, then the function for uploading a new config will not work.
+
+You want to provide a configuration with manufacture information which should not be able to change you need to use a split configuration where the `GlobalConfig` is stored in read-only file system (more information [here](./configuration#-global--configuration)).
+
+:::
 
 ### Windows
 
@@ -130,7 +154,11 @@ The tapio CloudConnector has some requirements to the file system about write ri
 | /opt/tapio/cloudconnector/data/*    | required          | OPC UA certificates, log files, internal information for processes like file transfer are stored here |
 | /opt/tapio/cloudconnector/data/logs | required          | Logging directory for the CloudConnector                                                              |
 
-> The `../tapio/cloudconnector/data/` has to be persistent excluded the `/log` directory.
+:::note
+
+The `../tapio/cloudconnector/data/` has to be persistent excluded the `/log` directory.
+
+:::
 
 ### Smart Device (Linux)
 
@@ -241,7 +269,11 @@ The following table describes the error codes which can be set by the HealthStat
 | 12         | CloudConnector is not able to send messages to tapio. Check firewall rules and internet connection and not all opc ua connection could established. |
 | 16         | CloudConnector state is not defined. Please check details via the Web UI.                                                                           |
 
-> The important codes are 0 = everything fine (green), 1 = not activated (yellow) > 2 errors (red).
+:::info
+
+The important codes are 0 = everything fine (green), 1 = not activated (yellow) > 2 errors (red).
+
+:::
 
 ## CloudConnector SDK
 

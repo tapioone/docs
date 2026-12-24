@@ -40,7 +40,12 @@ Data is sent via POST in **structured content mode**.
 - [HTTP Protocol Binding](https://github.com/cloudevents/spec/blob/v1.0/http-protocol-binding.md)
 - [Web Hook](https://github.com/cloudevents/spec/blob/v1.0/http-webhook.md)
 
-> ℹ We are currently not performing webhook validation of your HTTP endpoints when they are being set up. You are encouraged to set them up anyways, see webhook spec mentioned above.
+:::info
+
+We are currently not performing webhook validation of your HTTP endpoints when they are being set up.
+You are encouraged to set them up anyways, see webhook spec mentioned above.
+
+:::
 
 Authentication options:
 
@@ -113,11 +118,16 @@ await queueClient.CloseAsync();
 
 # Available CloudEvents
 
-> ⚠
->
-> You might receive CloudEvents that are not (yet) documented on this page. You can consider these _preview_ events which are not supported for production use. Your application should not reject unknown events, they should be treated as successfully processed.
->
-> You might see some additional properties in the payloads you receive. Any undocumented properties may change without prior notice and should be considered unsafe for production use.
+:::warning
+
+You might receive CloudEvents that are not (yet) documented on this page.
+You can consider these _preview_ events which are not supported for production use.
+Your application should not reject unknown events, they should be treated as successfully processed.
+
+You might see some additional properties in the payloads you receive.
+Any undocumented properties may change without prior notice and should be considered unsafe for production use.
+
+:::
 
 ## Full CloudEvent Example 1.0
 
@@ -290,7 +300,11 @@ Fired when something about the service partner relation of a subscription has be
 - The customer number of an existing service partner relation changed
 - A service partner relation has been deleted
 
-> 💡 Note that service partner data can only be consumed via tapio's Global Discovery Service API if the application is configured to retrieve that kind of data.
+:::tip
+
+Note that service partner data can only be consumed via tapio's Global Discovery Service API if the application is configured to retrieve that kind of data.
+
+:::
 
 `one.tapio.selfservice.servicepartner.relation.changed`
 

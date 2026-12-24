@@ -20,11 +20,21 @@ In order to create a license, you first need to obtain the id of the application
 
 Each license is unique per application and machine. Consequently, you cannot issue multiple licenses for the same application to a single machine.
 
-> Although ownership of a license can be bound to a specific machine, the usage for the customer can not. This means the customer is free to assign the license to any machine. To ensure that a certain machine is actually assigned to a specific machine refer to [access assigned machines](./access-assigned-machines).
+:::note
+
+Although ownership of a license can be bound to a specific machine, the usage for the customer can not.
+This means the customer is free to assign the license to any machine.
+To ensure that a certain machine is actually assigned to a specific machine refer to [access assigned machines](./access-assigned-machines).
+
+:::
 
 To create the license use the following route:
 
-> POST `https://api.tapio.one/management/applications/{targetApplicationId}/machines/{tapioMachineId}/license`
+:::info[Endpoint]
+
+POST `https://api.tapio.one/management/applications/{targetApplicationId}/machines/{tapioMachineId}/license`
+
+:::
 
 #### Parameters
 
@@ -62,7 +72,11 @@ To create the license use the following route:
 
 After creating a license, it can be retrieved using the unique combination of applicationId and tapioMachineId.
 
-> GET `https://api.tapio.one/management/applications/{targetApplicationId}/machines/{tapioMachineId}/license`
+:::info[Endpoint]
+
+GET `https://api.tapio.one/management/applications/{targetApplicationId}/machines/{tapioMachineId}/license`
+
+:::
 
 | Property            | Location | Description                                             | Datatype | Required |
 | ------------------- | -------- | ------------------------------------------------------- | -------- | -------- |
@@ -96,7 +110,11 @@ After creating a license, it can be retrieved using the unique combination of ap
 
 Using the route below, it is also possible to retrieve all the licenses that have been issued for a specific application.
 
-> GET `https://api.tapio.one/management/applications/{targetApplicationId}/machines/licenses?continuationToken={continuationToken}`
+:::info[Endpoint]
+
+GET `https://api.tapio.one/management/applications/{targetApplicationId}/machines/licenses?continuationToken={continuationToken}`
+
+:::
 
 | Property            | Location | Description                                                                                  | Datatype | Required |
 | ------------------- | -------- | -------------------------------------------------------------------------------------------- | -------- | -------- |
@@ -137,13 +155,21 @@ The route uses continuation tokens for server-side paging. In order to access th
 
 In the tapio environment there are applications. These applications like MachineBoard can be used in the tapio environment, for example to interact with machines. Therefore, you have to order a license for these applications. Often several licenses of different applications belong together and are called Bundles. This section describes how to manage bundles for a customer. Those licenses can be managed by the partner or can handover to the tapio shop, so the customer can manage them by himself.
 
-> API is asynchronous designed.
+:::note
+
+API is asynchronous designed.
+
+:::
 
 ### Get all bundle definitions
 
 To create a bundle for a customer you first have to retrieve a bundle definition.
 
-> GET `https://api.tapio.one/management/bundleDefinitions?continuationToken=<continuationToken>`
+:::info[Endpoint]
+
+GET `https://api.tapio.one/management/bundleDefinitions?continuationToken=<continuationToken>`
+
+:::
 
 | Property          | Description                                                                  | Datatype | Required |
 | ----------------- | ---------------------------------------------------------------------------- | -------- | -------- |
@@ -187,7 +213,11 @@ To create a bundle for a customer you first have to retrieve a bundle definition
 
 To create a bundle you have to call the route with the following information. Afterwards, you have to call the [Get bundle information](#get-bundle-information) with the returned bundle id to check the provisioning state.
 
-> POST `https://api.tapio.one/management/bundles`
+:::info[Endpoint]
+
+POST `https://api.tapio.one/management/bundles`
+
+:::
 
 **Request body**
 
@@ -208,7 +238,13 @@ To create a bundle you have to call the route with the following information. Af
 }
 ```
 
-> Duplication prevention is implemented via the external id. The external id has to be unique in your context. So you can use this, to avoid creating two times a bundle for a same order.
+:::note
+
+Duplication prevention is implemented via the external id.
+The external id has to be unique in your context.
+So you can use this, to avoid creating two times a bundle for a same order.
+
+:::
 
 #### Response model
 
@@ -227,7 +263,11 @@ To create a bundle you have to call the route with the following information. Af
 
 You can call this route to query all your created bundles.
 
-> GET `https://api.tapio.one/management/bundles​?applicationId=<applicationId>&subscriptionId=<subscriptionId>`
+:::info[Endpoint]
+
+GET `https://api.tapio.one/management/bundles​?applicationId=<applicationId>&subscriptionId=<subscriptionId>`
+
+:::
 
 | Property       | Description                     | Datatype | Required |
 | -------------- | ------------------------------- | -------- | -------- |
@@ -270,7 +310,11 @@ You can call this route to query all your created bundles.
 
 After you created a bundle you can query the bundle and can check the state of this bundle.
 
-> GET `https://api.tapio.one/management/bundles​/{bundleId}?applicationId=<applicationId>&subscriptionId=<subscriptionId>`
+:::info[Endpoint]
+
+GET `https://api.tapio.one/management/bundles​/{bundleId}?applicationId=<applicationId>&subscriptionId=<subscriptionId>`
+
+:::
 
 | Property       | Description                     | Datatype | Required |
 | -------------- | ------------------------------- | -------- | -------- |
@@ -304,15 +348,28 @@ After you created a bundle you can query the bundle and can check the state of t
 }
 ```
 
-> Duplication prevention is implemented via the external id. The external id has to be unique in your context. So you can use this, to avoid creating two times a bundle for a same order.
-> `ProvisioningState` display if the bundle was successful provisioned in the system. This state model get information for long-running background operations. In case the state is `Failed` you have to contact the tapio support [developer@tapio.one](mailto:developer@tapio.one).
-> `BundleState` display the information if this bundle can be used (active) by the customer or it can not be used (paused). No costs are incurred in the paused state.
+:::note
+
+Duplication prevention is implemented via the external id.
+The external id has to be unique in your context.
+So you can use this, to avoid creating two times a bundle for a same order.
+`ProvisioningState` display if the bundle was successful provisioned in the system.
+This state model get information for long-running background operations.
+In case the state is `Failed` you have to contact the tapio support [developer@tapio.one](mailto:developer@tapio.one).
+`BundleState` display the information if this bundle can be used (active) by the customer or it can not be used (paused).
+No costs are incurred in the paused state.
+
+:::
 
 ### Delete bundle
 
 After a bundle was created (bundle exist and provisioning state is `Succeeded`), you also can delete it. Delete of a bundle means all containing licenses are deleted afterwards. This is possible until you called [Handover the bundle to the shop](#handover-a-bundle-to-shop). After a bundle was handed over to shop, you can no longer delete it.
 
-> DELETE `https://api.tapio.one/management/bundles​/{id}?subscriptionId=<subscriptionId>`
+:::info[Endpoint]
+
+DELETE `https://api.tapio.one/management/bundles​/{id}?subscriptionId=<subscriptionId>`
+
+:::
 
 | Property       | Description              | Datatype | Required |
 | -------------- | ------------------------ | -------- | -------- |
@@ -327,7 +384,11 @@ After a bundle was created (bundle exist and provisioning state is `Succeeded`),
 
 After the bundle was created successfully (provisioning state), you can hand it over to the shop. This means the shop is responsible for the billing of the customer as well as bundle durations. The customer can also manage bundles by himself.
 
-> POST `https://api.tapio.one/management/bundles​/{bundleId}​/handovertoshop`
+:::info[Endpoint]
+
+POST `https://api.tapio.one/management/bundles​/{bundleId}​/handovertoshop`
+
+:::
 
 | Property | Description | Datatype | Required |
 | -------- | ----------- | -------- | -------- |
@@ -344,9 +405,17 @@ After the bundle was created successfully (provisioning state), you can hand it 
 }
 ```
 
-> The system do not allow `voucherCode` and `numberOfPeriodsPaid` to be set at the same time. You can only use one of this two options.
-> You as a partner can have you own `voucherCode` to get a specified discount for your bundle. This voucher code has to be setup in the shop. Therfore you have contact tapio [developer@tapio.one](mailto:developer@tapio.one).
-> You can use the `numberOfPeriodsPaid` to construct something like 3 times 1 year of bundle `Edgeband Management Set 'Classic'`. The free times for the customer, are paid by the partner.
+:::note
+
+The system do not allow `voucherCode` and `numberOfPeriodsPaid` to be set at the same time.
+You can only use one of this two options.
+You as a partner can have you own `voucherCode` to get a specified discount for your bundle.
+This voucher code has to be setup in the shop.
+Therfore you have contact tapio [developer@tapio.one](mailto:developer@tapio.one).
+You can use the `numberOfPeriodsPaid` to construct something like 3 times 1 year of bundle `Edgeband Management Set 'Classic'`.
+The free times for the customer, are paid by the partner.
+
+:::
 
 #### Response model
 
@@ -362,7 +431,11 @@ After the handover was successfully called, you have to query the bundle by call
 
 Only works for shop-managed bundles. Gets the current shop expiry date of the bundle. After this period, the bundle will automatically renew. The customer can cancel it in the shop if the bundle is no longer required.
 
-> GET `https://api.tapio.one/management/bundles​/{bundleId}/shopExpiryDate`
+:::info[Endpoint]
+
+GET `https://api.tapio.one/management/bundles​/{bundleId}/shopExpiryDate`
+
+:::
 
 | Property       | Description              | Datatype | Required |
 | -------------- | ------------------------ | -------- | -------- |
@@ -383,7 +456,11 @@ Only works for shop-managed bundles. Gets the current shop expiry date of the bu
 
 After creating a license for an application, the next step is to accept the terms of use of an application on behalf of the customer. Afterwards, it is possible to assign a machine to an application.
 
-> PUT `https://api.tapio.one/management/manufacturer/customerSubscriptions/{subscriptionId}/applications/{applicationId}/termsofuse`
+:::info[Endpoint]
+
+PUT `https://api.tapio.one/management/manufacturer/customerSubscriptions/{subscriptionId}/applications/{applicationId}/termsofuse`
+
+:::
 
 | Property       | Description              | Datatype | Required |
 | -------------- | ------------------------ | -------- | -------- |
@@ -412,7 +489,11 @@ After accepting the terms of use of an application, the last step is to assign t
 
 **Important! In this step the client needs to act as the manufacturer of the machine!**
 
-> PUT `https://api.tapio.one/management/manufacturer/machines/{tapioMachineId}/applicationassignment`
+:::info[Endpoint]
+
+PUT `https://api.tapio.one/management/manufacturer/machines/{tapioMachineId}/applicationassignment`
+
+:::
 
 **Request body**
 
@@ -437,7 +518,11 @@ For a successful assignment, the machine must already exist in the customer subs
 
 At least there is a route to unassign the machine from an application in the customer's subscription.
 
-> DELETE `https://api.tapio.one/management/manufacturer/machines/{tapioMachineId}/applicationassignment`
+:::info[Endpoint]
+
+DELETE `https://api.tapio.one/management/manufacturer/machines/{tapioMachineId}/applicationassignment`
+
+:::
 
 | Property               | Location | Description                                          | Datatype | Required |
 | ---------------------- | -------- | ---------------------------------------------------- | -------- | -------- |

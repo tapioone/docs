@@ -12,11 +12,13 @@ The historic data processing may not contain the most recent data due offline ma
 To be able to make requests to the historic data API, you first need to [register a tapio application](../general/register-tapio-application) and assign machines to the application. **You won't receive data** for machines that are not assigned to your application.  
 **Authentication** for State API is done via Azure AD B2C. See our [guide on authentication](../general/authentication#non-interactive-authentication) for more details.
 
-> NOTE: Use `Content-Type: application/json;charset=UTF-8` in your request headers
+:::note
 
-<!-- -->
+Use `Content-Type: application/json;charset=UTF-8` in your request headers
 
-> Use the ResourceId `https://tapiousers.onmicrosoft.com/CoreApi` for the token request otherwise you get an Unauthorized.
+Use the ResourceId `https://tapiousers.onmicrosoft.com/CoreApi` for the token request otherwise you get an Unauthorized.
+
+:::
 
 ## Read Source Keys
 
@@ -27,11 +29,20 @@ You can retrieve the source keys that occurred in the past for a machine, using 
 
 `GET https://core.tapio.one/api/machines/historic/tmids/{tmid}/items/keys`
 
-> Use the ResourceId `https://tapiousers.onmicrosoft.com/CoreApi` for the token request otherwise you get an Unauthorized.
+:::note
+
+Use the ResourceId `https://tapiousers.onmicrosoft.com/CoreApi` for the token request otherwise you get an Unauthorized.
+
+:::
 
 The `tmid` represents the ID of your tapio machine.
 
-> Each request to the historic data API addresses only one tapio machine. To get data for multiple tapio machines you need to call the API multiple times.
+:::note
+
+Each request to the historic data API addresses only one tapio machine.
+To get data for multiple tapio machines you need to call the API multiple times.
+
+:::
 
 ### Response Model Definition
 
@@ -65,11 +76,13 @@ To do so, we use the `/items` route within the historic data API. Once again, we
 
 `POST https://core.tapio.one/api/machines/historic/tmids/{tmid}/items`
 
-> NOTE: Use `Content-Type: application/json;charset=UTF-8` in your request headers
+:::note
 
-<!-- -->
+Use `Content-Type: application/json;charset=UTF-8` in your request headers
 
-> Use the ResourceId `https://tapiousers.onmicrosoft.com/CoreApi` for the token request otherwise you get an Unauthorized.
+Use the ResourceId `https://tapiousers.onmicrosoft.com/CoreApi` for the token request otherwise you get an Unauthorized.
+
+:::
 
 ### Request Model Definition
 
@@ -100,7 +113,11 @@ Here's an example on how your `JSON` request body can look like:
 
 This request will return the latest value of `Kante!Heizung01.Value`, as well as `State.CurrentStateGroup`, since the limit applies per source key.
 
-> If you pass e.g. `100` as your limit parameter, you might retrieve **80** objects for `State.CurrentStateGroup`, and **100** objects for `Kante!Heizung01.Value`.
+:::note
+
+For example, if you set the limit to `100`, you might retrieve **80** objects for `State.CurrentStateGroup` and **100** objects for `Kante!Heizung01.Value`.
+
+:::
 
 ### Response Model Description
 
@@ -112,7 +129,12 @@ As a response to this query, you will retrieve an array of objects, wrapping the
 | value             | Historic data for the source key                                                                       | [HistoricItemData](./tapio-data-categories#item-data)[] |
 | moreDataAvailable | **true** when there there is more data available than returned. Increase limit or decrease date range. | bool                                                    |
 
-> When there is more data available for your key, you need to increase your limit or change the time span, in order to retrieve all the data. We currently do not support other sorting mechanisms or something like that.
+:::note
+
+When there is more data available for your key, you need to increase your limit or change the time span, in order to retrieve all the data.
+We currently do not support other sorting mechanisms or something like that.
+
+:::
 
 #### HistoricalItemData Model Description
 
@@ -177,11 +199,13 @@ The condition data api allows to receive the state of conditions over a specific
 
 `POST https://core.tapio.one/api/machines/historic/tmids/{tmid}/conditions`
 
-> NOTE: Use `Content-Type: application/json;charset=UTF-8` in your request headers
+:::note
 
-<!-- -->
+Use `Content-Type: application/json;charset=UTF-8` in your request headers
 
-> Use the ResourceId `https://tapiousers.onmicrosoft.com/CoreApi` for the token request otherwise you get an Unauthorized.
+Use the ResourceId `https://tapiousers.onmicrosoft.com/CoreApi` for the token request otherwise you get an Unauthorized.
+
+:::
 
 ### Historic conditions Request Model
 

@@ -6,7 +6,11 @@ This is the section of api which is used by manufacturers. It contains routes wh
 
 By calling the route you can search a customer by your customer number.
 
-> GET `https://api.tapio.one/manufacturer/customerSubscriptions?customerNumber=4711`
+:::info[Endpoint]
+
+GET `https://api.tapio.one/manufacturer/customerSubscriptions?customerNumber=4711`
+
+:::
 
 The following properties can be set via query parameter.
 
@@ -29,7 +33,11 @@ The following properties can be set via query parameter.
 
 By calling the route you can create a new customer in tapio ecosystem.
 
-> POST `https://api.tapio.one/manufacturer/customerSubscriptions`
+:::info[Endpoint]
+
+POST `https://api.tapio.one/manufacturer/customerSubscriptions`
+
+:::
 
 **Request body**
 
@@ -54,9 +62,13 @@ By calling the route you can create a new customer in tapio ecosystem.
 }
 ```
 
-> `timeZone` expected [as windows standard](https://docs.microsoft.com/en-us/windows-hardware/manufacture/desktop/default-time-zones).
+:::note
 
-> `companyVat` gets validated via [VIES](https://ec.europa.eu/taxation_customs/vies/#/vat-validation) for EU countries.
+`timeZone` expected [as windows standard](https://docs.microsoft.com/en-us/windows-hardware/manufacture/desktop/default-time-zones).
+
+`companyVat` gets validated via [VIES](https://ec.europa.eu/taxation_customs/vies/#/vat-validation) for EU countries.
+
+:::
 
 ### Response model
 
@@ -78,7 +90,11 @@ By calling the route you can create a new customer in tapio ecosystem.
 
 ## Get the application settings of a customer
 
-> GET `https://api.tapio.one/manufacturer/customerSubscriptions/{customerSubscriptionId}/applicationSettings`
+:::info[Endpoint]
+
+GET `https://api.tapio.one/manufacturer/customerSubscriptions/{customerSubscriptionId}/applicationSettings`
+
+:::
 
 | Parameter              | Description                        | Datatype     | Mandatory |
 | ---------------------- | ---------------------------------- | ------------ | --------- |
@@ -135,7 +151,11 @@ An example JSON response will then look something like this:
 }
 ```
 
-> If a customer has not set any information, default values will be provided depending on the country specified during registration.
+:::note
+
+If a customer has not set any information, default values will be provided depending on the country specified during registration.
+
+:::
 
 ### Response HTTP status codes
 
@@ -148,7 +168,11 @@ An example JSON response will then look something like this:
 
 ## Send an email to a customer
 
-> POST `https://api.tapio.one/manufacturer/customerSubscriptions/{customerSubscriptionId}/sendMail`
+:::info[Endpoint]
+
+POST `https://api.tapio.one/manufacturer/customerSubscriptions/{customerSubscriptionId}/sendMail`
+
+:::
 
 | Parameter              | Description                        | Datatype     | Mandatory |
 | ---------------------- | ---------------------------------- | ------------ | --------- |
@@ -187,7 +211,11 @@ The email will be sent to the configured contact person of the customer subscrip
 
 The machine will be created in tapio ecosystem and tapioMachineId will be generated.
 
-> POST `https://api.tapio.one/management/manufacturer/machines`
+:::info[Endpoint]
+
+POST `https://api.tapio.one/management/manufacturer/machines`
+
+:::
 
 **Request body**
 
@@ -202,7 +230,14 @@ The machine will be created in tapio ecosystem and tapioMachineId will be genera
 }
 ```
 
-> We recommend a list of device subtypes which should be used for machines with `deviceType` set to `Machine`. You can also set them through `My tapio`. Available subtypes: `Unknown`, `Edge`, `Saw`, `Cnc`, `Sanding`, `Drilling`, `Assembly`, `Storing`, `Stock`, `Shipping`, `PreAssembly`, `Lamination`, `Moulding`, `Packaging`, `Handling`, `LineControl`. `deviceSubType` is still a nullable string.
+:::tip
+
+We recommend a list of device subtypes which should be used for machines with `deviceType` set to `Machine`.
+You can also set them through `My tapio`.
+Available subtypes: `Unknown`, `Edge`, `Saw`, `Cnc`, `Sanding`, `Drilling`, `Assembly`, `Storing`, `Stock`, `Shipping`, `PreAssembly`, `Lamination`, `Moulding`, `Packaging`, `Handling`, `LineControl`.
+`deviceSubType` is still a nullable string.
+
+:::
 
 ### Response model
 
@@ -224,7 +259,11 @@ The machine will be created in tapio ecosystem and tapioMachineId will be genera
 
 ## Get Manufacturer Machine
 
-> GET `https://api.tapio.one/management/manufacturer/machines/{tapioMachineId}`
+:::info[Endpoint]
+
+GET `https://api.tapio.one/management/manufacturer/machines/{tapioMachineId}`
+
+:::
 
 | Property       | Description                          | Datatype |
 | -------------- | ------------------------------------ | -------- |
@@ -255,7 +294,11 @@ The machine will be created in tapio ecosystem and tapioMachineId will be genera
 
 **Important! The machine can be deleted only if it is not onboarded yet!**
 
-> DELETE `https://api.tapio.one/management/manufacturer/machines/{tapioMachineId}`
+:::info[Endpoint]
+
+DELETE `https://api.tapio.one/management/manufacturer/machines/{tapioMachineId}`
+
+:::
 
 | Property       | Description                          | Datatype |
 | -------------- | ------------------------------------ | -------- |
@@ -265,7 +308,11 @@ The machine will be created in tapio ecosystem and tapioMachineId will be genera
 
 To update machine, this route can be used. It uses JsonPatch approach, which allows to update machine properties partially. For more information please follow this [link](https://docs.microsoft.com/en-us/aspnet/core/web-api/jsonpatch?view=aspnetcore-3.1#path-syntax).
 
-> PATCH `https://api.tapio.one/management/manufacturer/machines/{tapioMachineId}`
+:::info[Endpoint]
+
+PATCH `https://api.tapio.one/management/manufacturer/machines/{tapioMachineId}`
+
+:::
 
 | Property       | Description                          | Datatype |
 | -------------- | ------------------------------------ | -------- |
@@ -289,7 +336,11 @@ To check if you can assign a machine to an application. A distinction is made be
 
 For connected machines you have to check if the capabilities array contains `MachineAssignable`. For limited machines you have to check if the array contains the capability `LimitedMachineAssignable`.
 
-> GET `https://api.tapio.one/management/manufacturer/applications/{applicationId}`
+:::info[Endpoint]
+
+GET `https://api.tapio.one/management/manufacturer/applications/{applicationId}`
+
+:::
 
 | Property      | Description               | Datatype     |
 | ------------- | ------------------------- | ------------ |
@@ -305,13 +356,21 @@ For connected machines you have to check if the capabilities array contains `Mac
 }
 ```
 
-> In case the application has no capability this array will be empty.
+:::note
+
+In case the application has no capability this array will be empty.
+
+:::
 
 ## Manufacturer Machine Onboarding
 
 To onboard a machine for a customer we have to use this route:
 
-> PUT `https://api.tapio.one/management/manufacturer/machines/{tapioMachineId}/onboarding`
+:::info[Endpoint]
+
+PUT `https://api.tapio.one/management/manufacturer/machines/{tapioMachineId}/onboarding`
+
+:::
 
 | Property       | Description                              | Datatype |
 | -------------- | ---------------------------------------- | -------- |
@@ -338,7 +397,11 @@ To onboard a machine for a customer we have to use this route:
 
 To change the machines display name for the customer use
 
-> PUT `https://api.tapio.one/management/manufacturer/machines/{tapioMachineId}/renaming`
+:::info[Endpoint]
+
+PUT `https://api.tapio.one/management/manufacturer/machines/{tapioMachineId}/renaming`
+
+:::
 
 | Property       | Description                                  | Datatype |
 | -------------- | -------------------------------------------- | -------- |
@@ -359,7 +422,11 @@ To change the machines display name for the customer use
 
 ## Create CloudConnector
 
-> POST `https://api.tapio.one/management/manufacturer/connectors`
+:::info[Endpoint]
+
+POST `https://api.tapio.one/management/manufacturer/connectors`
+
+:::
 
 **Request body**
 
@@ -385,7 +452,11 @@ CloudConnectorId
 
 **Important! The configuration file will be available only 1h (one hour) after creation of cloud connector, then it will be automatically deleted!**.
 
-> GET `https://api.tapio.one/management/manufacturer/connectors/{cloudConnectorId}/configuration`
+:::info[Endpoint]
+
+GET `https://api.tapio.one/management/manufacturer/connectors/{cloudConnectorId}/configuration`
+
+:::
 
 | Property         | Description                                                    | Datatype |
 | ---------------- | -------------------------------------------------------------- | -------- |
@@ -397,7 +468,11 @@ As a response to this query, you will retrieve cloud connector configuration fil
 
 ## Get CloudConnector by Id
 
-> GET `https://api.tapio.one/management/manufacturer/connectors/{cloudConnectorId}`
+:::info[Endpoint]
+
+GET `https://api.tapio.one/management/manufacturer/connectors/{cloudConnectorId}`
+
+:::
 
 | Property         | Description                                                    | Datatype |
 | ---------------- | -------------------------------------------------------------- | -------- |
@@ -419,7 +494,11 @@ As a response to this query, you will retrieve cloud connector configuration fil
 
 To update machine, this route can be used. It uses JsonPatch approach, which allows to update machine properties partially. For more information please follow this [link](https://docs.microsoft.com/en-us/aspnet/core/web-api/jsonpatch?view=aspnetcore-3.1#path-syntax).
 
-> PATCH `https://api.tapio.one/management/manufacturer/connectors/{cloudConnectorId}`
+:::info[Endpoint]
+
+PATCH `https://api.tapio.one/management/manufacturer/connectors/{cloudConnectorId}`
+
+:::
 
 | Property         | Description                                                    | Datatype |
 | ---------------- | -------------------------------------------------------------- | -------- |
@@ -441,7 +520,11 @@ To update machine, this route can be used. It uses JsonPatch approach, which all
 
 Updates or creates metadata for a specific manufacturer machine and all applications:
 
-> POST `https://api.tapio.one/management/manufacturer/machines/{tapioMachineId}/metadata/global/keys/{key}`
+:::info[Endpoint]
+
+POST `https://api.tapio.one/management/manufacturer/machines/{tapioMachineId}/metadata/global/keys/{key}`
+
+:::
 
 | Property       | Description                                | Datatype |
 | -------------- | ------------------------------------------ | -------- |
@@ -462,7 +545,11 @@ Updates or creates metadata for a specific manufacturer machine and all applicat
 
 Updates or creates metadata for a specific manufacturer machine and specific application:
 
-> POST `https://api.tapio.one/management/manufacturer/machines/{tapioMachineId}/metadata/{applicationId}/keys/{key}`
+:::info[Endpoint]
+
+POST `https://api.tapio.one/management/manufacturer/machines/{tapioMachineId}/metadata/{applicationId}/keys/{key}`
+
+:::
 
 | Property       | Description                                | Datatype |
 | -------------- | ------------------------------------------ | -------- |
@@ -486,7 +573,11 @@ Updates or creates metadata for a specific manufacturer machine and specific app
 
 Retrieving metadata for a specific manufacturer machine and all applications:
 
-> GET `https://api.tapio.one/management/manufacturer/machines/{tapioMachineId}/metadata/global/keys/{key}`
+:::info[Endpoint]
+
+GET `https://api.tapio.one/management/manufacturer/machines/{tapioMachineId}/metadata/global/keys/{key}`
+
+:::
 
 | Property       | Description                                | Datatype |
 | -------------- | ------------------------------------------ | -------- |
@@ -503,7 +594,11 @@ Retrieving metadata for a specific manufacturer machine and all applications:
 
 Retrieving metadata for a specific manufacturer machine and application:
 
-> GET `https://api.tapio.one/management/manufacturer/machines/{tapioMachineId}/metadata/{applicationId}/keys/{key}`
+:::info[Endpoint]
+
+GET `https://api.tapio.one/management/manufacturer/machines/{tapioMachineId}/metadata/{applicationId}/keys/{key}`
+
+:::
 
 | Property       | Description                                | Datatype |
 | -------------- | ------------------------------------------ | -------- |
@@ -523,7 +618,11 @@ Retrieving metadata for a specific manufacturer machine and application:
 
 Retrieving global metadata keys for specific machine:
 
-> GET `https://api.tapio.one/management/manufacturer/machines/{tapioMachineId}/metadata/global/keys`
+:::info[Endpoint]
+
+GET `https://api.tapio.one/management/manufacturer/machines/{tapioMachineId}/metadata/global/keys`
+
+:::
 
 | Property       | Description                          | Datatype |
 | -------------- | ------------------------------------ | -------- |
@@ -546,7 +645,11 @@ Retrieving global metadata keys for specific machine:
 
 Retrieving metadata keys for specific machine and application:
 
-> GET `https://api.tapio.one/management/manufacturer/machines/{tapioMachineId}/metadata/{applicationId}/keys`
+:::info[Endpoint]
+
+GET `https://api.tapio.one/management/manufacturer/machines/{tapioMachineId}/metadata/{applicationId}/keys`
+
+:::
 
 | Property       | Description                          | Datatype |
 | -------------- | ------------------------------------ | -------- |

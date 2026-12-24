@@ -83,7 +83,12 @@ This module supports three different modes to handle the upload of the files in 
 
 This section is needed to define how the cleanup of the directory should be done. This is also carried out when the CloudConnector is not onboarded by a customer (tapio deactivated state) or has no connection to tapio.
 
-> ⚠ If the CloudConnector (Windows or Linux service) is disabled/deactivated, there is no cleanup. Be aware that this can lead to full disks ⚠.
+:::warning
+
+If the CloudConnector (Windows or Linux service) is disabled/deactivated, there is no cleanup.
+Be aware that this can lead to full disks.
+
+:::
 
 | Entry                     | Type    | Description                                                                                                                                                                              |
 | ------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -98,4 +103,8 @@ This section is needed to define how the cleanup of the directory should be done
 | ------------- | ------ | --------------------------------------------------------------------------------------------------- |
 | `Destination` | string | Module Id of a module which uploads the files. **This module must be of type `BatchUploadConfig`.** |
 
-> If the destination is not set correct the module can not upload the files to tapio.
+:::warning
+
+If the destination is not set correct the module can not upload the files to tapio.
+
+:::
