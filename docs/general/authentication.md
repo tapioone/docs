@@ -79,7 +79,11 @@ A successful response will look like this:
 
 To refresh an _Access Token_, you can use the _Refresh Token_ you received when exchanging the _Authorization Code_.
 
-> You will only receive a _Refresh Token_ if your scope included _"offline_access_".
+:::note
+
+You will only receive a _Refresh Token_ if your scope included _"offline_access_".
+
+:::
 
 ```bash
 curl -X POST \

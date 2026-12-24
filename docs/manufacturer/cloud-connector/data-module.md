@@ -57,7 +57,11 @@ Inside the configuration there are the following options:
 
 ** Only one of the Options `ApplicationUri` or `OpcServer` has to be configured.**
 
-> For more Information about OPC UA LDS see [Unified Architecture Part 12: Discovery and Global Services](https://opcfoundation.org/developer-tools/specifications-unified-architecture/part-12-discovery/)
+:::tip
+
+For more Information about OPC UA LDS see [Unified Architecture Part 12: Discovery and Global Services](https://opcfoundation.org/developer-tools/specifications-unified-architecture/part-12-discovery/)
+
+:::
 
 ### `SourceGroup`
 
@@ -136,12 +140,18 @@ The select clauses defines the properties which will be transferred via the [Eve
 - Conditions: The select clauses will be used as additional clauses to the pre-configured select clauses.
 - Events: When no select clauses are configured a default set of the _OPC UA BaseEventType_ properties is used, otherwise only the configured are used
 
-> Note: The `NodeId`-Attribute and a `Time`-Property should be always available
+:::note
 
-<!-- -->
+The `NodeId`-Attribute and a `Time`-Property should be always available
 
-> Note: If a generic event configuration does not filter out conditions/condition refresh and the containing source group does have another condition `SourceEventItem` and the `CyclicUpdateInSec` is enabled, the condition refresh will be send as generic events
-> To avoid this put generic event configuration in a separate source group.
+:::
+
+:::warning
+
+If a generic event configuration does not filter out conditions/condition refresh and the containing source group does have another condition `SourceEventItem` and the `CyclicUpdateInSec` is enabled, the condition refresh will be send as generic events
+To avoid this put generic event configuration in a separate source group.
+
+:::
 
 #### `SourceDataItem`
 

@@ -6,7 +6,11 @@ This is the workflow, which describes, how manufacturers can create machine in t
 
 The entry point of the workflow is the creation of the machine in the manufacturer subscription. The machine will be registered in tapio ecosystem and a tapioMachineId will be generated.
 
-> POST `https://api.tapio.one/management/manufacturer/machines`
+:::info[Endpoint]
+
+POST `https://api.tapio.one/management/manufacturer/machines`
+
+:::
 
 **Request body**
 
@@ -36,7 +40,11 @@ As a response to this query, you will receive the tapioMachineId, which is the u
 
 In this step we create a cloud connector in the tapio ecosystem and configure it with the tapioMachineId from the previous step.
 
-> POST `https://api.tapio.one/management/manufacturer/connectors`
+:::info[Endpoint]
+
+POST `https://api.tapio.one/management/manufacturer/connectors`
+
+:::
 
 **Request body**
 
@@ -64,7 +72,11 @@ As a response to this query, you will retrieve the cloud connector unique identi
 
 In this step we have to download the cloud connector configuration file in xml format. This file has to be uploaded to the device where cloud connector is installed. **Important! The configuration file will be available only for 1h (one hour), then it will be automatically deleted!**.
 
-> GET `https://api.tapio.one/management/manufacturer/connectors/{cloudConnectorId}/configuration`
+:::info[Endpoint]
+
+GET `https://api.tapio.one/management/manufacturer/connectors/{cloudConnectorId}/configuration`
+
+:::
 
 | Property         | Description                                                    | Datatype |
 | ---------------- | -------------------------------------------------------------- | -------- |
@@ -82,7 +94,11 @@ We can provide global metadata, which will be used by all applications or we can
 
 If we want to create global metadata, we have to use this route:
 
-> POST `https://api.tapio.one/management/manufacturer/machines/{tapioMachineId}/metadata/global/keys/{key}`
+:::info[Endpoint]
+
+POST `https://api.tapio.one/management/manufacturer/machines/{tapioMachineId}/metadata/global/keys/{key}`
+
+:::
 
 | Property       | Description                                | Datatype |
 | -------------- | ------------------------------------------ | -------- |
@@ -103,8 +119,18 @@ If we want to create global metadata, we have to use this route:
 
 If we want to create metadata for a specific application, we have to use the route below.
 
-> Note that you need to know the application id, which is provided to you by tapio if you're an application developer. See also: [register a tapio application](../general/register-tapio-application)
-> POST `https://api.tapio.one/management/manufacturer/machines/{tapioMachineId}/metadata/{applicationId}/keys/{key}`
+:::note
+
+Note that you need to know the application id, which is provided to you by tapio if you're an application developer.
+See also: [register a tapio application](../general/register-tapio-application)
+
+:::
+
+:::info[Endpoint]
+
+POST `https://api.tapio.one/management/manufacturer/machines/{tapioMachineId}/metadata/{applicationId}/keys/{key}`
+
+:::
 
 | Property       | Description                                | Datatype |
 | -------------- | ------------------------------------------ | -------- |
@@ -128,7 +154,11 @@ If we want to create metadata for a specific application, we have to use the rou
 
 Then we can onboard machine for a customer. To do that we have to use the route:
 
-> PUT `https://api.tapio.one/management/manufacturer/machines/{tapioMachineId}/onboarding`
+:::info[Endpoint]
+
+PUT `https://api.tapio.one/management/manufacturer/machines/{tapioMachineId}/onboarding`
+
+:::
 
 | Property       | Description                              | Datatype |
 | -------------- | ---------------------------------------- | -------- |
@@ -149,13 +179,21 @@ Then we can onboard machine for a customer. To do that we have to use the route:
 
 200 - Ok. If machine is already onboarded.
 
-> If you're a manufacturer and your customers have already onboarded machines in tapio, you can infer the customer subscription ids using the [reporting route](./reporting-workflow)
+:::note
+
+If you're a manufacturer and your customers have already onboarded machines in tapio, you can infer the customer subscription ids using the [reporting route](./reporting-workflow)
+
+:::
 
 ## Rename a Machine on behalf of the customer
 
 It is also possible to change the name of the onboarded machine in the customer subscription retroactively. To do that we have to use the route:
 
-> PUT `https://api.tapio.one/management/manufacturer/machines/{tapioMachineId}/renaming`
+:::info[Endpoint]
+
+PUT `https://api.tapio.one/management/manufacturer/machines/{tapioMachineId}/renaming`
+
+:::
 
 | Property       | Description                                  | Datatype |
 | -------------- | -------------------------------------------- | -------- |
@@ -180,7 +218,11 @@ Then we can offboard machine for a customer. To do that we have to use the route
 
 **Important! This is only possible if the machine is not assigne to any application!**
 
-> DELETE `https://api.tapio.one/management/manufacturer/machines/{tapioMachineId}/onboarding`
+:::info[Endpoint]
+
+DELETE `https://api.tapio.one/management/manufacturer/machines/{tapioMachineId}/onboarding`
+
+:::
 
 | Property               | Description                                         | Datatype |
 | ---------------------- | --------------------------------------------------- | -------- |

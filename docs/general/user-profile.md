@@ -6,7 +6,11 @@ sidebar_label: User-Profile
 
 After a user has successfully logged in, we first need to check that the logged in user has a valid license for our app. Then we can get further information about the scope a user is allowed to see, e. g. which machines are accessible by this user. To retrieve this information we use the `tapio Global Discovery Service`. This service is the pivotal point when it comes to relationships between machines, applications, users and their permissions. [My tapio][my-tapio] also uses this service very extensively.
 
-> This route is rate limited based on client id.
+:::note
+
+This route is rate limited based on client id.
+
+:::
 
 If your application makes too many requests, HTTP status code `429` is returned. A `Retry-After` header is included in this response which indicates how long to wait before making the next request. [HTTP 429 standard](https://datatracker.ietf.org/doc/html/rfc6585#section-4) is followed.
 

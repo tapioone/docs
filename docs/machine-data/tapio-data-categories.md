@@ -37,7 +37,11 @@ An example of the `JSON`-Container format:
 }
 ```
 
-> NOTE: All the JSON properties are using a short name format to reduce the size of the messages due technical limitations of Azure Event Hub & Azure IoT Hub
+:::note
+
+All the JSON properties are using a short name format to reduce the size of the messages due technical limitations of Azure Event Hub & Azure IoT Hub
+
+:::
 
 | Property | Description                                             |
 | -------- | ------------------------------------------------------- |
@@ -56,7 +60,11 @@ An example of the `JSON`-Container format:
 
 ### Item Data
 
-> Used Message Type: `"msgt": "itd"`
+:::info
+
+Used Message Type: `"msgt": "itd"`
+
+:::
 
 An example message payload for an **it**em **d**ata message:
 
@@ -98,7 +106,11 @@ For the field `vt` the following **string** values are valid (`"vt":"<type>"`)
 
 ### Condition
 
-> Used Message Type: `"msgt": "cond"`
+:::info
+
+Used Message Type: `"msgt": "cond"`
+
+:::
 
 A condition state update, will be send by CloudConnector when a condition occurs or disappears.
 
@@ -147,7 +159,11 @@ A condition state update, will be send by CloudConnector when a condition occurs
 
 ### Condition Refresh
 
-> Used Message Types: `"msgt": "conds"` and `"msgt": "conde"`
+:::info
+
+Used Message Types: `"msgt": "conds"` and `"msgt": "conde"`
+
+:::
 
 The condition refresh is a regularly update of the condition state of an OPC UA server node, it is used to make sure the current state representation inside tapio is correct, e.g. when a condition inactive update got lost because of technical issues like an unstable internet connection it would be still considered as active. To keep a consistent state of the active conditions the CloudConnector regularly sends a snapshot of all active conditions to clean up orphaned condition states.
 
@@ -173,7 +189,11 @@ Both messages (`conds`, `conde`) are using the following format:
 
 ### Event Data
 
-> Used Message Types: `"msgt": "evd"`
+:::info
+
+Used Message Types: `"msgt": "evd"`
+
+:::
 
 Example:
 
@@ -206,7 +226,11 @@ Model:
 
 ### Offline Message
 
-> Used Message Type: `"msgt": "gooffline"`
+:::info
+
+Used Message Type: `"msgt": "gooffline"`
+
+:::
 
 A message without payload, will be sent by CloudConnector on shutdown or is sent by the tapio system when no message has been received for two minutes.
 
@@ -249,7 +273,11 @@ The zip contains multiple batch json files with the following file name schema:
 <Date>_<Timestamp>_<BatchId>.json
 ```
 
-> NOTE: the file name schema is not fixed and can change
+:::note
+
+The file name schema is not fixed and can change.
+
+:::
 
 Each of this json files have the following `JSON` schema:
 

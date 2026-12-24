@@ -44,7 +44,12 @@ Procedure to update a configuration file:
 3. Click on upload to transfer the configuration to the CloudConnector
 4. Click on restart CloudConnector to use the new configuration
 
-> Note: When uploading an invalid configuration file, the CloudConnector will revert back to the previous configuration. A configuration file is considered invalid, when the CloudConnector cannot start using it, e.g. if it contains syntax errors (which means it is an invalid XML file or contains invalid configuration options), but does not consider misconfigurations like using unavailable OPC UA servers.
+:::note
+
+When uploading an invalid configuration file, the CloudConnector will revert back to the previous configuration.
+A configuration file is considered invalid, when the CloudConnector cannot start using it, e.g. if it contains syntax errors (which means it is an invalid XML file or contains invalid configuration options), but does not consider misconfigurations like using unavailable OPC UA servers.
+
+:::
 
 Possible errors when downloading a configuration file:
 
@@ -76,8 +81,12 @@ A single configuration CloudConnector can be changed to a split configuration by
 
 The default settings of the ui can be overwritten with a custom appsettings.json file
 
-> By default the path for windows is: `C:\ProgramData\tapio\CloudConnectorUI\appsettings.json`.
-> For Linux it is `/opt/tapio/cloudconnectorui/config/appsettings.json`.
+:::note
+
+By default the path for windows is: `C:\ProgramData\tapio\CloudConnectorUI\appsettings.json`.
+For Linux it is `/opt/tapio/cloudconnectorui/config/appsettings.json`.
+
+:::
 
 To use a direct connection to the CloudConnector instead of the OPC UA Local Discovery Service it could be configured like this:
 
@@ -159,7 +168,11 @@ Examples for **`LogFileSize`**:
 | `10M`            | 10 Megabyte = 10240 Kilobyte               |
 | `1G`             | 1 Gigabyte = 1024 Megabyte                 |
 
-> Note: Any change inside the binary folder may be overwritten by auto updates
+:::warning
+
+Any change inside the binary folder may be overwritten by auto updates
+
+:::
 
 ## Troubleshooting
 

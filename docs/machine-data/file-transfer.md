@@ -15,7 +15,11 @@ To be able to make requests to the Core TapioCore Web API, you first need to [co
 **Authentication** in TapioCore Web API is done via Azure AD B2C. See our [guide on authentication](../general/authentication#non-interactive-authentication) for more details.
 Also **do not modify** files inside `{dataDirectory}/persistentStorage/`.
 
-> The `persistentStorage`-directory is used internally to persist the state of file transfers during critical phases.
+:::note
+
+The `persistentStorage`-directory is used internally to persist the state of file transfers during critical phases.
+
+:::
 
 ## CloudConnector Configuration
 
@@ -47,11 +51,14 @@ Add a module configuration section to your XML configuration file:
 </Module>
 ```
 
-> Note: Either set the `ApplicationUri` tag to connect via local discovery service **or** set the `OpcServer` tag to establish a direct connection. Additionally you can use a remote discovery service using the `RemoteLds` tag.
+:::note
 
-<!-- -->
+Either set the `ApplicationUri` tag to connect via local discovery service **or** set the `OpcServer` tag to establish a direct connection.
+Additionally you can use a remote discovery service using the `RemoteLds` tag.
 
-> Note: If you want to send files to multiple OPC UA servers you have to configure multiple file transfer modules.
+If you want to send files to multiple OPC UA servers you have to configure multiple file transfer modules.
+
+:::
 
 ### File transfer module configuration model
 
@@ -65,7 +72,11 @@ Add a module configuration section to your XML configuration file:
 | `Authentication`      |   -    | [Authentication configuration.](../manufacturer/cloud-connector/configuration#authentication)                                                                                                 |
 | `Downloads`           |   -    | List of [Download](#download-configuration-model) items.                                                                                                                                      |
 
-> Note: If you want to connect using an `ApplicationUri` the XML tag `OpcServer` has to be empty.
+:::note
+
+If you want to connect using an `ApplicationUri` the XML tag `OpcServer` has to be empty.
+
+:::
 
 #### Download configuration model
 
@@ -78,7 +89,11 @@ Add a module configuration section to your XML configuration file:
 
 Downloading a file is done asynchronously. You need to enqueue a download request, which returns a correlation id. You can then use this correlation id to query the status of the download and wait for it to finish.
 
-> Use the ResourceId `https://tapiousers.onmicrosoft.com/CoreApi` for the token request otherwise you get an Unauthorized.
+:::note
+
+Use the ResourceId `https://tapiousers.onmicrosoft.com/CoreApi` for the token request otherwise you get an Unauthorized.
+
+:::
 
 ### Enqueue a Request
 
@@ -88,8 +103,12 @@ This call will return an http response with return code `202` if the request was
 
 `POST https://core.tapio.one/api/machines/<tmid>/downloads/`
 
-> Use `Content-Type: application/json;charset=UTF-8` in your request headers
-> Use the ResourceId `https://tapiousers.onmicrosoft.com/CoreApi` for the token request otherwise you get an Unauthorized.
+:::note
+
+Use `Content-Type: application/json;charset=UTF-8` in your request headers.
+Use the ResourceId `https://tapiousers.onmicrosoft.com/CoreApi` for the token request otherwise you get an Unauthorized.
+
+:::
 
 ### Request
 
@@ -151,7 +170,12 @@ This call will return an http response with return code `202` if the request was
 You can override the default response timeout for scheduling jobs and the connection timeout for each command.  
 The timeouts can be set independently. If no timeouts are set, the default values are used.
 
-> Be aware, that the connection timeout needs to be smaller than the response timeout. Also both values need to be set in a time range from 00:00:05 - 00:05:00
+:::warning
+
+Be aware, that the connection timeout needs to be smaller than the response timeout.
+Also both values need to be set in a time range from 00:00:05 - 00:05:00
+
+:::
 
 ##### Response-Object
 
@@ -163,7 +187,11 @@ The timeouts can be set independently. If no timeouts are set, the default value
 
 `GET https://core.tapio.one/api/machines/<tmid>/downloads/<correlationId>`
 
-> Use the ResourceId `https://tapiousers.onmicrosoft.com/CoreApi` for the token request otherwise you get an Unauthorized.
+:::note
+
+Use the ResourceId `https://tapiousers.onmicrosoft.com/CoreApi` for the token request otherwise you get an Unauthorized.
+
+:::
 
 #### Query State Response
 

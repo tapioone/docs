@@ -4,7 +4,11 @@ As an application developer you can query whether a specific machine is assigned
 
 ## Accessing Machines
 
-> GET `https://api.tapio.one/management/application/machines?tmid={tapioMachineId}`
+:::info[Endpoint]
+
+GET `https://api.tapio.one/management/application/machines?tmid={tapioMachineId}`
+
+:::
 
 The following properties can be set via query parameter.
 
