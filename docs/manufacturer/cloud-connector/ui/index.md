@@ -19,7 +19,7 @@ your screen will look like this:
 
 ![Active](../../../../static/img/docs/not-activated.png)
 
-Clicking the ```Activate now``` button will open up a new page
+Clicking the `Activate now` button will open up a new page
 that guides you through the activation process.
 
 ## Expert View
@@ -66,7 +66,7 @@ A single configuration CloudConnector can be changed to a split configuration by
 1. Configure a global configuration to contain the the `source`-property as described in [Distributed Configuration](../configuration#distributed-configuration)
 2. Upload the global configuration and restart the CloudConnector
    - To keep the CloudConnector functional keep the section contents
-   Configure the configuration files for the different configuration sections
+     Configure the configuration files for the different configuration sections
 3. Upload the required configuration sections
 4. Restart the CloudConnector
 5. Remove the content of the sections in the global configuration which are now loaded from the `source`-attribute location.
@@ -101,7 +101,7 @@ It is crucial that the parameter value from the **appsettings.json** is matching
 | %PROGRAMDATA%\tapio\CloudConnectorUi\      | appsettings.json        | DiaOpcUaConcreteName | opc.tcp://localhost:4433/CloudConnectorDiagnostic/ |
 | %PROGRAMDATA%\tapio\CloudConnector\config\ | TapioCloudconnector.xml | OpcUaServerUrl       | opc.tcp://localhost:4433/CloudConnectorDiagnostic/ |
 |                                            |                         |                      |                                                    |
-  
+
 ### Linux
 
 | Path                              | File                    | Parameter            | Value                                              |
@@ -110,10 +110,10 @@ It is crucial that the parameter value from the **appsettings.json** is matching
 | opt/tapio/cloudconnector/config   | TapioCloudconnector.xml | OpcUaServerUrl       | opc.tcp://localhost:4433/CloudConnectorDiagnostic/ |
 |                                   |                         |                      |                                                    |
 
-The value of the parameter *OpcUaServerUrl* in the **TapioCloudconnector.xml** header area should look like the following.
+The value of the parameter _OpcUaServerUrl_ in the **TapioCloudconnector.xml** header area should look like the following.
 If the entry is missing you can copy that line form the example here and place it into the file on the machine. If the
-parameter is not present in the  **TapioCloudconnector.xml** the CloudConnector will try to resolve *CloudConnectorDiagnostic* by
-the OPC UA Local Discovery Service.  
+parameter is not present in the **TapioCloudconnector.xml** the CloudConnector will try to resolve _CloudConnectorDiagnostic_ by
+the OPC UA Local Discovery Service.
 
 Excerpt of TapioCloudConnector.xml:
 
@@ -144,20 +144,20 @@ To configure the log file size and the log file count add the following entries:
 }
 ```
 
-| Property       | Description                                                                                                                                                                   |
-| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `LogFileCount` | The count of log files to use, at least 1, default 10.                                                                                                                        |
-| `LogFileSize`  | The max size per log file, min `4K` (4 KiB)  , default `10M` (10 MiB), format `{number}{unit}`, allowed units:  `K` - KiB, `M` - MiB, `G` - GiB. See below for more examples. |
+| Property       | Description                                                                                                                                                                 |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `LogFileCount` | The count of log files to use, at least 1, default 10.                                                                                                                      |
+| `LogFileSize`  | The max size per log file, min `4K` (4 KiB) , default `10M` (10 MiB), format `{number}{unit}`, allowed units: `K` - KiB, `M` - MiB, `G` - GiB. See below for more examples. |
 
 Examples for **`LogFileSize`**:
 
-| Value            | Description                                  |
-| ---------------- | -------------------------------------------- |
-| `{number}{unit}` |                                              |
-| `4K`             | 4 Kilobyte = 4096 Byte                       |
+| Value            | Description                                |
+| ---------------- | ------------------------------------------ |
+| `{number}{unit}` |                                            |
+| `4K`             | 4 Kilobyte = 4096 Byte                     |
 | `1M`             | 1 Megabyte = 1024 Kilobyte = 1048576 Bytes |
 | `10M`            | 10 Megabyte = 10240 Kilobyte               |
-| `1G`             | 1 Gigabyte = 1024 Megabyte                   |
+| `1G`             | 1 Gigabyte = 1024 Megabyte                 |
 
 > Note: Any change inside the binary folder may be overwritten by auto updates
 
@@ -167,7 +167,7 @@ Examples for **`LogFileSize`**:
 
 1. Make sure you are using the correct name or IP address together
    with the correct port. The default port is 5555, in any other
-   case you find the bound port in the ```appsettings.json```
+   case you find the bound port in the `appsettings.json`
    file of your UI folder.
 2. Make sure the UI service is actually running on the target machine.
 
@@ -175,11 +175,11 @@ Examples for **`LogFileSize`**:
 
 1. Make sure the CloudConnector service is actually running
 2. Make sure the UI service can connect to the CloudConnector service.
-    - The UI service requires an OPC UA connection to the
-      CloudConnector service. Make sure the ```DiaOpcUaLdsName```
-      or ```DiaOpcUaConcreteName``` configuration in your UI
-      ```appsettings.json``` matches the
-      [configuration](../configuration#global-configuration) of your
-      CloudConnector
-    - In case these services run on different machines, make sure network
-      connectivity is given
+   - The UI service requires an OPC UA connection to the
+     CloudConnector service. Make sure the `DiaOpcUaLdsName`
+     or `DiaOpcUaConcreteName` configuration in your UI
+     `appsettings.json` matches the
+     [configuration](../configuration#global-configuration) of your
+     CloudConnector
+   - In case these services run on different machines, make sure network
+     connectivity is given

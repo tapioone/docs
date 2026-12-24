@@ -48,7 +48,9 @@ Add a module configuration section to your XML configuration file:
 ```
 
 > Note: Either set the `ApplicationUri` tag to connect via local discovery service **or** set the `OpcServer` tag to establish a direct connection. Additionally you can use a remote discovery service using the `RemoteLds` tag.
+
 <!-- -->
+
 > Note: If you want to send files to multiple OPC UA servers you have to configure multiple file transfer modules.
 
 ### File transfer module configuration model
@@ -60,16 +62,16 @@ Add a module configuration section to your XML configuration file:
 | `OpcServer`           | string | OPC UA server address to connect directly.                                                                                                                                                    |
 | `RemoteLds`           | string | OPC UA server address to connect using a remote discovery service.                                                                                                                            |
 | `OpcUaMaxConnectTime` | string | Maximum time span the OPC UA client takes to try to establish a connection. Formatted like a [C# TimeSpan](https://docs.microsoft.com/en-us/dotnet/api/system.timespan?view=netstandard-2.0). |
-| `Authentication`      |   -    | [Authentication configuration.](../manufacturer/cloud-connector/configuration#authentication)                                                                                                  |
+| `Authentication`      |   -    | [Authentication configuration.](../manufacturer/cloud-connector/configuration#authentication)                                                                                                 |
 | `Downloads`           |   -    | List of [Download](#download-configuration-model) items.                                                                                                                                      |
 
 > Note: If you want to connect using an `ApplicationUri` the XML tag `OpcServer` has to be empty.
 
 #### Download configuration model
 
-| Property |  Type  | Description                                                                                                                                                               |
-| -------- | :----: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Id`     | string | Unique identifier of the download.                                                                                                                                        |
+| Property |  Type  | Description                                                                                                                                                                |
+| -------- | :----: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Id`     | string | Unique identifier of the download.                                                                                                                                         |
 | `NodeId` | string | The `NodeId` of the `TemporaryFileTransferType`-node on the destination OPC UA server. [Supported formats](../manufacturer/cloud-connector/configuration#node-identifier). |
 
 ## WebAPI Interaction
@@ -98,16 +100,14 @@ This call will return an http response with return code `202` if the request was
   "downloadUrl": "https://url-to-file-download_incl-sas-token",
   "ttl": "P2D",
   "commandType": "TemporaryFileTransferType.GenerateFileForWrite",
-  "inArguments":
-  {
-    "generateOptions":
-    {
+  "inArguments": {
+    "generateOptions": {
       "valueType": "string",
       "value": "- user specific data - will be passed into the argument -"
     }
   },
-  "responseTimeOut" : "00:00:30",
-  "connectionTimeOut" : "00:00:30"
+  "responseTimeOut": "00:00:30",
+  "connectionTimeOut": "00:00:30"
 }
 ```
 
@@ -142,7 +142,7 @@ This call will return an http response with return code `202` if the request was
 
 ```json
 {
-    "correlationId": "d4c45c5f-a234-40e8-b82e-81b4869b6caa"
+  "correlationId": "d4c45c5f-a234-40e8-b82e-81b4869b6caa"
 }
 ```
 
@@ -150,6 +150,7 @@ This call will return an http response with return code `202` if the request was
 
 You can override the default response timeout for scheduling jobs and the connection timeout for each command.  
 The timeouts can be set independently. If no timeouts are set, the default values are used.
+
 > Be aware, that the connection timeout needs to be smaller than the response timeout. Also both values need to be set in a time range from 00:00:05 - 00:05:00
 
 ##### Response-Object
@@ -168,10 +169,10 @@ The timeouts can be set independently. If no timeouts are set, the default value
 
 ```json
 {
-    "enqueueDate": "2019-01-01T13:00:00Z",
-    "status": "Ok",
-    "statusDescription": "",
-    "lastUpdateDate": "2019-01-01T13:05:00Z"
+  "enqueueDate": "2019-01-01T13:00:00Z",
+  "status": "Ok",
+  "statusDescription": "",
+  "lastUpdateDate": "2019-01-01T13:05:00Z"
 }
 ```
 
@@ -237,7 +238,7 @@ An http response with return code `401` (unauthorized) and appropriate message i
 - If you do not send authorization header in request or can't be parsed.
 - If the header is past it's expiration date.
 
-If you have any further questions regarding our  Core Web API, don't hesitate to contact [developer@tapio.one](mailto:developer@tapio.one?Subject=Question%20About%20Download%20File)
+If you have any further questions regarding our Core Web API, don't hesitate to contact [developer@tapio.one](mailto:developer@tapio.one?Subject=Question%20About%20Download%20File)
 
 ## OPC UA Server Implementation Hints
 
@@ -246,4 +247,3 @@ We implemented OPC UA interaction according to the [official OPC UA specificatio
 Therefore we expect that calling the `GenerateFileForWrite()` method on a `TemporaryFileTransferType` node returns a fully implemented `FileType` node (as specified in the OPC UA Specification - [Part 5](https://opcfoundation.org/developer-tools/specifications-unified-architecture/part-5-information-model/), Annex C).
 
 You might have to extend existing OPC UA implementations in order to be able to support file transfer due to not being able to set a file handle on vanilla `FileType` nodes manually.
-

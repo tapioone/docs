@@ -6,6 +6,8 @@
     "docusaurus": "docusaurus",
     "start": "docusaurus start",
     "build": "docusaurus build",
+    "format": "oxfmt --write \"**/*.{md,mdx}\"",
+    "format:check": "oxfmt --check \"**/*.{md,mdx}\"",
     "clear": "docusaurus clear",
     "serve": "docusaurus serve",
     "write-heading-ids": "docusaurus write-heading-ids",
@@ -38,5 +40,8 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
+  },
+  "devDependencies": {
+    "oxfmt": "0.84.0"
   }
 }

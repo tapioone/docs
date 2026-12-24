@@ -75,13 +75,13 @@ A `SourceGroup` represents a OPC UA Client Subscription
 
 With the `SourceEventItem` two kind of events can be configured:
 
-- The basic variant provides the *Condition*-Types, so events which have a *Retain*-Property are persistent.
-- The second variant are the pure *Event*-Types, which will be just reported on occurrence (on report) and are not persistent.
+- The basic variant provides the _Condition_-Types, so events which have a _Retain_-Property are persistent.
+- The second variant are the pure _Event_-Types, which will be just reported on occurrence (on report) and are not persistent.
 
 ##### Condition Type
 
 The basic condition type to produces the [condition messages](../../machine-data/tapio-data-categories#condition).
-Conditions are *persistent events* and can send regularly status updates via the condition refresh handling.
+Conditions are _persistent events_ and can send regularly status updates via the condition refresh handling.
 
 ```xml
 <SourceItem xsi:type="SourceEventItem">
@@ -94,7 +94,7 @@ Conditions are *persistent events* and can send regularly status updates via the
 | Entry              | Type                   | Description                                                                                                                  |
 | ------------------ | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
 | `NodeId`           | object                 | The node id to listen for events, see [supported formats](./configuration#node-identifier).                                  |
-| `Provider`         | string                 | Defines the provider grouping for received conditions, it is used as *Key* for condition refresh                             |
+| `Provider`         | string                 | Defines the provider grouping for received conditions, it is used as _Key_ for condition refresh                             |
 | `SelectClauses`    | list of `SelectClause` | Optional, will be added as additional values, besides the pre-configured properties, see description of `SelectClause` below |
 | `UseConditionData` | bool                   | Disable the default condition type handling and use the event type handling; default is `true` (Condition Handling)          |
 
@@ -134,10 +134,12 @@ When `eventTypeId` is configured then also `browsePath` or `attribute` has to be
 The select clauses defines the properties which will be transferred via the [EventData `vls`-property](../../machine-data/tapio-data-categories#event-data) or [ConditionData `vls`-property](../../machine-data/tapio-data-categories#condition) to the tapio system (based on `UseConditionData` property).
 
 - Conditions: The select clauses will be used as additional clauses to the pre-configured select clauses.
-- Events: When no select clauses are configured a default set of the *OPC UA BaseEventType* properties is used, otherwise only the configured are used
+- Events: When no select clauses are configured a default set of the _OPC UA BaseEventType_ properties is used, otherwise only the configured are used
 
 > Note: The `NodeId`-Attribute and a `Time`-Property should be always available
+
 <!-- -->
+
 > Note: If a generic event configuration does not filter out conditions/condition refresh and the containing source group does have another condition `SourceEventItem` and the `CyclicUpdateInSec` is enabled, the condition refresh will be send as generic events
 > To avoid this put generic event configuration in a separate source group.
 
@@ -170,4 +172,3 @@ The select clauses defines the properties which will be transferred via the [Eve
 
 The targets configuration section defines the destinations of the received data from the OPC UA source group.
 It is possible to have multiple Destination*-Modules, like Batch Aggregation or Azure IoT Hub. Batch Aggregation is used for long cycle or for size based transfers, while Azure IoT Hub is used for real time streaming.
-

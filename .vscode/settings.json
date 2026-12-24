@@ -1,4 +1,8 @@
 {
+    "[markdown][mdx]": {
+        "editor.defaultFormatter": "oxc.oxc-vscode",
+        "editor.formatOnSave": true
+    },
     "cSpell.words": [
         "runtimes",
         "tapio"

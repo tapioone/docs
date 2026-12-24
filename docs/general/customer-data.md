@@ -15,8 +15,8 @@ To be prepared for that situation we recommend tagging a customers data with the
 
 ```json
 {
-    "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19",
-    "applicationId": "9d311e9d-b8ff-491a-b558-cbe7293ee936"
+  "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19",
+  "applicationId": "9d311e9d-b8ff-491a-b558-cbe7293ee936"
 }
 ```
 
@@ -32,8 +32,8 @@ When your application has deleted the data of a given customer, you can notify t
 
 ```json
 {
-    "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19",
-    "applicationId": "9d311e9d-b8ff-491a-b558-cbe7293ee936"
+  "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19",
+  "applicationId": "9d311e9d-b8ff-491a-b558-cbe7293ee936"
 }
 ```
 
@@ -46,4 +46,3 @@ The `applicationId` parameter can be omitted if the caller is only associated wi
 | 200         | The request has succeeded (OK).                                                         |
 | 400         | Invalid request. Most likely if the `applicationId` was omitted but is actually needed. |
 | 401         | The client must authenticate itself to get the requested response (Unauthorized).       |
-

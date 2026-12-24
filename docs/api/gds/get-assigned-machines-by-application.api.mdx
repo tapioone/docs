@@ -24,49 +24,29 @@ import Translate from "@docusaurus/Translate";
   as={"h1"}
   className={"openapi__heading"}
   children={"Get machine assignments for one application."}
->
-</Heading>
+></Heading>
 
 <MethodEndpoint
   method={"get"}
   path={"/api/application/{applicationId}/machines"}
   context={"endpoint"}
->
-  
-</MethodEndpoint>
-
-
+></MethodEndpoint>
 
 Lists Active and Limited machine assignments for the selected SELF application owned by the
 authenticated client. The limit counts machines, not subscription groups. Merge groups with
 the same subscription ID while traversing pages. Continuation tokens are opaque and valid only
 for the same caller and application. Results are live reads, not a snapshot.
 
-<Heading
-  id={"request"}
-  as={"h2"}
-  className={"openapi-tabs__heading"}
->
+<Heading id={"request"} as={"h2"} className={"openapi-tabs__heading"}>
   <Translate id="theme.openapi.request.title">Request</Translate>
 </Heading>
 
 <ParamsDetails
   {...require("./get-assigned-machines-by-application.ParamsDetails.json")}
->
-  
-</ParamsDetails>
+></ParamsDetails>
 
 <RequestSchema
   {...require("./get-assigned-machines-by-application.RequestSchema.json")}
->
-  
-</RequestSchema>
+></RequestSchema>
 
-<StatusCodes
-  {...require("./get-assigned-machines-by-application.StatusCodes.json")}
->
-  
-</StatusCodes>
-
-
-      
+<StatusCodes {...require("./get-assigned-machines-by-application.StatusCodes.json")}></StatusCodes>

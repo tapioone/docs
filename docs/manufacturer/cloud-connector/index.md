@@ -35,7 +35,7 @@ You will be asked to accept our legal information when installing the CloudConne
 
 [Imprint (en)](https://info.tapio.one/en/imprint-only) / [Imprint (de)](https://info.tapio.one/de/imprint-only)
 
- > Make sure when you run the installation in `quiet` mode that we assume that you have read the information and accepted them.
+> Make sure when you run the installation in `quiet` mode that we assume that you have read the information and accepted them.
 
 ## How to activate a CloudConnector
 

@@ -20,20 +20,13 @@ import TabItem from "@theme/TabItem";
 import Heading from "@theme/Heading";
 import Translate from "@docusaurus/Translate";
 
-<Heading
-  as={"h1"}
-  className={"openapi__heading"}
-  children={"Get Machine Assignments"}
->
-</Heading>
+<Heading as={"h1"} className={"openapi__heading"} children={"Get Machine Assignments"}></Heading>
 
 <MethodEndpoint
   method={"get"}
   path={"/api/application/machines"}
   context={"endpoint"}
->
-  
-</MethodEndpoint>
+></MethodEndpoint>
 
 :::caution[deprecated]
 
@@ -44,31 +37,12 @@ This endpoint has been deprecated and may be replaced or removed in future versi
 Looks up assignments for a machine ID across the caller's applications. This legacy
 machine-scoped lookup remains supported; it is not a replacement for the application-scoped list route.
 
-<Heading
-  id={"request"}
-  as={"h2"}
-  className={"openapi-tabs__heading"}
->
+<Heading id={"request"} as={"h2"} className={"openapi-tabs__heading"}>
   <Translate id="theme.openapi.request.title">Request</Translate>
 </Heading>
 
-<ParamsDetails
-  {...require("./get-application-machine.ParamsDetails.json")}
->
-  
-</ParamsDetails>
+<ParamsDetails {...require("./get-application-machine.ParamsDetails.json")}></ParamsDetails>
 
-<RequestSchema
-  {...require("./get-application-machine.RequestSchema.json")}
->
-  
-</RequestSchema>
+<RequestSchema {...require("./get-application-machine.RequestSchema.json")}></RequestSchema>
 
-<StatusCodes
-  {...require("./get-application-machine.StatusCodes.json")}
->
-  
-</StatusCodes>
-
-
-      
+<StatusCodes {...require("./get-application-machine.StatusCodes.json")}></StatusCodes>

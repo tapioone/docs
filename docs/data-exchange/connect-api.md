@@ -7,9 +7,9 @@ Partners can securely access Tadamo and MaintenanceService (MS) APIs through **A
 
 ### Supported Add-ons
 
-- **ERP Add-on (SharpeningUI)**  
-- **Measurement Add-on (SharpeningUI)**  
-- **ToolManagerOffice Add-on (Twinio)**  
+- **ERP Add-on (SharpeningUI)**
+- **Measurement Add-on (SharpeningUI)**
+- **ToolManagerOffice Add-on (Twinio)**
 
 Each add-on can generate its own **AuthorizationKey**, which serves as the credential for API access.
 
@@ -31,10 +31,10 @@ Keys are scoped to the customer subscription and application.
 - Go to [My tapio](https://my.tapio.one).
 
 - Navigate to the relevant Add-on (ERP, Measurement, ToolManagerOffice).
-![Choose Add-on](./assets/choose-addon.png)
+  ![Choose Add-on](./assets/choose-addon.png)
 
 - Create an AuthorizationKey (one-time copy).
-![Create key](./assets/create-key.png)
+  ![Create key](./assets/create-key.png)
 
 - Paste the key into your integration system configuration.
 

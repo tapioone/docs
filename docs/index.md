@@ -4,10 +4,10 @@ tapio is the digital ecosystem for the woodworking industry. It enables both sma
 
 To understand the concept behind tapio and to develop applications based on our ecosystem, follow the guides listed below.
 
-* If you're a machine manufacturer and you want to integrate you're machine into the tapio system, see our [Manufacturer-Section](./manufacturer/)
-* If you're a application developer and you want to develop an app for the tapio ecosystem, see our [General-Section](./general/)
-* If you want to integrate our products in your products see our [Product-Section](./products/) and our [General-Section](./general/)
+- If you're a machine manufacturer and you want to integrate you're machine into the tapio system, see our [Manufacturer-Section](./manufacturer/)
+- If you're a application developer and you want to develop an app for the tapio ecosystem, see our [General-Section](./general/)
+- If you want to integrate our products in your products see our [Product-Section](./products/) and our [General-Section](./general/)
 
-______
+---
 
 If you have any further questions on this documentation, don't be shy to contact us at [developer@tapio.one](mailto:developer@tapio.one)

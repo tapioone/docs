@@ -20,50 +20,18 @@ import TabItem from "@theme/TabItem";
 import Heading from "@theme/Heading";
 import Translate from "@docusaurus/Translate";
 
-<Heading
-  as={"h1"}
-  className={"openapi__heading"}
-  children={"Evaluate user consent"}
->
-</Heading>
+<Heading as={"h1"} className={"openapi__heading"} children={"Evaluate user consent"}></Heading>
 
-<MethodEndpoint
-  method={"post"}
-  path={"/me/evaluateConsent"}
-  context={"endpoint"}
->
-  
-</MethodEndpoint>
-
-
+<MethodEndpoint method={"post"} path={"/me/evaluateConsent"} context={"endpoint"}></MethodEndpoint>
 
 Evaluates if the user has consented to the given subject.
 
-<Heading
-  id={"request"}
-  as={"h2"}
-  className={"openapi-tabs__heading"}
->
+<Heading id={"request"} as={"h2"} className={"openapi-tabs__heading"}>
   <Translate id="theme.openapi.request.title">Request</Translate>
 </Heading>
 
-<ParamsDetails
-  {...require("./evaluate-consent.ParamsDetails.json")}
->
-  
-</ParamsDetails>
+<ParamsDetails {...require("./evaluate-consent.ParamsDetails.json")}></ParamsDetails>
 
-<RequestSchema
-  {...require("./evaluate-consent.RequestSchema.json")}
->
-  
-</RequestSchema>
+<RequestSchema {...require("./evaluate-consent.RequestSchema.json")}></RequestSchema>
 
-<StatusCodes
-  {...require("./evaluate-consent.StatusCodes.json")}
->
-  
-</StatusCodes>
-
-
-      
+<StatusCodes {...require("./evaluate-consent.StatusCodes.json")}></StatusCodes>

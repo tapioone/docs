@@ -111,7 +111,7 @@ The CommandMethodCall command type contains:
 
 > You cannot overwrite argument values that are predefined in the CloudConnector configuration. If there is no values predefined for an argument, you can pass the value of it within the actual command call.
 >
-> When you transfer a value in a command you must set the type of your command for example *"commandType" : "itemWrite"*
+> When you transfer a value in a command you must set the type of your command for example _"commandType" : "itemWrite"_
 
 #### Available command types
 
@@ -171,9 +171,9 @@ In the body of the `POST` request from above, the following `JSON` entity should
 
 ```json
 {
-    "tmid" : "the tapio machine id of the target machine",
-    "serverId": "the identification number of the server sending the command",
-    "id": "the name of the command to send"
+  "tmid": "the tapio machine id of the target machine",
+  "serverId": "the identification number of the server sending the command",
+  "id": "the name of the command to send"
 }
 ```
 
@@ -181,9 +181,9 @@ As an example, the following command starts the heater, using a predefined comma
 
 ```json
 {
-    "tmid": "012345678901243",
-    "serverId": "Simu2",
-    "id": "EdgeHeater-On"
+  "tmid": "012345678901243",
+  "serverId": "Simu2",
+  "id": "EdgeHeater-On"
 }
 ```
 
@@ -194,13 +194,10 @@ This call will return an http response, with return code `200` if the request wa
   {
     "cloudConnectorId": "fenddsD-IRGoJk.........LD1w",
     "status": "200",
-    "commandResponse":
-    {
+    "commandResponse": {
       "statusCode": 0,
-      "outArguments":
-      {
-        "value":
-        {
+      "outArguments": {
+        "value": {
           "valueType": "Double",
           "value": "1.1"
         }
@@ -295,6 +292,7 @@ The table below describes the status codes which you can get by calling a comman
 
 You can override the default response timeout for scheduling jobs and the connection timeout for each command.  
 The timeouts can be set independently. If no timeouts are set, the default values are used.
+
 > Be aware, that the connection timeout needs to be smaller than the response timeout. Also both values need to be set in a timerange from 00:00:05 - 00:05:00
 
 #### Supported value types
@@ -315,18 +313,16 @@ Below is an example of a "write"-command, which changes the state of the edge he
 
 ```json
 {
-   "tmid": "012345678901243",
-   "serverId": "Simu2",
-   "id": "EdgeHeater-On",
-   "commandType" : "itemWrite",
-   "inArguments":
-   {
-      "value":
-      {
-        "valueType": "Boolean",
-        "value": "true"
-      }
-   }
+  "tmid": "012345678901243",
+  "serverId": "Simu2",
+  "id": "EdgeHeater-On",
+  "commandType": "itemWrite",
+  "inArguments": {
+    "value": {
+      "valueType": "Boolean",
+      "value": "true"
+    }
+  }
 }
 ```
 
@@ -353,8 +349,7 @@ An example of a successful read command:
   {
     "cloudConnectorId": "fenddsD-IRGoJk.........LD1w",
     "status": "200",
-    "commandResponse":
-    {
+    "commandResponse": {
       "statusCode": 0
     }
   }
@@ -369,9 +364,9 @@ As an example the following command reads the state of the edge heater via a pre
 
 ```json
 {
-    "tmid": "012345678901243",
-    "serverId": "Simu2",
-    "id": "IsEdgeHeater-On"
+  "tmid": "012345678901243",
+  "serverId": "Simu2",
+  "id": "IsEdgeHeater-On"
 }
 ```
 
@@ -382,13 +377,10 @@ An example of a successful read command:
   {
     "cloudConnectorId": "fenddsD-IRGoJk.........LD1w",
     "status": "200",
-    "commandResponse":
-    {
+    "commandResponse": {
       "statusCode": 0,
-      "outArguments":
-      {
-        "value":
-        {
+      "outArguments": {
+        "value": {
           "valueType": "Double",
           "value": "1.1"
         }
@@ -404,23 +396,20 @@ As an example, the following command will execute a method which will change the
 
 ```json
 {
-   "tmid": "012345678901243",
-   "serverId": "Simu2",
-   "id" : "Change-Drill",
-   "commandType": "method",
-   "inArguments":
-   {
-      "Parameter1":
-      {
-         "valueType": "String",
-         "value": "countersunk drill"
-      },
-      "Parameter2":
-      {
-         "valueType": "Double",
-         "value": "1.4"
-      }
-   }
+  "tmid": "012345678901243",
+  "serverId": "Simu2",
+  "id": "Change-Drill",
+  "commandType": "method",
+  "inArguments": {
+    "Parameter1": {
+      "valueType": "String",
+      "value": "countersunk drill"
+    },
+    "Parameter2": {
+      "valueType": "Double",
+      "value": "1.4"
+    }
+  }
 }
 ```
 
@@ -429,26 +418,22 @@ An example of a successful method command:
 ```json
 [
   {
-      "cloudConnectorId": "fenddsD-IRGoJk.........LD1w",
-      "status": "200",
-      "commandResponse":
-      {
-         "statusCode": 0,
-         "outArguments":
-         {
-            "Parameter1":
-            {
-              "valueType": "String",
-              "value": "countersunk drill"
-            },
-            "YouThinkItsNice":
-            {
-              "valueType": "Double",
-              "value": "1.4"
-            }
-         }
+    "cloudConnectorId": "fenddsD-IRGoJk.........LD1w",
+    "status": "200",
+    "commandResponse": {
+      "statusCode": 0,
+      "outArguments": {
+        "Parameter1": {
+          "valueType": "String",
+          "value": "countersunk drill"
+        },
+        "YouThinkItsNice": {
+          "valueType": "Double",
+          "value": "1.4"
+        }
       }
-   }
+    }
+  }
 ]
 ```
 
@@ -459,18 +444,16 @@ within the command, and the other parameter's value will be added through the Cl
 
 ```json
 {
-    "tmid": "012345678901243",
-    "serverId": "Simu2",
-    "id" : "Change-Drill",
-    "commandType": "method",
-    "inArguments":
-    {
-      "Parameter1":
-      {
-          "valueType": "String",
-          "value": "override countersunk drill"
-      }
+  "tmid": "012345678901243",
+  "serverId": "Simu2",
+  "id": "Change-Drill",
+  "commandType": "method",
+  "inArguments": {
+    "Parameter1": {
+      "valueType": "String",
+      "value": "override countersunk drill"
     }
+  }
 }
 ```
 
@@ -479,26 +462,22 @@ An example of a successful method command:
 ```json
 [
   {
-      "cloudConnectorId": "fenddsD-IRGoJk.........LD1w",
-      "status": "200",
-      "commandResponse":
-      {
-         "statusCode": 0,
-         "outArguments":
-         {
-            "Parameter1":
-            {
-              "valueType": "String",
-              "value": "countersunk drill"
-            },
-            "YouThinkItsNice":
-            {
-              "valueType": "Double",
-              "value": "1.4"
-            }
-         }
+    "cloudConnectorId": "fenddsD-IRGoJk.........LD1w",
+    "status": "200",
+    "commandResponse": {
+      "statusCode": 0,
+      "outArguments": {
+        "Parameter1": {
+          "valueType": "String",
+          "value": "countersunk drill"
+        },
+        "YouThinkItsNice": {
+          "valueType": "Double",
+          "value": "1.4"
+        }
       }
-   }
+    }
+  }
 ]
 ```
 
@@ -513,10 +492,8 @@ When you try to execute the same command multiple times, before the execution of
   {
     "cloudConnectorId": "fenddsD-IRGoJk.........LD1w",
     "status": "400",
-    "commandResponse":
-    {
-      "internalError":
-      {
+    "commandResponse": {
+      "internalError": {
         "errorCode": 5,
         "errorText": "Device is busy"
       }
@@ -534,10 +511,8 @@ An example error response, if the CloudConnector has no connection to the Opc UA
   {
     "cloudConnectorId": "fenddsD-IRGoJk.........LD1w",
     "status": "400",
-    "commandResponse":
-    {
-      "internalError":
-      {
+    "commandResponse": {
+      "internalError": {
         "errorCode": 5,
         "errorText": "Opc Ua Server is not connected"
       }
@@ -559,10 +534,8 @@ This response occurs, if the called machine has not defined such a command in it
   {
     "cloudConnectorId": "fenddsD-IRGoJk.........LD1w",
     "status": "400",
-    "commandResponse":
-    {
-      "internalError":
-      {
+    "commandResponse": {
+      "internalError": {
         "errorCode": 6,
         "errorText": "The [predefined Command id:] EdgeHeater2-OFF behind the [tmid:] 012345678901243 is not found"
       }
@@ -580,10 +553,8 @@ This response occurs, if a predefined command is misconfigured, for example the 
   {
     "cloudConnectorId": "fenEqD-IRGoJbzCa7mGyzEcLGbiSKAYbgYY2t31aFZouL0ofRhZ2tlYtd6rD9s7h8XdoHuDBZiFomNN5cqLD1w",
     "status": "400",
-    "commandResponse":
-    {
-      "internalError":
-      {
+    "commandResponse": {
+      "internalError": {
         "errorCode": 2,
         "errorText": "The method called is not supported. Invalid node id information for predefined command IsMainHeating-NoNodeId."
       }
@@ -616,9 +587,8 @@ An example of a response without returned values.
   {
     "cloudConnectorId": "fenddsD-IRGoJk.........LD1w",
     "status": "400",
-    "commandResponse":
-    {
-        "statusCode":0
+    "commandResponse": {
+      "statusCode": 0
     }
   }
 ]
@@ -633,26 +603,22 @@ The following sample shows a response containing return values:
 ```json
 [
   {
-      "cloudConnectorId": "fenddsD-IRGoJk.........LD1w",
-      "status": "200",
-      "commandResponse":
-      {
-         "statusCode": 0,
-         "outArguments":
-         {
-            "Arg01":
-            {
-               "valueType":"UInt32",
-               "value":"758568236"
-            },
-            "Name":
-            {
-               "valueType" : "String",
-               "value" : null
-            }
-         }
+    "cloudConnectorId": "fenddsD-IRGoJk.........LD1w",
+    "status": "200",
+    "commandResponse": {
+      "statusCode": 0,
+      "outArguments": {
+        "Arg01": {
+          "valueType": "UInt32",
+          "value": "758568236"
+        },
+        "Name": {
+          "valueType": "String",
+          "value": null
+        }
       }
-   }
+    }
+  }
 ]
 ```
 
@@ -666,10 +632,8 @@ The following sample shows a response containing detailed error information:
   {
     "cloudConnectorId": "fenddsD-IRGoJk.........LD1w",
     "status": "400",
-    "commandResponse":
-    {
-      "internalError":
-      {
+    "commandResponse": {
+      "internalError": {
         "errorCode": 3,
         "errorText": "Invalid 'serverId' passed"
       }
@@ -677,4 +641,3 @@ The following sample shows a response containing detailed error information:
   }
 ]
 ```
-

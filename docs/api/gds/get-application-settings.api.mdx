@@ -20,51 +20,23 @@ import TabItem from "@theme/TabItem";
 import Heading from "@theme/Heading";
 import Translate from "@docusaurus/Translate";
 
-<Heading
-  as={"h1"}
-  className={"openapi__heading"}
-  children={"Get Application Settings"}
->
-</Heading>
+<Heading as={"h1"} className={"openapi__heading"} children={"Get Application Settings"}></Heading>
 
 <MethodEndpoint
   method={"get"}
   path={"/api/applicationSettings"}
   context={"endpoint"}
->
-  
-</MethodEndpoint>
-
-
+></MethodEndpoint>
 
 Provides the application settings for a specific subscription or multiple subscriptions.
 If your application is configured to receive CloudEvents, it will receive an Application-Settings-Changed-CloudEvent when there are new application settings available.
 
-<Heading
-  id={"request"}
-  as={"h2"}
-  className={"openapi-tabs__heading"}
->
+<Heading id={"request"} as={"h2"} className={"openapi-tabs__heading"}>
   <Translate id="theme.openapi.request.title">Request</Translate>
 </Heading>
 
-<ParamsDetails
-  {...require("./get-application-settings.ParamsDetails.json")}
->
-  
-</ParamsDetails>
+<ParamsDetails {...require("./get-application-settings.ParamsDetails.json")}></ParamsDetails>
 
-<RequestSchema
-  {...require("./get-application-settings.RequestSchema.json")}
->
-  
-</RequestSchema>
+<RequestSchema {...require("./get-application-settings.RequestSchema.json")}></RequestSchema>
 
-<StatusCodes
-  {...require("./get-application-settings.StatusCodes.json")}
->
-  
-</StatusCodes>
-
-
-      
+<StatusCodes {...require("./get-application-settings.StatusCodes.json")}></StatusCodes>

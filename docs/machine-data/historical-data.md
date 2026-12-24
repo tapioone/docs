@@ -13,7 +13,9 @@ To be able to make requests to the historic data API, you first need to [registe
 **Authentication** for State API is done via Azure AD B2C. See our [guide on authentication](../general/authentication#non-interactive-authentication) for more details.
 
 > NOTE: Use `Content-Type: application/json;charset=UTF-8` in your request headers
+
 <!-- -->
+
 > Use the ResourceId `https://tapiousers.onmicrosoft.com/CoreApi` for the token request otherwise you get an Unauthorized.
 
 ## Read Source Keys
@@ -64,7 +66,9 @@ To do so, we use the `/items` route within the historic data API. Once again, we
 `POST https://core.tapio.one/api/machines/historic/tmids/{tmid}/items`
 
 > NOTE: Use `Content-Type: application/json;charset=UTF-8` in your request headers
+
 <!-- -->
+
 > Use the ResourceId `https://tapiousers.onmicrosoft.com/CoreApi` for the token request otherwise you get an Unauthorized.
 
 ### Request Model Definition
@@ -102,11 +106,11 @@ This request will return the latest value of `Kante!Heizung01.Value`, as well as
 
 As a response to this query, you will retrieve an array of objects, wrapping the actual data with the following properties:
 
-| Property          | Description                                                                                            | Datatype                                              |
-| ----------------- | ------------------------------------------------------------------------------------------------------ | ----------------------------------------------------- |
-| key               | Name of the source key                                                                                 | string                                                |
+| Property          | Description                                                                                            | Datatype                                                |
+| ----------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------- |
+| key               | Name of the source key                                                                                 | string                                                  |
 | value             | Historic data for the source key                                                                       | [HistoricItemData](./tapio-data-categories#item-data)[] |
-| moreDataAvailable | **true** when there there is more data available than returned. Increase limit or decrease date range. | bool                                                  |
+| moreDataAvailable | **true** when there there is more data available than returned. Increase limit or decrease date range. | bool                                                    |
 
 > When there is more data available for your key, you need to increase your limit or change the time span, in order to retrieve all the data. We currently do not support other sorting mechanisms or something like that.
 
@@ -174,15 +178,17 @@ The condition data api allows to receive the state of conditions over a specific
 `POST https://core.tapio.one/api/machines/historic/tmids/{tmid}/conditions`
 
 > NOTE: Use `Content-Type: application/json;charset=UTF-8` in your request headers
+
 <!-- -->
+
 > Use the ResourceId `https://tapiousers.onmicrosoft.com/CoreApi` for the token request otherwise you get an Unauthorized.
 
 ### Historic conditions Request Model
 
 ```json
 {
-  "from":"2018-06-05T08:15:29.1234Z",
-  "to":"2018-06-10T08:15:29.1234Z"
+  "from": "2018-06-05T08:15:29.1234Z",
+  "to": "2018-06-10T08:15:29.1234Z"
 }
 ```
 

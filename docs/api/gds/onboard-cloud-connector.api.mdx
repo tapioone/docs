@@ -20,48 +20,22 @@ import TabItem from "@theme/TabItem";
 import Heading from "@theme/Heading";
 import Translate from "@docusaurus/Translate";
 
-<Heading
-  as={"h1"}
-  className={"openapi__heading"}
-  children={"Onboard CloudConnector"}
->
-</Heading>
+<Heading as={"h1"} className={"openapi__heading"} children={"Onboard CloudConnector"}></Heading>
 
 <MethodEndpoint
   method={"post"}
   path={"/api/cloudConnector/Onboarding"}
   context={"endpoint"}
->
-  
-</MethodEndpoint>
-
-
+></MethodEndpoint>
 
 Onboard a CloudConnector
 
-<Heading
-  id={"request"}
-  as={"h2"}
-  className={"openapi-tabs__heading"}
->
+<Heading id={"request"} as={"h2"} className={"openapi-tabs__heading"}>
   <Translate id="theme.openapi.request.title">Request</Translate>
 </Heading>
 
-<ParamsDetails>
-  
-</ParamsDetails>
+<ParamsDetails></ParamsDetails>
 
-<RequestSchema
-  {...require("./onboard-cloud-connector.RequestSchema.json")}
->
-  
-</RequestSchema>
+<RequestSchema {...require("./onboard-cloud-connector.RequestSchema.json")}></RequestSchema>
 
-<StatusCodes
-  {...require("./onboard-cloud-connector.StatusCodes.json")}
->
-  
-</StatusCodes>
-
-
-      
+<StatusCodes {...require("./onboard-cloud-connector.StatusCodes.json")}></StatusCodes>

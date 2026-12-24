@@ -2,5 +2,5 @@
 
 - [Global Discovery Service API](./gds)
 - [Application API](./application-api)
-- *Core API (TBD)*
-- *Management API (TBD)*
+- _Core API (TBD)_
+- _Management API (TBD)_

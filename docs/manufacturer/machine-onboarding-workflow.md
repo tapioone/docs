@@ -1,4 +1,4 @@
-# General machine onboarding workflow 
+# General machine onboarding workflow
 
 This is the workflow, which describes, how manufacturers can create machine in tapio ecosystem, configure it and onboard the machine on behalf of customer.
 
@@ -10,21 +10,21 @@ The entry point of the workflow is the creation of the machine in the manufactur
 
 **Request body**
 
-``` json
+```json
 {
   "displayName": "Test Machine", // Display name of the machine
   "serialNumber": "1122334455667788", // Serial number of the machine
   "deviceType": "Machine", // Enum (default 'Machine'). 'Machine' - means classic machine. 'SmartDevice' - smart devices like Raspberry
   "deviceSubType": "sub type", // Device sub type, which can be provided as additional classification of the machine
-  "tmidPostfix":"1122334455667788" // The postfix which will be used to generate tapioMachineId(manufacturerId + tmidPostfix)
+  "tmidPostfix": "1122334455667788" // The postfix which will be used to generate tapioMachineId(manufacturerId + tmidPostfix)
 }
 ```
 
 ### Response model
 
-``` json
+```json
 {
-  "tmid":"tdmtest1122334455667788"
+  "tmid": "tdmtest1122334455667788"
 }
 ```
 
@@ -40,19 +40,19 @@ In this step we create a cloud connector in the tapio ecosystem and configure it
 
 **Request body**
 
-``` json
+```json
 {
   "displayName": "Test Machine", // Display name of the cloud connector
-  "tmids": [ "1122334455667788" ], // Serial number of the associated machines. Usually a cloud connector serves just a single machine.
-  "publicClientCertificate": "<your certificate here, which will expire in 50 years>", // Public key of the client certificate, which will be used to secure communication between cloud connector and cloud. In case that this property is not specified, the certificate will be generated automatically. The client certificate should expire in 50 years.
+  "tmids": ["1122334455667788"], // Serial number of the associated machines. Usually a cloud connector serves just a single machine.
+  "publicClientCertificate": "<your certificate here, which will expire in 50 years>" // Public key of the client certificate, which will be used to secure communication between cloud connector and cloud. In case that this property is not specified, the certificate will be generated automatically. The client certificate should expire in 50 years.
 }
 ```
 
 ### Response model
 
-``` json
+```json
 {
-  "ccid":"Nob9tAIG6z6QnS4-GeF_KVPS3j-eGQnMKA9A8b4KA0Jvb5WtAlE6-T2eA2hk5MkEBj1_pB9GJANdCgO261bZZw"
+  "ccid": "Nob9tAIG6z6QnS4-GeF_KVPS3j-eGQnMKA9A8b4KA0Jvb5WtAlE6-T2eA2hk5MkEBj1_pB9GJANdCgO261bZZw"
 }
 ```
 
@@ -89,15 +89,15 @@ If we want to create global metadata, we have to use this route:
 | tapioMachineId | The id of machine in tapio ecosystem       | string   |
 | key            | The key of metadata e.g. "displaytemplate" | string   |
 
-| Header       | Description                                                 |
+| Header | Description |
 | ------------ | ----------------------------------------------------------- | ------ |
 | Content-Type | "application/json", other MIME types are not supported yet. | string |
 
 **Request body**
 
-``` json
+```json
 {
-    // Display template
+  // Display template
 }
 ```
 
@@ -112,15 +112,15 @@ If we want to create metadata for a specific application, we have to use the rou
 | key            | The key of metadata e.g. "displaytemplate" | string   |
 | applicationId  | The id of the application                  | string   |
 
-| Header       | Description                                                 |
+| Header | Description |
 | ------------ | ----------------------------------------------------------- | ------ |
 | Content-Type | "application/json", other MIME types are not supported yet. | string |
 
 **Request body**
 
-``` json
+```json
 {
-    // Display template
+  // Display template
 }
 ```
 
@@ -136,7 +136,7 @@ Then we can onboard machine for a customer. To do that we have to use the route:
 
 **Request body**
 
-``` json
+```json
 {
   "customerSubscriptionId": "3fa85f64-5717-4562-b3fc-2c963f66afa6", // Id of customer subscription
   "machineName": "string" // This is the name, which the customer will see
@@ -157,13 +157,13 @@ It is also possible to change the name of the onboarded machine in the customer 
 
 > PUT `https://api.tapio.one/management/manufacturer/machines/{tapioMachineId}/renaming`
 
-| Property       | Description                              | Datatype |
-| -------------- | ---------------------------------------- | -------- |
+| Property       | Description                                  | Datatype |
+| -------------- | -------------------------------------------- | -------- |
 | tapioMachineId | The id of the machine in the tapio ecosystem | string   |
 
 **Request body**
 
-``` json
+```json
 {
   "customerSubscriptionId": "3fa85f64-5717-4562-b3fc-2c963f66afa6", // Id of customer subscription
   "displayName": "string" // The new name of the machine in the customer subscription
@@ -182,14 +182,13 @@ Then we can offboard machine for a customer. To do that we have to use the route
 
 > DELETE `https://api.tapio.one/management/manufacturer/machines/{tapioMachineId}/onboarding`
 
-| Property               | Description                                          | Datatype |
-| ---------------------- | ---------------------------------------------------- | -------- |
-| tapioMachineId         | The id of the machine in tapio ecosystem  (required) | string   |
-| customerSubscriptionId | The customer subscription id (required)              | Guid     |
+| Property               | Description                                         | Datatype |
+| ---------------------- | --------------------------------------------------- | -------- |
+| tapioMachineId         | The id of the machine in tapio ecosystem (required) | string   |
+| customerSubscriptionId | The customer subscription id (required)             | Guid     |
 
 ### Response
 
 204 - Deleted - Machine is offboarded.
 
 404 - NotFound. Machine is already offboarded.
-

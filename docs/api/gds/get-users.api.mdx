@@ -20,50 +20,18 @@ import TabItem from "@theme/TabItem";
 import Heading from "@theme/Heading";
 import Translate from "@docusaurus/Translate";
 
-<Heading
-  as={"h1"}
-  className={"openapi__heading"}
-  children={"Get Users"}
->
-</Heading>
+<Heading as={"h1"} className={"openapi__heading"} children={"Get Users"}></Heading>
 
-<MethodEndpoint
-  method={"get"}
-  path={"/api/users"}
-  context={"endpoint"}
->
-  
-</MethodEndpoint>
-
-
+<MethodEndpoint method={"get"} path={"/api/users"} context={"endpoint"}></MethodEndpoint>
 
 Gets users filtered by given subscription ID and application IDs. When no application IDs are given, they are derived from the calling AAD application.
 
-<Heading
-  id={"request"}
-  as={"h2"}
-  className={"openapi-tabs__heading"}
->
+<Heading id={"request"} as={"h2"} className={"openapi-tabs__heading"}>
   <Translate id="theme.openapi.request.title">Request</Translate>
 </Heading>
 
-<ParamsDetails
-  {...require("./get-users.ParamsDetails.json")}
->
-  
-</ParamsDetails>
+<ParamsDetails {...require("./get-users.ParamsDetails.json")}></ParamsDetails>
 
-<RequestSchema
-  {...require("./get-users.RequestSchema.json")}
->
-  
-</RequestSchema>
+<RequestSchema {...require("./get-users.RequestSchema.json")}></RequestSchema>
 
-<StatusCodes
-  {...require("./get-users.StatusCodes.json")}
->
-  
-</StatusCodes>
-
-
-      
+<StatusCodes {...require("./get-users.StatusCodes.json")}></StatusCodes>

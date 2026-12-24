@@ -43,6 +43,13 @@ stages:
               workingDir: ${{ variables.appDirectory }}
 
           - task: Npm@1
+            displayName: "npm run format:check"
+            inputs:
+              command: custom
+              customCommand: "run format:check"
+              workingDir: ${{ variables.appDirectory }}
+
+          - task: Npm@1
             displayName: "npm run build"
             inputs:
               command: custom

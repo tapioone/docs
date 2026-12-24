@@ -36,6 +36,9 @@ npm run start
 
 ## Contributing
 
+Run `npm run format` to format all Markdown and MDX files with Oxfmt, including regenerated OpenAPI pages.
+Run `npm run format:check` to check formatting without changing files.
+
 Contributions are always welcome!
 
 See [CONTRIBUTING.md](./.github/CONTRIBUTING.md) for ways to get started.

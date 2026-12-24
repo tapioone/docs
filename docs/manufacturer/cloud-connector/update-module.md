@@ -26,4 +26,3 @@ The configuration for the update module is automatically done by the tapio Cloud
 | RegularUpdateCheckInterval | optional | The regular update check interval (default 7 days)                                                      |
 | NextCheckDelay             | optional | The next check delay (timespan). Per default this will be calculated by the cloud connector id          |
 | ErrorUpdateCheckInterval   | optional | The after error update check interval (default 8 hours)                                                 |
-

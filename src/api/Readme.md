@@ -1,6 +1,4 @@
-
 # How-To Generate OpenAPI Sepecification
-
 
 ## Application API
 

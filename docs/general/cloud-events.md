@@ -5,6 +5,7 @@
 For tapio, CloudEvents present the desired message format for decoupling systems and facilitate event driven architectures. They allow us to have common guidelines about how distributed messages should be formatted, so we can focus on the actual content of the message.
 
 Extracts from the [CloudEvents Primer](https://github.com/cloudevents/spec/blob/v1.0/primer.md):
+
 > CloudEvents are typically used in a distributed system to allow for services to be loosely coupled during development, deployed independently, and later can be connected to create new applications.
 >
 > The goal of the CloudEvents specification is to define interoperability of event systems that allow services to produce or consume events, where the producer and consumer can be developed and deployed independently.
@@ -23,7 +24,7 @@ We recommend you take a look at the specification first:
 # Why you may want to use CloudEvents
 
 The main purpose of CloudEvents is for applications to be able to show users the most up-to-date data available, without constantly needing to call tapio for data which did not change.
-As such, CloudEvents mainly enable a poke/pull style of architecture: We tell you that something has changed (*poke*), and you call our APIs to get the new data (*pull*). The most common use case is caching the user profile returned by GlobalDiscoveryService. When the customer assigns a new machine to your application, you get an event and know that there is updated data.
+As such, CloudEvents mainly enable a poke/pull style of architecture: We tell you that something has changed (_poke_), and you call our APIs to get the new data (_pull_). The most common use case is caching the user profile returned by GlobalDiscoveryService. When the customer assigns a new machine to your application, you get an event and know that there is updated data.
 With this style of architecture, we strive to tell you just enough about **what** changed, but not **how** it changed. You will always need to pull the new data. This way, you don't have to worry about preserving the order of events, since calling the API will always yield you the result you need.
 
 # How Your Application can Receive CloudEvents
@@ -114,7 +115,7 @@ await queueClient.CloseAsync();
 
 > ⚠
 >
-> You might receive CloudEvents that are not (yet) documented on this page. You can consider these *preview* events which are not supported for production use. Your application should not reject unknown events, they should be treated as successfully processed.
+> You might receive CloudEvents that are not (yet) documented on this page. You can consider these _preview_ events which are not supported for production use. Your application should not reject unknown events, they should be treated as successfully processed.
 >
 > You might see some additional properties in the payloads you receive. Any undocumented properties may change without prior notice and should be considered unsafe for production use.
 
@@ -124,24 +125,22 @@ Example of structured content mode.
 
 ```json
 {
-    "type": "one.tapio.selfservice.machinetoapplicationassignmentchanged",
-    "specversion" : "1.0",
-    "source": "one.tapio.selfservice",
-    "id": "22d65a83-3716-472a-b2b9-bf28f49f87db",
-    "time": "2020-07-27T12:17:20.1360490Z",
-    "datacontenttype": "application/json",
-    "data": {
-        "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19",
-        "applicationId": "9d311e9d-b8ff-491a-b558-cbe7293ee936",
-        "tmids": {
-            "added": [
-                "hg12345678"
-            ],
-            "removed": []
-        }
-    },
-    "subject": null,
-    "schemaUrl": null,
+  "type": "one.tapio.selfservice.machinetoapplicationassignmentchanged",
+  "specversion": "1.0",
+  "source": "one.tapio.selfservice",
+  "id": "22d65a83-3716-472a-b2b9-bf28f49f87db",
+  "time": "2020-07-27T12:17:20.1360490Z",
+  "datacontenttype": "application/json",
+  "data": {
+    "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19",
+    "applicationId": "9d311e9d-b8ff-491a-b558-cbe7293ee936",
+    "tmids": {
+      "added": ["hg12345678"],
+      "removed": []
+    }
+  },
+  "subject": null,
+  "schemaUrl": null
 }
 ```
 
@@ -151,14 +150,12 @@ Example of structured content mode.
 
 ```json
 {
-    "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19",
-    "applicationId": "9d311e9d-b8ff-491a-b558-cbe7293ee936",
-    "tmids": {
-        "added": [
-            "hg12345678"
-        ],
-        "removed": []
-    }
+  "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19",
+  "applicationId": "9d311e9d-b8ff-491a-b558-cbe7293ee936",
+  "tmids": {
+    "added": ["hg12345678"],
+    "removed": []
+  }
 }
 ```
 
@@ -168,14 +165,12 @@ Example of structured content mode.
 
 ```json
 {
-    "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19",
-    "applicationId": "9d311e9d-b8ff-491a-b558-cbe7293ee936",
-    "users": {
-        "added": [
-            "max.mustermann@examplecorp.com"
-        ],
-        "removed": []
-    }
+  "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19",
+  "applicationId": "9d311e9d-b8ff-491a-b558-cbe7293ee936",
+  "users": {
+    "added": ["max.mustermann@examplecorp.com"],
+    "removed": []
+  }
 }
 ```
 
@@ -185,8 +180,8 @@ Example of structured content mode.
 
 ```json
 {
-    "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19",
-    "applicationId": "9d311e9d-b8ff-491a-b558-cbe7293ee936",
+  "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19",
+  "applicationId": "9d311e9d-b8ff-491a-b558-cbe7293ee936"
 }
 ```
 
@@ -198,8 +193,8 @@ Fired for all events which affect the customer's view in the shopfloor editor in
 
 ```json
 {
-    "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19",
-    "tmid": "hg1234567"
+  "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19",
+  "tmid": "hg1234567"
 }
 ```
 
@@ -207,8 +202,8 @@ Fired for all events which affect the customer's view in the shopfloor editor in
 
 ```json
 {
-    "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19",
-    "tmid": "hg1234567"
+  "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19",
+  "tmid": "hg1234567"
 }
 ```
 
@@ -216,8 +211,8 @@ Fired for all events which affect the customer's view in the shopfloor editor in
 
 ```json
 {
-    "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19",
-    "tmid": "hg1234567"
+  "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19",
+  "tmid": "hg1234567"
 }
 ```
 
@@ -225,8 +220,8 @@ Fired for all events which affect the customer's view in the shopfloor editor in
 
 ```json
 {
-    "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19",
-    "tmid": "hg1234567"
+  "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19",
+  "tmid": "hg1234567"
 }
 ```
 
@@ -234,7 +229,7 @@ Fired for all events which affect the customer's view in the shopfloor editor in
 
 ```json
 {
-    "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19"
+  "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19"
 }
 ```
 
@@ -242,7 +237,7 @@ Fired for all events which affect the customer's view in the shopfloor editor in
 
 ```json
 {
-    "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19"
+  "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19"
 }
 ```
 
@@ -250,7 +245,7 @@ Fired for all events which affect the customer's view in the shopfloor editor in
 
 ```json
 {
-    "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19"
+  "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19"
 }
 ```
 
@@ -258,7 +253,7 @@ Fired for all events which affect the customer's view in the shopfloor editor in
 
 ```json
 {
-    "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19"
+  "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19"
 }
 ```
 
@@ -268,7 +263,7 @@ Fired for all events which affect the customer's view in the shopfloor editor in
 
 ```json
 {
-    "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19"
+  "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19"
 }
 ```
 
@@ -281,8 +276,8 @@ The application then may get the latest terms of use through the [Get Terms Of U
 
 ```json
 {
-    "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19",
-    "applicationId": "9d311e9d-b8ff-491a-b558-cbe7293ee936"
+  "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19",
+  "applicationId": "9d311e9d-b8ff-491a-b558-cbe7293ee936"
 }
 ```
 
@@ -299,17 +294,17 @@ Fired when something about the service partner relation of a subscription has be
 
 `one.tapio.selfservice.servicepartner.relation.changed`
 
-| Field | Description |
-|---|---|
-| `subscriptionId` | The subscription id of the actor who triggered the event — either the customer or the service partner, depending on who emitted the event. |
-| `customerSubscriptionId` | The customer subscription id. |
-| `servicePartnerSubscriptionId` | The service partner subscription id. |
+| Field                          | Description                                                                                                                                |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `subscriptionId`               | The subscription id of the actor who triggered the event — either the customer or the service partner, depending on who emitted the event. |
+| `customerSubscriptionId`       | The customer subscription id.                                                                                                              |
+| `servicePartnerSubscriptionId` | The service partner subscription id.                                                                                                       |
 
 ```json
 {
-    "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19",
-    "customerSubscriptionId": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-    "servicePartnerSubscriptionId": "b2c3d4e5-f6a7-8901-bcde-f12345678901"
+  "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19",
+  "customerSubscriptionId": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+  "servicePartnerSubscriptionId": "b2c3d4e5-f6a7-8901-bcde-f12345678901"
 }
 ```
 
@@ -321,7 +316,7 @@ See [Customer Data](./customer-data).
 
 ```json
 {
-    "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19",
-    "applicationId": "9d311e9d-b8ff-491a-b558-cbe7293ee936"
+  "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19",
+  "applicationId": "9d311e9d-b8ff-491a-b558-cbe7293ee936"
 }
 ```

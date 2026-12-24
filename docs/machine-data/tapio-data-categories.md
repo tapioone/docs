@@ -179,17 +179,17 @@ Example:
 
 ```json
 {
-    "p" : "provider",
-    "k" : "key",
-    "s" : "source",
-    "vls" : {
-        "NodeId" : {
-            "t": "s",
-            "v" : "ns=2;s=Server.NodeId"
-        }
-    },
-    "sts" : "2019-01-31T10:52:50+0000",
-    "rts" : "2019-01-31T10:52:50+0000"
+  "p": "provider",
+  "k": "key",
+  "s": "source",
+  "vls": {
+    "NodeId": {
+      "t": "s",
+      "v": "ns=2;s=Server.NodeId"
+    }
+  },
+  "sts": "2019-01-31T10:52:50+0000",
+  "rts": "2019-01-31T10:52:50+0000"
 }
 ```
 
@@ -219,10 +219,10 @@ The message has the following content:
 
 ```json
 {
-    "tmid": "<MachineId>",
-    "downloadUri": "<RFC3986 Uri>",
-    "expiry": "<ISO8601>",
-    "messageType": "batch"
+  "tmid": "<MachineId>",
+  "downloadUri": "<RFC3986 Uri>",
+  "expiry": "<ISO8601>",
+  "messageType": "batch"
 }
 ```
 
@@ -293,21 +293,21 @@ The message has the following content:
 
 ```json
 {
-    "tmid": "<MachineId>",
-    "downloadUri": "<RFC3986 Uri>",
-    "expiry": "<ISO8601>",
-    "messageType": "generic",
-    "sourceKey": "Spindle.Health"
+  "tmid": "<MachineId>",
+  "downloadUri": "<RFC3986 Uri>",
+  "expiry": "<ISO8601>",
+  "messageType": "generic",
+  "sourceKey": "Spindle.Health"
 }
 ```
 
-| Property    | Type   | Description                                                                                                                                                 |
-| ----------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| tmid        | string | The tapio machine id                                                                                                                                        |
-| downloadUri | string | An HTTPS URI to download the generic data file                                                                                                              |
-| expiry      | string | An ISO8601 string to specify the lifetime of the download link                                                                                              |
-| messageType | string | The type of the message. Available values `batch` or `generic`. |
-| sourceKey   | string | Key that is used to identify the data, which is defined in the [XML module configuration](./../manufacturer/cloud-connector/large-file-upload-module).       |
+| Property    | Type   | Description                                                                                                                                            |
+| ----------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| tmid        | string | The tapio machine id                                                                                                                                   |
+| downloadUri | string | An HTTPS URI to download the generic data file                                                                                                         |
+| expiry      | string | An ISO8601 string to specify the lifetime of the download link                                                                                         |
+| messageType | string | The type of the message. Available values `batch` or `generic`.                                                                                        |
+| sourceKey   | string | Key that is used to identify the data, which is defined in the [XML module configuration](./../manufacturer/cloud-connector/large-file-upload-module). |
 
 ## Last known state
 
@@ -317,111 +317,111 @@ Example response:
 
 ```json
 [
-    {
-        "tmid": "0000000002aabb",
-        "itds": [
-            {
-                "p": "StatesAndCounters",
-                "v": 0,
-                "k": "LeftPanelStates.000.State",
-                "vt": "i",
-                "u": null,
-                "q": "g",
-                "sts": "2018-09-03T13:51:32.099116+02:00",
-                "rts": "2018-09-03T13:51:35.3033155+02:00"
-            },
-            {
-                "p": "StatesAndCounters",
-                "v": "iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAG9SURBVFhH7ZY9SANBEEbvTCIWapXCMlYBqyiks0ghWIqokMpesBNSaClCrIQU2ghaBEFsgtgY7QJiZ28jVgoRsRIVyfnmbhAhhtvF5CIkDz5mdnZnd3bvh3X69Dxuo9HYcF13RNvGeJ4XI29L/V3Mq/iWxKSAGybKaMCWcbV3aq2g8Ee/APwERZwF4XBIzDB+Fve7AGIX2GrQNGIBpRwpANWCmBksVkRCSuUxx752G8H4CnoY0HbXkALk6M79liFs+Aod4L6gJ7SNTpENZWR1av8XTiPJ80xrM3pYfA/dowLFxDUcHSw8j+S9kK+hiqa0KxRXbRPMNYQZC1rh6M5XkHzfg6jMv2IdfeLbwy7ysqO/wBw1TE6n/JVO/wcSalvStkcgkLOKWUSjSB5BAb1JX0fhqLPoUo/9GjOjXdHAokfoGZX05KKFhdOR77ptUP0akhfHGHY7LXnYYTly/Dya0G4jGJ8ld0mcOqpo3AgSm+4DUNRuIxh/yLrdvw/IlayOvUUnfsSMHN/3HPbnlewYa3OSy2jSL4DJkkHMmrZcSnco4F1jxpAsF9lN3Dh+Cf8j6DGHvJZ/4j69guN8AW62ZXUM0zjWAAAAAElFTkSuQmCC",
-                "k": "LeftPanelStates.000.Image",
-                "vt": "b",
-                "u": null,
-                "q": "g",
-                "sts": "2018-09-03T13:51:32.099116+02:00",
-                "rts": "2018-09-03T13:51:35.3033155+02:00"
-            },
-            {
-                "p": "StatesAndCounters",
-                "v": {
-                    "de": "Ein",
-                    "en": "Off"
-                },
-                "k": "LeftPanelStates.000.Text",
-                "vt": "dss",
-                "u": null,
-                "q": "g",
-                "sts": "2018-09-03T13:51:32.099116+02:00",
-                "rts": "2018-09-03T13:51:35.3033155+02:00"
-            },
-            {
-                "p": "StatesAndCounters",
-                "k": "LeftPanelStates.000.Value",
-                "vt": "n",
-                "u": null,
-                "q": "b",
-                "sts": "2018-09-03T13:51:32.099116+02:00",
-                "rts": "2018-09-03T13:51:35.3033155+02:00"
-            },
-            {
-                "p": "StatesAndCounters",
-                "v": 0,
-                "k": "LeftPanelStates.000.IsVisible",
-                "vt": "i",
-                "u": null,
-                "q": "g",
-                "sts": "2018-09-03T13:51:32.099116+02:00",
-                "rts": "2018-09-03T13:51:35.3033155+02:00"
-            }
-        ],
-        "conds": [
-            {
-                "p": "AlarmsAndErrors",
-                "k": "ns=2;s=Simu.0000000002AaBb.0002-ConditionError01",
-                "s": "ns=2;s=Simu.0000000002AaBb",
-                "as": 1,
-                "sv": 1000,
-                "ls": null,
-                "lm": {
-                    "de": "Dies ist ein Fehler",
-                    "en": "This is an error"
-                },
-                "vls": {
-                    "SourceNode": {
-                        "t": "n"
-                    },
-                    "AckedState/Id": {
-                        "v": 0,
-                        "t": "i"
-                    }
-                },
-                "sts": "2018-09-03T13:53:08.1804467+02:00",
-                "rts": "2018-09-03T13:53:08.4125751+02:00"
-            },
-            {
-                "p": "AlarmsAndErrors",
-                "k": "ns=2;s=Simu.0000000002AaBb.0002-ConditionMaintenance01",
-                "s": "ns=2;s=Simu.0000000002AaBb",
-                "as": 1,
-                "sv": 200,
-                "ls": null,
-                "lm": {
-                    "de": "Dies ist eine Wartung",
-                    "en": "This is a maintenance"
-                },
-                "vls": {
-                    "SourceNode": {
-                        "t": "n"
-                    },
-                    "AckedState/Id": {
-                        "v": 0,
-                        "t": "i"
-                    }
-                },
-                "sts": "2018-09-03T13:53:08.8505748+02:00",
-                "rts": "2018-09-03T13:53:09.4075737+02:00"
-            }
-        ]
-    }
+  {
+    "tmid": "0000000002aabb",
+    "itds": [
+      {
+        "p": "StatesAndCounters",
+        "v": 0,
+        "k": "LeftPanelStates.000.State",
+        "vt": "i",
+        "u": null,
+        "q": "g",
+        "sts": "2018-09-03T13:51:32.099116+02:00",
+        "rts": "2018-09-03T13:51:35.3033155+02:00"
+      },
+      {
+        "p": "StatesAndCounters",
+        "v": "iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAG9SURBVFhH7ZY9SANBEEbvTCIWapXCMlYBqyiks0ghWIqokMpesBNSaClCrIQU2ghaBEFsgtgY7QJiZ28jVgoRsRIVyfnmbhAhhtvF5CIkDz5mdnZnd3bvh3X69Dxuo9HYcF13RNvGeJ4XI29L/V3Mq/iWxKSAGybKaMCWcbV3aq2g8Ee/APwERZwF4XBIzDB+Fve7AGIX2GrQNGIBpRwpANWCmBksVkRCSuUxx752G8H4CnoY0HbXkALk6M79liFs+Aod4L6gJ7SNTpENZWR1av8XTiPJ80xrM3pYfA/dowLFxDUcHSw8j+S9kK+hiqa0KxRXbRPMNYQZC1rh6M5XkHzfg6jMv2IdfeLbwy7ysqO/wBw1TE6n/JVO/wcSalvStkcgkLOKWUSjSB5BAb1JX0fhqLPoUo/9GjOjXdHAokfoGZX05KKFhdOR77ptUP0akhfHGHY7LXnYYTly/Dya0G4jGJ8ld0mcOqpo3AgSm+4DUNRuIxh/yLrdvw/IlayOvUUnfsSMHN/3HPbnlewYa3OSy2jSL4DJkkHMmrZcSnco4F1jxpAsF9lN3Dh+Cf8j6DGHvJZ/4j69guN8AW62ZXUM0zjWAAAAAElFTkSuQmCC",
+        "k": "LeftPanelStates.000.Image",
+        "vt": "b",
+        "u": null,
+        "q": "g",
+        "sts": "2018-09-03T13:51:32.099116+02:00",
+        "rts": "2018-09-03T13:51:35.3033155+02:00"
+      },
+      {
+        "p": "StatesAndCounters",
+        "v": {
+          "de": "Ein",
+          "en": "Off"
+        },
+        "k": "LeftPanelStates.000.Text",
+        "vt": "dss",
+        "u": null,
+        "q": "g",
+        "sts": "2018-09-03T13:51:32.099116+02:00",
+        "rts": "2018-09-03T13:51:35.3033155+02:00"
+      },
+      {
+        "p": "StatesAndCounters",
+        "k": "LeftPanelStates.000.Value",
+        "vt": "n",
+        "u": null,
+        "q": "b",
+        "sts": "2018-09-03T13:51:32.099116+02:00",
+        "rts": "2018-09-03T13:51:35.3033155+02:00"
+      },
+      {
+        "p": "StatesAndCounters",
+        "v": 0,
+        "k": "LeftPanelStates.000.IsVisible",
+        "vt": "i",
+        "u": null,
+        "q": "g",
+        "sts": "2018-09-03T13:51:32.099116+02:00",
+        "rts": "2018-09-03T13:51:35.3033155+02:00"
+      }
+    ],
+    "conds": [
+      {
+        "p": "AlarmsAndErrors",
+        "k": "ns=2;s=Simu.0000000002AaBb.0002-ConditionError01",
+        "s": "ns=2;s=Simu.0000000002AaBb",
+        "as": 1,
+        "sv": 1000,
+        "ls": null,
+        "lm": {
+          "de": "Dies ist ein Fehler",
+          "en": "This is an error"
+        },
+        "vls": {
+          "SourceNode": {
+            "t": "n"
+          },
+          "AckedState/Id": {
+            "v": 0,
+            "t": "i"
+          }
+        },
+        "sts": "2018-09-03T13:53:08.1804467+02:00",
+        "rts": "2018-09-03T13:53:08.4125751+02:00"
+      },
+      {
+        "p": "AlarmsAndErrors",
+        "k": "ns=2;s=Simu.0000000002AaBb.0002-ConditionMaintenance01",
+        "s": "ns=2;s=Simu.0000000002AaBb",
+        "as": 1,
+        "sv": 200,
+        "ls": null,
+        "lm": {
+          "de": "Dies ist eine Wartung",
+          "en": "This is a maintenance"
+        },
+        "vls": {
+          "SourceNode": {
+            "t": "n"
+          },
+          "AckedState/Id": {
+            "v": 0,
+            "t": "i"
+          }
+        },
+        "sts": "2018-09-03T13:53:08.8505748+02:00",
+        "rts": "2018-09-03T13:53:09.4075737+02:00"
+      }
+    ]
+  }
 ]
 ```
 
@@ -429,16 +429,16 @@ The basic structure:
 
 ```json
 [
-    {
-        "tmid": "0000000002aabb",
-        "itds": [],
-        "conds": []
-    },
-    {
-        "tmid": "0000000001aabb",
-        "itds": [],
-        "conds": []
-    },
+  {
+    "tmid": "0000000002aabb",
+    "itds": [],
+    "conds": []
+  },
+  {
+    "tmid": "0000000001aabb",
+    "itds": [],
+    "conds": []
+  }
 ]
 ```
 
@@ -453,4 +453,3 @@ An array of machine data values:
 ## Notes
 
 If you have further questions on data categories, don't hesitate to contact [developer@tapio.one](mailto:developer@tapio.one).
-
