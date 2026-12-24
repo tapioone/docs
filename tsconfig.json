@@ -1,0 +1,10 @@
+{
+  "compilerOptions": {
+    "target": "ES2026",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "noEmit": true
+  },
+  "exclude": ["node_modules", "build", ".docusaurus"]
+}

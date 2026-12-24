@@ -1,19 +1,27 @@
-const { themes } = require('prism-react-renderer');
+import type { Config } from '@docusaurus/types';
+import type { Options as DocsOptions } from '@docusaurus/plugin-content-docs';
+import type { Options as ThemeOptions } from '@docusaurus/theme-classic';
+import type { UserThemeConfig } from '@docusaurus/theme-common';
+import { themes } from 'prism-react-renderer';
+
 const lightCodeTheme = themes.github;
 const darkCodeTheme = themes.dracula;
 darkCodeTheme.plain.backgroundColor = "#333333";
 
-/** @type {import('@docusaurus/types').DocusaurusConfig} */
-module.exports = {
+const config: Config = {
   title: 'tapio Developer Documentation',
   tagline: 'digital. wood. works.',
   url: 'https://developer.tapio.one',
   baseUrl: '/',
   onBrokenLinks: 'throw',
-  onBrokenMarkdownLinks: 'throw',
+  markdown: {
+    hooks: {
+      onBrokenMarkdownLinks: 'throw',
+    },
+  },
   favicon: 'img/favicon.ico',
-  organizationName: 'tapioone', // Usually your GitHub org/user name.
-  projectName: 'docs', // Usually your repo name.
+  organizationName: 'tapioone',
+  projectName: 'docs',
   themeConfig: {
     colorMode: {
       defaultMode: 'dark'
@@ -111,27 +119,27 @@ module.exports = {
       darkTheme: darkCodeTheme,
       additionalLanguages: ['csharp', 'xml-doc']
     },
-  },
+  } satisfies UserThemeConfig,
   presets: [
     [
       '@docusaurus/preset-classic',
       {
         docs: {
-          sidebarPath: require.resolve('./sidebars.js'),
+          sidebarPath: './sidebars.ts',
           editUrl: 'https://github.com/tapioone/docs/edit/master/',
           showLastUpdateTime: true,
           routeBasePath: '/',
           docItemComponent: "@theme/ApiItem"
         },
         theme: {
-          customCss: require.resolve('./src/css/custom.css'),
+          customCss: './src/css/custom.css',
         },
-      },
+      } satisfies { docs: DocsOptions; theme: ThemeOptions },
     ],
   ],
   plugins: [
     [
-      require.resolve("@easyops-cn/docusaurus-search-local"),
+      '@easyops-cn/docusaurus-search-local',
       {
         hashed: true,
         language: ["en"],
@@ -167,3 +175,5 @@ module.exports = {
   ],
   themes: ["docusaurus-theme-openapi-docs"]
 };
+
+export default config;
