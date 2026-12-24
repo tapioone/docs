@@ -206,6 +206,9 @@ importers:
       '@playwright/test':
         specifier: 1.66.1
         version: 1.66.1
+      '@types/node':
+        specifier: 26.6.12
+        version: 26.6.12
       '@types/react':
         specifier: 19.3.4
         version: 19.3.4
@@ -10972,7 +10975,7 @@ snapshots:
   '@types/glob@5.0.38':
     dependencies:
       '@types/minimatch': 5.1.2
-      '@types/node': 8.10.66
+      '@types/node': 26.6.12
 
   '@types/hast@3.0.5':
     dependencies:
@@ -11016,7 +11019,7 @@ snapshots:
 
   '@types/mkdirp@0.5.2':
     dependencies:
-      '@types/node': 8.10.66
+      '@types/node': 26.6.12
 
   '@types/ms@2.1.0': {}
 
@@ -11068,11 +11071,11 @@ snapshots:
   '@types/rimraf@2.0.5':
     dependencies:
       '@types/glob': 5.0.38
-      '@types/node': 8.10.66
+      '@types/node': 26.6.12
 
   '@types/sax@1.2.7':
     dependencies:
-      '@types/node': 17.0.45
+      '@types/node': 26.6.12
 
   '@types/send@0.17.6':
     dependencies:
