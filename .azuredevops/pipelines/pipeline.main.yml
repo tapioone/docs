@@ -32,36 +32,16 @@ stages:
           - checkout: self
             clean: true
 
-          - template: BuildTemplates/steps/install-node-from-nvmrc.yml@deployment
-            parameters:
-              versionFilePath: ${{ variables.appDirectory }}/.nvmrc
+          - template: template.install-dependencies.yml
 
-          - task: Npm@1
-            displayName: "npm ci"
-            inputs:
-              command: ci
-              workingDir: ${{ variables.appDirectory }}
+          - pwsh: pnpm run format:check
+            displayName: pnpm run format:check
 
-          - task: Npm@1
-            displayName: "npm run format:check"
-            inputs:
-              command: custom
-              customCommand: "run format:check"
-              workingDir: ${{ variables.appDirectory }}
+          - pwsh: pnpm run typecheck
+            displayName: pnpm run typecheck
 
-          - task: Npm@1
-            displayName: "npm run typecheck"
-            inputs:
-              command: custom
-              customCommand: "run typecheck"
-              workingDir: ${{ variables.appDirectory }}
-
-          - task: Npm@1
-            displayName: "npm run build"
-            inputs:
-              command: custom
-              customCommand: "run build"
-              workingDir: ${{ variables.appDirectory }}
+          - pwsh: pnpm run build
+            displayName: pnpm run build
 
           - publish: ${{ variables.appDirectory }}/build
             artifact: ${{ variables.appArtifactName }}
@@ -77,15 +57,7 @@ stages:
           projectName: github.com/tapioone/docs
           scanDirectory: ${{ variables.appDirectory }}
           preSteps:
-            - template: BuildTemplates/steps/install-node-from-nvmrc.yml@deployment
-              parameters:
-                versionFilePath: ${{ variables.appDirectory }}/.nvmrc
-
-            - task: Npm@1
-              displayName: "npm ci"
-              inputs:
-                command: ci
-                workingDir: ${{ variables.appDirectory }}
+            - template: /.azuredevops/pipelines/template.install-dependencies.yml@self
 
   - stage: preview
     dependsOn: build
