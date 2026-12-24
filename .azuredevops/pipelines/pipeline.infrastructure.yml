@@ -1,0 +1,69 @@
+trigger:
+  branches:
+    include:
+      - master
+  paths:
+    include:
+      - .azuredevops/infrastructure
+      - .azuredevops/pipelines/pipeline.infrastructure.yml
+
+pr:
+  branches:
+    include:
+      - '*'
+  paths:
+    include:
+      - .azuredevops/infrastructure
+      - .azuredevops/pipelines/pipeline.infrastructure.yml
+
+resources:
+  repositories:
+    - repository: deployment
+      type: git
+      name: tapio/tapio.Deployment
+
+pool:
+  vmImage: ubuntu-26.04
+
+variables:
+  ProductPrefix: docs
+
+stages:
+  - stage: build
+    dependsOn: []
+    variables:
+      InfrastructureDirectory: $(Build.SourcesDirectory)/.azuredevops/infrastructure
+    jobs:
+      - template: BuildTemplates/jobs/build-bicep.yml@deployment
+        parameters:
+          BicepFilePath: ${{ variables.InfrastructureDirectory }}/main.bicep
+          BicepParamFilePaths:
+            - ${{ variables.InfrastructureDirectory }}/main.preview.bicepparam
+            - ${{ variables.InfrastructureDirectory }}/main.prod.bicepparam
+
+  - stage: preview
+    dependsOn: build
+    condition: and(succeeded(), ne(variables['Build.Reason'], 'PullRequest'))
+    jobs:
+      - template: BuildTemplates/jobs/deploy-arm-template.yml@deployment
+        parameters:
+          ArmParametersFileName: main.preview.json
+          AzureDevOpsEnvironmentName: Docs-preview
+          DeploymentName: ci-$(Build.BuildId)
+          EnvironmentName: preview
+          ServiceConnectionName: tapio-devtest(SPN)
+          SubscriptionId: 52733b95-73f4-443e-8cf5-52bd637fe565
+          ResourceGroupNamePrefix: ${{ variables.ProductPrefix }}
+
+  - stage: prod
+    dependsOn: preview
+    jobs:
+      - template: BuildTemplates/jobs/deploy-arm-template.yml@deployment
+        parameters:
+          ArmParametersFileName: main.prod.json
+          AzureDevOpsEnvironmentName: Docs-prod
+          DeploymentName: ci-$(Build.BuildId)
+          EnvironmentName: prod
+          ServiceConnectionName: tapio-prod(SPN)
+          SubscriptionId: 78557df6-0aaa-4854-ba5b-297e394930b1
+          ResourceGroupNamePrefix: ${{ variables.ProductPrefix }}
