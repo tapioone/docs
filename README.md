@@ -46,8 +46,6 @@ pnpm test
 ```
 
 Playwright starts the Azure Static Web Apps emulator on port 4280 and serves `build/`.
-Rebuild after changing the site.
-The Legal Notice check needs internet access to reach `www.tapio.one`.
 
 ## Contributing
 
