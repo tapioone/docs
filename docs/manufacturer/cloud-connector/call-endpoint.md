@@ -26,7 +26,7 @@ To call another tapio resource through the CloudConnector, you first need to ada
 
 :::tip
 
-[Configuring a NodeId](./configuration#node-identifier).
+[Configuring a NodeId](./configuration.md#node-identifier).
 
 :::
 

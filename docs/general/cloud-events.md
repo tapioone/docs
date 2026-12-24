@@ -324,7 +324,7 @@ Note that service partner data can only be consumed via tapio's Global Discovery
 
 ## Data Deletion Required Event
 
-See [Customer Data](./customer-data).
+See [Customer Data](./customer-data.md).
 
 `one.tapio.selfservice.application.customerdatadeletionrequired`
 

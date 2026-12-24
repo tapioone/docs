@@ -180,7 +180,7 @@ Execute a command using the REST API requires you to execute:
 
 :::note
 
-A [JWT Bearer token](https://tools.ietf.org/html/rfc7519) is required as authentication header and the `MachineCommanding`-Capability should be set, see [Register tapio Application](../general/register-tapio-application) and [-authentication](../general/authentication) for details.
+A [JWT Bearer token](https://tools.ietf.org/html/rfc7519) is required as authentication header and the `MachineCommanding`-Capability should be set, see [Register tapio Application](../general/register-tapio-application.md) and [-authentication](../general/authentication.md) for details.
 This function ensures that only one instance of a command, such as `EdgeHeating-On`, can run at a time.
 Use the ResourceId `https://tapiousers.onmicrosoft.com/CoreApi` for the token request otherwise you get an Unauthorized.
 

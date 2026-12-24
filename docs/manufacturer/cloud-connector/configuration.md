@@ -166,11 +166,11 @@ If no location is set in the configuration, the CloudConnector will use the `AiA
 
 ## Module Configuration
 
-Each module has a unique configuration model. Have a look at the [documentation](./#module-structure) of the module you want to configure.
+Each module has a unique configuration model. Have a look at the [documentation](./index.md#module-structure) of the module you want to configure.
 
 ### OPC UA Client Configuration
 
-Some modules like the [file transfer](../../machine-data/file-transfer) or [call endpoint module](./call-endpoint) contain a OPC UA client which has to be configured according to the documentation of the module in charge. Configuration patterns for [authentication](#authentication) and [node identifiers](#node-identifier) are reused in multiple modules.
+Some modules like the [file transfer](../../machine-data/file-transfer.md) or [call endpoint module](./call-endpoint.md) contain a OPC UA client which has to be configured according to the documentation of the module in charge. Configuration patterns for [authentication](#authentication) and [node identifiers](#node-identifier) are reused in multiple modules.
 
 #### Authentication
 

@@ -8,10 +8,10 @@ It can be used to get the current state of tapio machines.
 
 :::note
 
-To be able to make requests to the State API, you first need to [register a tapio application](../general/register-tapio-application) and assign machines to the application. **You won't receive data** for machines that are not assigned to your application.
+To be able to make requests to the State API, you first need to [register a tapio application](../general/register-tapio-application.md) and assign machines to the application. **You won't receive data** for machines that are not assigned to your application.
 
 **Authentication** for State API is done via Azure AD B2C.
-See our [guide on authentication](../general/authentication#non-interactive-authentication) for more details.
+See our [guide on authentication](../general/authentication.md#non-interactive-authentication) for more details.
 
 :::
 
@@ -55,12 +55,12 @@ Basic structure of request body is a `JSON` array of machine queries:
 
 Each machine query has the following properties:
 
-| Property | Description                                                                                                                   |
-| -------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| tmid     | string: The tapio machine id                                                                                                  |
-| ks       | array of strings: List of [item data](./tapio-data-categories#item-data) keys to return, returns **ALL** item data when empty |
-| excond   | optional bool: return also [condition](./tapio-data-categories#condition) states in response                                  |
-| exitd    | optional bool: do not return any data item information in response, overrules `ks`                                            |
+| Property | Description                                                                                                                      |
+| -------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| tmid     | string: The tapio machine id                                                                                                     |
+| ks       | array of strings: List of [item data](./tapio-data-categories.md#item-data) keys to return, returns **ALL** item data when empty |
+| excond   | optional bool: return also [condition](./tapio-data-categories.md#condition) states in response                                  |
+| exitd    | optional bool: do not return any data item information in response, overrules `ks`                                               |
 
 Example request:
 
@@ -97,11 +97,11 @@ Basic structure of response body is a `JSON` array of machine queries:
 
 Each machine query has the following properties:
 
-| Property | Description                                                                 |
-| -------- | --------------------------------------------------------------------------- |
-| tmid     | string: The tapio machine id                                                |
-| itds     | array of [item date](./tapio-data-categories#item-data): List of item data. |
-| conds    | array of [condition](./tapio-data-categories#condition): List of condition. |
+| Property | Description                                                                    |
+| -------- | ------------------------------------------------------------------------------ |
+| tmid     | string: The tapio machine id                                                   |
+| itds     | array of [item date](./tapio-data-categories.md#item-data): List of item data. |
+| conds    | array of [condition](./tapio-data-categories.md#condition): List of condition. |
 
 ```json
 [
@@ -113,7 +113,7 @@ Each machine query has the following properties:
 ]
 ```
 
-The struct of [itds](./tapio-data-categories#item-data) and [conds](./tapio-data-categories#condition) are described.
+The struct of [itds](./tapio-data-categories.md#item-data) and [conds](./tapio-data-categories.md#condition) are described.
 
 ```json
 [
@@ -247,12 +247,12 @@ Basic structure of request body is a `JSON` array of machine queries:
 
 Each machine query has the following properties:
 
-| Property | Description                                                                                                                   |
-| -------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| tmid     | string: The tapio machine id                                                                                                  |
-| ks       | array of strings: List of [item data](./tapio-data-categories#item-data) keys to return, returns **ALL** item data when empty |
-| excond   | optional bool: return also [condition](./tapio-data-categories#condition) states in response                                  |
-| exitd    | optional bool: do not return any data item information in response, overrules `ks`                                            |
+| Property | Description                                                                                                                      |
+| -------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| tmid     | string: The tapio machine id                                                                                                     |
+| ks       | array of strings: List of [item data](./tapio-data-categories.md#item-data) keys to return, returns **ALL** item data when empty |
+| excond   | optional bool: return also [condition](./tapio-data-categories.md#condition) states in response                                  |
+| exitd    | optional bool: do not return any data item information in response, overrules `ks`                                               |
 
 Example request:
 
@@ -319,6 +319,6 @@ Basic structure of response body is a `JSON` object:
 }
 ```
 
-You will find a detailed description on the response object within our documentation about [Data Categories - Last known state](./tapio-data-categories#last-known-state).
+You will find a detailed description on the response object within our documentation about [Data Categories - Last known state](./tapio-data-categories.md#last-known-state).
 
-[Read historical data](./historical-data)
+[Read historical data](./historical-data.md)

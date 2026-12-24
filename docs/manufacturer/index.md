@@ -18,9 +18,9 @@ It is also possible to interact with machines that are not tapio-ready through t
 
 ## General
 
-To be able to make requests to the manufacturer API, you first need to [register a tapio application](../general/register-tapio-application) for your manufacturer subscription.
+To be able to make requests to the manufacturer API, you first need to [register a tapio application](../general/register-tapio-application.md) for your manufacturer subscription.
 **You won't be able to manage machines** which are not machines you created.\
-**Authentication** for Management API is done via Azure AAD. See our [guide on authentication](../general/authentication#non-interactive-authentication) for more details.
+**Authentication** for Management API is done via Azure AAD. See our [guide on authentication](../general/authentication.md#non-interactive-authentication) for more details.
 
 :::note
 
@@ -34,13 +34,13 @@ Use the `Authorization: Bearer ey...` header with your token for all requests.
 
 ## Overview
 
-Go to [manufacturer routes](./manufacturer-section), to get an overview over the existing routes.
+Go to [manufacturer routes](./manufacturer-section.md), to get an overview over the existing routes.
 
-See [machine onboarding workflow](./machine-onboarding-workflow), to view a description on how to onboard machines via the api,
+See [machine onboarding workflow](./machine-onboarding-workflow.md), to view a description on how to onboard machines via the api,
 
-Refer to [reporting workflow](./reporting-workflow), if you want to retrieve information on how your customer use your machines.
+Refer to [reporting workflow](./reporting-workflow.md), if you want to retrieve information on how your customer use your machines.
 
 If you're a developer and want to issue licenses for your applications, see the
-[licensing workflow](./licensing-workflow)
+[licensing workflow](./licensing-workflow.md)
 
-Finally, if you're an app developer and want to know if a certain machine is assigned to one of your applications, refer to [accessing assigned machines](./access-assigned-machines).
+Finally, if you're an app developer and want to know if a certain machine is assigned to one of your applications, refer to [accessing assigned machines](./access-assigned-machines.md).
