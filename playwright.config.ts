@@ -3,7 +3,7 @@ import { defineConfig } from '@playwright/test';
 const baseURL = 'http://127.0.0.1:4280';
 
 export default defineConfig({
-  testDir: './tests',
+  testMatch: 'e2e.spec.ts',
   fullyParallel: true,
   workers: 2,
   forbidOnly: !!process.env.CI,
