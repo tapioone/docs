@@ -37,6 +37,18 @@ Start the server
 pnpm start
 ```
 
+## Test the production build
+
+```bash
+pnpm exec playwright install chromium --only-shell
+pnpm run build
+pnpm test
+```
+
+Playwright starts the Azure Static Web Apps emulator on port 4280 and serves `build/`.
+Rebuild after changing the site.
+The Legal Notice check needs internet access to reach `www.tapio.one`.
+
 ## Contributing
 
 Run `pnpm run format` to format all Markdown and MDX files with Oxfmt, including regenerated OpenAPI pages.
