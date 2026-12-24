@@ -15,8 +15,8 @@ To be prepared for that situation we recommend tagging a customers data with the
 
 ```json
 {
-    "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19",
-    "applicationId": "9d311e9d-b8ff-491a-b558-cbe7293ee936"
+  "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19",
+  "applicationId": "9d311e9d-b8ff-491a-b558-cbe7293ee936"
 }
 ```
 
@@ -32,8 +32,8 @@ When your application has deleted the data of a given customer, you can notify t
 
 ```json
 {
-    "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19",
-    "applicationId": "9d311e9d-b8ff-491a-b558-cbe7293ee936"
+  "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19",
+  "applicationId": "9d311e9d-b8ff-491a-b558-cbe7293ee936"
 }
 ```
 

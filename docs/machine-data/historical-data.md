@@ -187,8 +187,8 @@ The condition data api allows to receive the state of conditions over a specific
 
 ```json
 {
-  "from":"2018-06-05T08:15:29.1234Z",
-  "to":"2018-06-10T08:15:29.1234Z"
+  "from": "2018-06-05T08:15:29.1234Z",
+  "to": "2018-06-10T08:15:29.1234Z"
 }
 ```
 

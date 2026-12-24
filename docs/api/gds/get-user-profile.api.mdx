@@ -20,20 +20,13 @@ import TabItem from "@theme/TabItem";
 import Heading from "@theme/Heading";
 import Translate from "@docusaurus/Translate";
 
-<Heading
-  as={"h1"}
-  className={"openapi__heading"}
-  children={"Get User Profile"}
->
-</Heading>
+<Heading as={"h1"} className={"openapi__heading"} children={"Get User Profile"}></Heading>
 
 <MethodEndpoint
   method={"get"}
   path={"/api/userProfile/{email}"}
   context={"endpoint"}
->
-  
-</MethodEndpoint>
+></MethodEndpoint>
 
 Get the profile of a user via email address.
 
@@ -47,28 +40,12 @@ To check if the `User` has a `License` for your `tapio-Application` you have to 
 It is not recommended to poll the **Global Discovery Service API** and detect those changes yourself.
 Instead we encourage you to setup a CloudEvent endpoint and listen for `License`-related changes.
 
-<Heading
-  id={"request"}
-  as={"h2"}
-  className={"openapi-tabs__heading"}
->
+<Heading id={"request"} as={"h2"} className={"openapi-tabs__heading"}>
   <Translate id="theme.openapi.request.title">Request</Translate>
 </Heading>
 
-<ParamsDetails
-  {...require("./get-user-profile.ParamsDetails.json")}
->
-  
-</ParamsDetails>
+<ParamsDetails {...require("./get-user-profile.ParamsDetails.json")}></ParamsDetails>
 
-<RequestSchema
-  {...require("./get-user-profile.RequestSchema.json")}
->
-  
-</RequestSchema>
+<RequestSchema {...require("./get-user-profile.RequestSchema.json")}></RequestSchema>
 
-<StatusCodes
-  {...require("./get-user-profile.StatusCodes.json")}
->
-  
-</StatusCodes>
+<StatusCodes {...require("./get-user-profile.StatusCodes.json")}></StatusCodes>

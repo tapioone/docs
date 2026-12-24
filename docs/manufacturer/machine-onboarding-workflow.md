@@ -16,7 +16,7 @@ The entry point of the workflow is the creation of the machine in the manufactur
   "serialNumber": "1122334455667788", // Serial number of the machine
   "deviceType": "Machine", // Enum (default 'Machine'). 'Machine' - means classic machine. 'SmartDevice' - smart devices like Raspberry
   "deviceSubType": "sub type", // Device sub type, which can be provided as additional classification of the machine
-  "tmidPostfix":"1122334455667788" // The postfix which will be used to generate tapioMachineId(manufacturerId + tmidPostfix)
+  "tmidPostfix": "1122334455667788" // The postfix which will be used to generate tapioMachineId(manufacturerId + tmidPostfix)
 }
 ```
 
@@ -24,7 +24,7 @@ The entry point of the workflow is the creation of the machine in the manufactur
 
 ```json
 {
-  "tmid":"tdmtest1122334455667788"
+  "tmid": "tdmtest1122334455667788"
 }
 ```
 
@@ -43,8 +43,8 @@ In this step we create a cloud connector in the tapio ecosystem and configure it
 ```json
 {
   "displayName": "Test Machine", // Display name of the cloud connector
-  "tmids": [ "1122334455667788" ], // Serial number of the associated machines. Usually a cloud connector serves just a single machine.
-  "publicClientCertificate": "<your certificate here, which will expire in 50 years>", // Public key of the client certificate, which will be used to secure communication between cloud connector and cloud. In case that this property is not specified, the certificate will be generated automatically. The client certificate should expire in 50 years.
+  "tmids": ["1122334455667788"], // Serial number of the associated machines. Usually a cloud connector serves just a single machine.
+  "publicClientCertificate": "<your certificate here, which will expire in 50 years>" // Public key of the client certificate, which will be used to secure communication between cloud connector and cloud. In case that this property is not specified, the certificate will be generated automatically. The client certificate should expire in 50 years.
 }
 ```
 
@@ -52,7 +52,7 @@ In this step we create a cloud connector in the tapio ecosystem and configure it
 
 ```json
 {
-  "ccid":"Nob9tAIG6z6QnS4-GeF_KVPS3j-eGQnMKA9A8b4KA0Jvb5WtAlE6-T2eA2hk5MkEBj1_pB9GJANdCgO261bZZw"
+  "ccid": "Nob9tAIG6z6QnS4-GeF_KVPS3j-eGQnMKA9A8b4KA0Jvb5WtAlE6-T2eA2hk5MkEBj1_pB9GJANdCgO261bZZw"
 }
 ```
 
@@ -97,7 +97,7 @@ If we want to create global metadata, we have to use this route:
 
 ```json
 {
-    // Display template
+  // Display template
 }
 ```
 
@@ -120,7 +120,7 @@ If we want to create metadata for a specific application, we have to use the rou
 
 ```json
 {
-    // Display template
+  // Display template
 }
 ```
 

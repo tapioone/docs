@@ -175,18 +175,22 @@ curl -X POST \
 ```javascript
 var request = require("request");
 
-var options = { method: 'POST',
-  url: 'https://login.microsoftonline.com/tapiousers.onmicrosoft.com/oauth2/token',
-  headers:
-   { 'Cache-Control': 'no-cache',
-     'Content-Type': 'application/x-www-form-urlencoded',
-     Accept: 'application/json' },
-  form:
-   { grant_type: 'client_credentials',
-     scope: 'openid',
-     resource: 'APPLICATION_URI',
-     client_id: 'YOUR_CLIENT_ID',
-     client_secret: 'YOUR_CLIENT_SECRET' } };
+var options = {
+  method: "POST",
+  url: "https://login.microsoftonline.com/tapiousers.onmicrosoft.com/oauth2/token",
+  headers: {
+    "Cache-Control": "no-cache",
+    "Content-Type": "application/x-www-form-urlencoded",
+    Accept: "application/json",
+  },
+  form: {
+    grant_type: "client_credentials",
+    scope: "openid",
+    resource: "APPLICATION_URI",
+    client_id: "YOUR_CLIENT_ID",
+    client_secret: "YOUR_CLIENT_SECRET",
+  },
+};
 
 request(options, function (error, response, body) {
   if (error) throw new Error(error);

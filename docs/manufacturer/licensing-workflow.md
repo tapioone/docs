@@ -38,13 +38,13 @@ To create the license use the following route:
 ```json
 {
   "data": {
-    "name": "Example license",  // Name of your license (required).
+    "name": "Example license", // Name of your license (required).
     "issuedAt": "2020-04-03T00:00:00", // Time the license was issued (required).
     "machineCount": 1, // Number of machines, that can be assigned to this license (usually 1) (required).
     "serialNumber": "serial.myapp.2345", // Your serial number (required).
     "validFrom": "2020-04-03T00:00:00", // Start time of your license (required).
     "validTo": "2021-03-30T00:00:00" // Expiry date of your license (required).
-   }
+  }
 }
 ```
 
@@ -77,18 +77,18 @@ After creating a license, it can be retrieved using the unique combination of ap
 
 ```json
 {
-    "id": "c91d01ba-b4b8-4510-99d6-0c984f26420e", // id of the license
-    "createdAt": "2020-05-11T14:58:48.3777842+00:00", // creation date
-    "tapioMachineId": "ma1234567890", // id of the machine
-    "applicationId": "b19fbf71-7c32-4a51-aab5-c1bc3b3eb5b7", // targetApplicationId
-    "data": {
-      "name": "Example license",  // Name of your license
-      "issuedAt": "2020-04-03T00:00:00", // Time the license was issued
-      "machineCount": 1, // Number of machines, that can be assigned to this license.
-      "serialNumber": "serial.myapp.2345", // Your serial number.
-      "validFrom": "2020-04-03T00:00:00", // Start time of your license
-      "validTo": "2021-03-30T00:00:00" // Expiry date of your license
-    }
+  "id": "c91d01ba-b4b8-4510-99d6-0c984f26420e", // id of the license
+  "createdAt": "2020-05-11T14:58:48.3777842+00:00", // creation date
+  "tapioMachineId": "ma1234567890", // id of the machine
+  "applicationId": "b19fbf71-7c32-4a51-aab5-c1bc3b3eb5b7", // targetApplicationId
+  "data": {
+    "name": "Example license", // Name of your license
+    "issuedAt": "2020-04-03T00:00:00", // Time the license was issued
+    "machineCount": 1, // Number of machines, that can be assigned to this license.
+    "serialNumber": "serial.myapp.2345", // Your serial number.
+    "validFrom": "2020-04-03T00:00:00", // Start time of your license
+    "validTo": "2021-03-30T00:00:00" // Expiry date of your license
+  }
 }
 ```
 
@@ -111,24 +111,24 @@ The route uses continuation tokens for server-side paging. In order to access th
 
 ```json
 {
-    "items": [
-      {
-        "id": "c91d01ba-b4b8-4510-99d6-0c984f26420e", // id of the license
-        "createdAt": "2020-05-11T14:58:48.3777842+00:00", // creation date
-        "tapioMachineId": "ma1234567890", // id of the machine
-        "applicationId": "b19fbf71-7c32-4a51-aab5-c1bc3b3eb5b7", // targetApplicationId
-        "data": {
-          "name": "Example license",  // Name of your license
-          "issuedAt": "2020-04-03T00:00:00", // Time the license was issued
-          "machineCount": 1, // Number of machines, that can be assigned to this license.
-          "serialNumber": "serial.myapp.2345", // Your serial number.
-          "validFrom": "2020-04-03T00:00:00", // Start time of your license
-          "validTo": "2021-03-30T00:00:00" // Expiry date of your license
-        }
+  "items": [
+    {
+      "id": "c91d01ba-b4b8-4510-99d6-0c984f26420e", // id of the license
+      "createdAt": "2020-05-11T14:58:48.3777842+00:00", // creation date
+      "tapioMachineId": "ma1234567890", // id of the machine
+      "applicationId": "b19fbf71-7c32-4a51-aab5-c1bc3b3eb5b7", // targetApplicationId
+      "data": {
+        "name": "Example license", // Name of your license
+        "issuedAt": "2020-04-03T00:00:00", // Time the license was issued
+        "machineCount": 1, // Number of machines, that can be assigned to this license.
+        "serialNumber": "serial.myapp.2345", // Your serial number.
+        "validFrom": "2020-04-03T00:00:00", // Start time of your license
+        "validTo": "2021-03-30T00:00:00" // Expiry date of your license
       }
-    ],
-    "pagination": {
-      "continuationToken": "-RID:IDVQdYALe2seBzAQAAAAAAAA==", // The continuation token to access the next page. Null or empty if there are no further pages.
+    }
+  ],
+  "pagination": {
+    "continuationToken": "-RID:IDVQdYALe2seBzAQAAAAAAAA==" // The continuation token to access the next page. Null or empty if there are no further pages.
   }
 }
 ```
@@ -159,8 +159,8 @@ To create a bundle for a customer you first have to retrieve a bundle definition
       "id": "78ff519c-9c58-405c-a41e-6d8f5150f44e",
       "displayName": "Edgeband Management Set 'Classic'",
       "supportedPeriods": [
-          "R/P1Y" // Supported periods like R/P1Y (ISO 8601 repeating intervals)
-          ],
+        "R/P1Y" // Supported periods like R/P1Y (ISO 8601 repeating intervals)
+      ],
       "licenses": [
         {
           "applicationId": "60dfa00f-1245-425d-83cd-d20bd638c15b",
@@ -196,7 +196,8 @@ To create a bundle you have to call the route with the following information. Af
   "bundleDefinitionId": "3fa85f64-5717-4562-b3fc-2c963f66afa6", // Id of the bundle definition you want to create an instance of (required).
   "subscriptionId": "3fa85f64-5717-4562-b3fc-2c963f66afa6", // Subscription id of the customer (required).
   "externalId": "string", // External id to have an unique identifier for the license (optional).
-  "licenses": [ // List of license so you can override the count of the definition. (optional).
+  "licenses": [
+    // List of license so you can override the count of the definition. (optional).
     {
       "applicationId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
       "count": 0, // The count to define how many licenses of this application should be ordered.
@@ -241,24 +242,25 @@ You can call this route to query all your created bundles.
   "continuationToken": "string",
   "data": [
     {
-        "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",  // Id of the bundle
-        "salesChannel": { // Current sales channel
-            "type": "API",  // Type of the channel (API, CloudBlueCommerce, Admin)
-        },
-        "bundleDefinitionId": "3fa85f64-5717-4562-b3fc-2c963f66afa6", // Bundle definition id
-        "subscriptionId": "3fa85f64-5717-4562-b3fc-2c963f66afa6", // Subscription id of the owner of the bundle.
-        "externalId": "string", // External id to have a unique identifier for these bundle
-        "licenses": [
-            {
-            "licenseId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-            "applicationId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-            "count": 0, // Count of the licenses for this application
-            "comment": "string" // Comment of the license // (optional)
-            }
-        ],
-        "provisioningState": "Creating", // Provisioning state of the bundle (Creating, Updating, Succeeded, Failed, Deleting, Deleted)
-        "bundleState": "Active", // State of the bundle (Active, Paused)
-        "comment": "string"
+      "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6", // Id of the bundle
+      "salesChannel": {
+        // Current sales channel
+        "type": "API" // Type of the channel (API, CloudBlueCommerce, Admin)
+      },
+      "bundleDefinitionId": "3fa85f64-5717-4562-b3fc-2c963f66afa6", // Bundle definition id
+      "subscriptionId": "3fa85f64-5717-4562-b3fc-2c963f66afa6", // Subscription id of the owner of the bundle.
+      "externalId": "string", // External id to have a unique identifier for these bundle
+      "licenses": [
+        {
+          "licenseId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+          "applicationId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+          "count": 0, // Count of the licenses for this application
+          "comment": "string" // Comment of the license // (optional)
+        }
+      ],
+      "provisioningState": "Creating", // Provisioning state of the bundle (Creating, Updating, Succeeded, Failed, Deleting, Deleted)
+      "bundleState": "Active", // State of the bundle (Active, Paused)
+      "comment": "string"
     }
   ]
 }
@@ -280,9 +282,10 @@ After you created a bundle you can query the bundle and can check the state of t
 
 ```json
 {
-  "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",  // Id of the bundle
-  "salesChannel": { // Current sales channel
-    "type": "API",  // Type of the channel (API, CloudBlueCommerce, Admin)
+  "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6", // Id of the bundle
+  "salesChannel": {
+    // Current sales channel
+    "type": "API" // Type of the channel (API, CloudBlueCommerce, Admin)
   },
   "bundleDefinitionId": "3fa85f64-5717-4562-b3fc-2c963f66afa6", // Bundle definition id
   "subscriptionId": "3fa85f64-5717-4562-b3fc-2c963f66afa6", // Subscription id of the owner of the bundle.
@@ -370,7 +373,7 @@ Only works for shop-managed bundles. Gets the current shop expiry date of the bu
 
 ```json
 {
-    "expiryDate": "2021-10-26T00:00:00.000Z" // Expiry date as ISO 8601.
+  "expiryDate": "2021-10-26T00:00:00.000Z" // Expiry date as ISO 8601.
 }
 ```
 
@@ -393,7 +396,7 @@ After creating a license for an application, the next step is to accept the term
 {
   "versionNumber": "1.0.0", // Semantic versioning. Version number needs to exist (optional).
   "contractNumber": "4711", // Your contract number (required).
-  "acceptedLanguage": "de"  // Two letter language (optional).
+  "acceptedLanguage": "de" // Two letter language (optional).
 }
 ```
 
@@ -415,8 +418,8 @@ After accepting the terms of use of an application, the last step is to assign t
 
 ```json
 {
-    "customerSubscriptionId": "aafb748b-e7ad-4b56-a45c-79a52bf4023d", // Id of the customer subscription (required).
-    "applicationId": "aafb1932-e7ad-4b56-a45c-79a52bf4023d" // Application to which the machine is assigned (required).
+  "customerSubscriptionId": "aafb748b-e7ad-4b56-a45c-79a52bf4023d", // Id of the customer subscription (required).
+  "applicationId": "aafb1932-e7ad-4b56-a45c-79a52bf4023d" // Application to which the machine is assigned (required).
 }
 ```
 

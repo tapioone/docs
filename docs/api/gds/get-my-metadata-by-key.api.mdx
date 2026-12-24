@@ -20,45 +20,22 @@ import TabItem from "@theme/TabItem";
 import Heading from "@theme/Heading";
 import Translate from "@docusaurus/Translate";
 
-<Heading
-  as={"h1"}
-  className={"openapi__heading"}
-  children={"Get My Metadata By Key"}
->
-</Heading>
+<Heading as={"h1"} className={"openapi__heading"} children={"Get My Metadata By Key"}></Heading>
 
 <MethodEndpoint
   method={"get"}
   path={"/api/machine/{tmid}/metadata/my/key/{key}"}
   context={"endpoint"}
->
-  
-</MethodEndpoint>
+></MethodEndpoint>
 
 Gets a specific metadata for the specific machine
 
-<Heading
-  id={"request"}
-  as={"h2"}
-  className={"openapi-tabs__heading"}
->
+<Heading id={"request"} as={"h2"} className={"openapi-tabs__heading"}>
   <Translate id="theme.openapi.request.title">Request</Translate>
 </Heading>
 
-<ParamsDetails
-  {...require("./get-my-metadata-by-key.ParamsDetails.json")}
->
-  
-</ParamsDetails>
+<ParamsDetails {...require("./get-my-metadata-by-key.ParamsDetails.json")}></ParamsDetails>
 
-<RequestSchema
-  {...require("./get-my-metadata-by-key.RequestSchema.json")}
->
-  
-</RequestSchema>
+<RequestSchema {...require("./get-my-metadata-by-key.RequestSchema.json")}></RequestSchema>
 
-<StatusCodes
-  {...require("./get-my-metadata-by-key.StatusCodes.json")}
->
-  
-</StatusCodes>
+<StatusCodes {...require("./get-my-metadata-by-key.StatusCodes.json")}></StatusCodes>

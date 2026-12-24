@@ -26,9 +26,9 @@ If the user has a valid session, interactive authentication can be avoided by us
 >
 > ```javascript
 > var request = {
->    scopes: ["user.read"],
->    prompt: 'login',
-> }
+>   scopes: ["user.read"],
+>   prompt: "login",
+> };
 > userAgentApplication.loginRedirect(request);
 > ```
 
@@ -71,12 +71,12 @@ To fix the issue, you are advised to use the `storeAuthStateInCookie` flag in MS
 
 ```typescript
 this.msal = new Msal.UserAgentApplication({
-    auth: {
-        // ...
-    },
-    cache: {
-        storeAuthStateInCookie: true
-    }
+  auth: {
+    // ...
+  },
+  cache: {
+    storeAuthStateInCookie: true,
+  },
 });
 ```
 

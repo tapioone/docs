@@ -20,43 +20,22 @@ import TabItem from "@theme/TabItem";
 import Heading from "@theme/Heading";
 import Translate from "@docusaurus/Translate";
 
-<Heading
-  as={"h1"}
-  className={"openapi__heading"}
-  children={"Get CloudConnector Profile"}
->
-</Heading>
+<Heading as={"h1"} className={"openapi__heading"} children={"Get CloudConnector Profile"}></Heading>
 
 <MethodEndpoint
   method={"post"}
   path={"/api/cloudConnectorProfile"}
   context={"endpoint"}
->
-  
-</MethodEndpoint>
+></MethodEndpoint>
 
 Gets the CloudConnector profile
 
-<Heading
-  id={"request"}
-  as={"h2"}
-  className={"openapi-tabs__heading"}
->
+<Heading id={"request"} as={"h2"} className={"openapi-tabs__heading"}>
   <Translate id="theme.openapi.request.title">Request</Translate>
 </Heading>
 
-<ParamsDetails>
-  
-</ParamsDetails>
+<ParamsDetails></ParamsDetails>
 
-<RequestSchema
-  {...require("./get-cloud-connector-profile.RequestSchema.json")}
->
-  
-</RequestSchema>
+<RequestSchema {...require("./get-cloud-connector-profile.RequestSchema.json")}></RequestSchema>
 
-<StatusCodes
-  {...require("./get-cloud-connector-profile.StatusCodes.json")}
->
-  
-</StatusCodes>
+<StatusCodes {...require("./get-cloud-connector-profile.StatusCodes.json")}></StatusCodes>

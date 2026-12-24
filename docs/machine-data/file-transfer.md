@@ -100,16 +100,14 @@ This call will return an http response with return code `202` if the request was
   "downloadUrl": "https://url-to-file-download_incl-sas-token",
   "ttl": "P2D",
   "commandType": "TemporaryFileTransferType.GenerateFileForWrite",
-  "inArguments":
-  {
-    "generateOptions":
-    {
+  "inArguments": {
+    "generateOptions": {
       "valueType": "string",
       "value": "- user specific data - will be passed into the argument -"
     }
   },
-  "responseTimeOut" : "00:00:30",
-  "connectionTimeOut" : "00:00:30"
+  "responseTimeOut": "00:00:30",
+  "connectionTimeOut": "00:00:30"
 }
 ```
 
@@ -144,7 +142,7 @@ This call will return an http response with return code `202` if the request was
 
 ```json
 {
-    "correlationId": "d4c45c5f-a234-40e8-b82e-81b4869b6caa"
+  "correlationId": "d4c45c5f-a234-40e8-b82e-81b4869b6caa"
 }
 ```
 
@@ -171,10 +169,10 @@ The timeouts can be set independently. If no timeouts are set, the default value
 
 ```json
 {
-    "enqueueDate": "2019-01-01T13:00:00Z",
-    "status": "Ok",
-    "statusDescription": "",
-    "lastUpdateDate": "2019-01-01T13:05:00Z"
+  "enqueueDate": "2019-01-01T13:00:00Z",
+  "status": "Ok",
+  "statusDescription": "",
+  "lastUpdateDate": "2019-01-01T13:05:00Z"
 }
 ```
 

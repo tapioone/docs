@@ -24,41 +24,22 @@ import Translate from "@docusaurus/Translate";
   as={"h1"}
   className={"openapi__heading"}
   children={"Evaluate subscription consent"}
->
-</Heading>
+></Heading>
 
 <MethodEndpoint
   method={"post"}
   path={"/subscriptions/{subscriptionId}/evaluateConsent"}
   context={"endpoint"}
->
-  
-</MethodEndpoint>
+></MethodEndpoint>
 
 Evaluates if there is consent for the given subscription and consent subject.
 
-<Heading
-  id={"request"}
-  as={"h2"}
-  className={"openapi-tabs__heading"}
->
+<Heading id={"request"} as={"h2"} className={"openapi-tabs__heading"}>
   <Translate id="theme.openapi.request.title">Request</Translate>
 </Heading>
 
-<ParamsDetails
-  {...require("./evaluate-subscription-consent.ParamsDetails.json")}
->
-  
-</ParamsDetails>
+<ParamsDetails {...require("./evaluate-subscription-consent.ParamsDetails.json")}></ParamsDetails>
 
-<RequestSchema
-  {...require("./evaluate-subscription-consent.RequestSchema.json")}
->
-  
-</RequestSchema>
+<RequestSchema {...require("./evaluate-subscription-consent.RequestSchema.json")}></RequestSchema>
 
-<StatusCodes
-  {...require("./evaluate-subscription-consent.StatusCodes.json")}
->
-  
-</StatusCodes>
+<StatusCodes {...require("./evaluate-subscription-consent.StatusCodes.json")}></StatusCodes>

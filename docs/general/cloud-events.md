@@ -125,24 +125,22 @@ Example of structured content mode.
 
 ```json
 {
-    "type": "one.tapio.selfservice.machinetoapplicationassignmentchanged",
-    "specversion" : "1.0",
-    "source": "one.tapio.selfservice",
-    "id": "22d65a83-3716-472a-b2b9-bf28f49f87db",
-    "time": "2020-07-27T12:17:20.1360490Z",
-    "datacontenttype": "application/json",
-    "data": {
-        "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19",
-        "applicationId": "9d311e9d-b8ff-491a-b558-cbe7293ee936",
-        "tmids": {
-            "added": [
-                "hg12345678"
-            ],
-            "removed": []
-        }
-    },
-    "subject": null,
-    "schemaUrl": null,
+  "type": "one.tapio.selfservice.machinetoapplicationassignmentchanged",
+  "specversion": "1.0",
+  "source": "one.tapio.selfservice",
+  "id": "22d65a83-3716-472a-b2b9-bf28f49f87db",
+  "time": "2020-07-27T12:17:20.1360490Z",
+  "datacontenttype": "application/json",
+  "data": {
+    "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19",
+    "applicationId": "9d311e9d-b8ff-491a-b558-cbe7293ee936",
+    "tmids": {
+      "added": ["hg12345678"],
+      "removed": []
+    }
+  },
+  "subject": null,
+  "schemaUrl": null
 }
 ```
 
@@ -152,14 +150,12 @@ Example of structured content mode.
 
 ```json
 {
-    "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19",
-    "applicationId": "9d311e9d-b8ff-491a-b558-cbe7293ee936",
-    "tmids": {
-        "added": [
-            "hg12345678"
-        ],
-        "removed": []
-    }
+  "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19",
+  "applicationId": "9d311e9d-b8ff-491a-b558-cbe7293ee936",
+  "tmids": {
+    "added": ["hg12345678"],
+    "removed": []
+  }
 }
 ```
 
@@ -169,14 +165,12 @@ Example of structured content mode.
 
 ```json
 {
-    "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19",
-    "applicationId": "9d311e9d-b8ff-491a-b558-cbe7293ee936",
-    "users": {
-        "added": [
-            "max.mustermann@examplecorp.com"
-        ],
-        "removed": []
-    }
+  "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19",
+  "applicationId": "9d311e9d-b8ff-491a-b558-cbe7293ee936",
+  "users": {
+    "added": ["max.mustermann@examplecorp.com"],
+    "removed": []
+  }
 }
 ```
 
@@ -186,8 +180,8 @@ Example of structured content mode.
 
 ```json
 {
-    "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19",
-    "applicationId": "9d311e9d-b8ff-491a-b558-cbe7293ee936",
+  "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19",
+  "applicationId": "9d311e9d-b8ff-491a-b558-cbe7293ee936"
 }
 ```
 
@@ -199,8 +193,8 @@ Fired for all events which affect the customer's view in the shopfloor editor in
 
 ```json
 {
-    "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19",
-    "tmid": "hg1234567"
+  "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19",
+  "tmid": "hg1234567"
 }
 ```
 
@@ -208,8 +202,8 @@ Fired for all events which affect the customer's view in the shopfloor editor in
 
 ```json
 {
-    "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19",
-    "tmid": "hg1234567"
+  "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19",
+  "tmid": "hg1234567"
 }
 ```
 
@@ -217,8 +211,8 @@ Fired for all events which affect the customer's view in the shopfloor editor in
 
 ```json
 {
-    "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19",
-    "tmid": "hg1234567"
+  "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19",
+  "tmid": "hg1234567"
 }
 ```
 
@@ -226,8 +220,8 @@ Fired for all events which affect the customer's view in the shopfloor editor in
 
 ```json
 {
-    "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19",
-    "tmid": "hg1234567"
+  "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19",
+  "tmid": "hg1234567"
 }
 ```
 
@@ -235,7 +229,7 @@ Fired for all events which affect the customer's view in the shopfloor editor in
 
 ```json
 {
-    "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19"
+  "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19"
 }
 ```
 
@@ -243,7 +237,7 @@ Fired for all events which affect the customer's view in the shopfloor editor in
 
 ```json
 {
-    "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19"
+  "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19"
 }
 ```
 
@@ -251,7 +245,7 @@ Fired for all events which affect the customer's view in the shopfloor editor in
 
 ```json
 {
-    "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19"
+  "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19"
 }
 ```
 
@@ -259,7 +253,7 @@ Fired for all events which affect the customer's view in the shopfloor editor in
 
 ```json
 {
-    "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19"
+  "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19"
 }
 ```
 
@@ -269,7 +263,7 @@ Fired for all events which affect the customer's view in the shopfloor editor in
 
 ```json
 {
-    "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19"
+  "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19"
 }
 ```
 
@@ -282,8 +276,8 @@ The application then may get the latest terms of use through the [Get Terms Of U
 
 ```json
 {
-    "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19",
-    "applicationId": "9d311e9d-b8ff-491a-b558-cbe7293ee936"
+  "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19",
+  "applicationId": "9d311e9d-b8ff-491a-b558-cbe7293ee936"
 }
 ```
 
@@ -308,9 +302,9 @@ Fired when something about the service partner relation of a subscription has be
 
 ```json
 {
-    "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19",
-    "customerSubscriptionId": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-    "servicePartnerSubscriptionId": "b2c3d4e5-f6a7-8901-bcde-f12345678901"
+  "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19",
+  "customerSubscriptionId": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+  "servicePartnerSubscriptionId": "b2c3d4e5-f6a7-8901-bcde-f12345678901"
 }
 ```
 
@@ -322,7 +316,7 @@ See [Customer Data](./customer-data).
 
 ```json
 {
-    "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19",
-    "applicationId": "9d311e9d-b8ff-491a-b558-cbe7293ee936"
+  "subscriptionId": "f6651146-2803-4ec0-8594-fd0fa8f0db19",
+  "applicationId": "9d311e9d-b8ff-491a-b558-cbe7293ee936"
 }
 ```

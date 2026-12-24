@@ -20,45 +20,22 @@ import TabItem from "@theme/TabItem";
 import Heading from "@theme/Heading";
 import Translate from "@docusaurus/Translate";
 
-<Heading
-  as={"h1"}
-  className={"openapi__heading"}
-  children={"Get Subscription Overview"}
->
-</Heading>
+<Heading as={"h1"} className={"openapi__heading"} children={"Get Subscription Overview"}></Heading>
 
 <MethodEndpoint
   method={"get"}
   path={"/api/subscriptionOverview"}
   context={"endpoint"}
->
-  
-</MethodEndpoint>
+></MethodEndpoint>
 
 Get an overview of all subscriptions that authorized the application
 
-<Heading
-  id={"request"}
-  as={"h2"}
-  className={"openapi-tabs__heading"}
->
+<Heading id={"request"} as={"h2"} className={"openapi-tabs__heading"}>
   <Translate id="theme.openapi.request.title">Request</Translate>
 </Heading>
 
-<ParamsDetails
-  {...require("./get-subscription-overview.ParamsDetails.json")}
->
-  
-</ParamsDetails>
+<ParamsDetails {...require("./get-subscription-overview.ParamsDetails.json")}></ParamsDetails>
 
-<RequestSchema
-  {...require("./get-subscription-overview.RequestSchema.json")}
->
-  
-</RequestSchema>
+<RequestSchema {...require("./get-subscription-overview.RequestSchema.json")}></RequestSchema>
 
-<StatusCodes
-  {...require("./get-subscription-overview.StatusCodes.json")}
->
-  
-</StatusCodes>
+<StatusCodes {...require("./get-subscription-overview.StatusCodes.json")}></StatusCodes>

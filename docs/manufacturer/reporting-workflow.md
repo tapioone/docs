@@ -79,7 +79,7 @@ An example `JSON` response will then look like this:
 
 ```json
 {
-  "ManufacturerMachineInformations" : [
+  "ManufacturerMachineInformations": [
     {
       "tmid": "testmachine12",
       "isCcInformationAvailable": true,
@@ -125,7 +125,7 @@ An example `JSON` request looks like this:
 
 ```json
 {
-  "tmids" : ["testmachine12", "testmachine13"]
+  "tmids": ["testmachine12", "testmachine13"]
 }
 ```
 
@@ -135,7 +135,7 @@ An example `JSON` response will then look like this:
 
 ```json
 {
-  "validMachineInformation" : [
+  "validMachineInformation": [
     {
       "tmid": "testmachine12",
       "isCcInformationAvailable": true,
@@ -156,10 +156,10 @@ An example `JSON` response will then look like this:
       ]
     }
   ],
-  "invalidMachineInformation" : [
+  "invalidMachineInformation": [
     {
-      "message" : "Machine is not found testmachine13",
-      "details" : []
+      "message": "Machine is not found testmachine13",
+      "details": []
     }
   ]
 }

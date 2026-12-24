@@ -50,7 +50,7 @@ By calling the route you can create a new customer in tapio ecosystem.
   "applicationSettings": {
     "timeZone": "Central America Standard Time" // Has to be timezone of windows standard (optional).
   },
-  "customerNumber" : "4711" // Customer number.
+  "customerNumber": "4711" // Customer number.
 }
 ```
 
@@ -119,19 +119,19 @@ An example JSON response will then look something like this:
 
 ```json
 {
-    "subscriptionId": "b11fb489-6814-43b4-9803-b152812f441d",
-    "countryId": "DE",
-    "internationalization": {
-        "locale": "de-DE",
-        "timeZone": "W. Europe Standard Time",
-        "currency": "EUR",
-        "systemOfUnits": "Metric",
-        "paperFormat": "A4"
-    },
-    "logo": {
-        "uri": "https://sacusprodwe01.blob.core.windows.net/customerlogos/b11fb489-6814-43b4-9803-b152812f441d%2F1ef6cb32-379e-442f-8dc4-874bcc6de967?sv=2020-04-08&st=2021-02-28T00%3A00%3A00Z&se=2021-04-03T00%3A00%3A00Z&sr=b&sp=r&sig=Xs%2Fx%2FmNLEvsSDpc2r6NN0HCxEDfLUTnA0RakbPlepH8%3D",
-        "thumbnail": "https://sacusprodwe01.blob.core.windows.net/customerlogos/b11fb489-6814-43b4-9803-b152812f441d%2F1ef6cb32-379e-442f-8dc4-874bcc6de967_thumbnail?sv=2020-04-08&st=2021-02-28T00%3A00%3A00Z&se=2021-04-03T00%3A00%3A00Z&sr=b&sp=r&sig=dBpjFoP1Kt%2F5PYBnOx%2Fok1VUD02h8yxdGa7a5tTvEKY%3D"
-    }
+  "subscriptionId": "b11fb489-6814-43b4-9803-b152812f441d",
+  "countryId": "DE",
+  "internationalization": {
+    "locale": "de-DE",
+    "timeZone": "W. Europe Standard Time",
+    "currency": "EUR",
+    "systemOfUnits": "Metric",
+    "paperFormat": "A4"
+  },
+  "logo": {
+    "uri": "https://sacusprodwe01.blob.core.windows.net/customerlogos/b11fb489-6814-43b4-9803-b152812f441d%2F1ef6cb32-379e-442f-8dc4-874bcc6de967?sv=2020-04-08&st=2021-02-28T00%3A00%3A00Z&se=2021-04-03T00%3A00%3A00Z&sr=b&sp=r&sig=Xs%2Fx%2FmNLEvsSDpc2r6NN0HCxEDfLUTnA0RakbPlepH8%3D",
+    "thumbnail": "https://sacusprodwe01.blob.core.windows.net/customerlogos/b11fb489-6814-43b4-9803-b152812f441d%2F1ef6cb32-379e-442f-8dc4-874bcc6de967_thumbnail?sv=2020-04-08&st=2021-02-28T00%3A00%3A00Z&se=2021-04-03T00%3A00%3A00Z&sr=b&sp=r&sig=dBpjFoP1Kt%2F5PYBnOx%2Fok1VUD02h8yxdGa7a5tTvEKY%3D"
+  }
 }
 ```
 
@@ -197,7 +197,7 @@ The machine will be created in tapio ecosystem and tapioMachineId will be genera
   "serialNumber": "1122334455667788", // Serial number of the machine
   "deviceType": "Machine", // Enum (default 'Machine'). 'Machine' - means classic machine. 'SmartDevice' - smart devices like Raspberry
   "deviceSubType": "sub type", // Device sub type, which can be provided as additional classification of the machine (optional).
-  "tmidPostfix":"1122334455667788", // The postfix which will be used to generate tapioMachineId(manufacturerId + tmidPostfix)
+  "tmidPostfix": "1122334455667788", // The postfix which will be used to generate tapioMachineId(manufacturerId + tmidPostfix)
   "isTapioReady": true // Flag to indicate if the manufacturer machine is tapio-ready. `true` by default.
 }
 ```
@@ -208,7 +208,7 @@ The machine will be created in tapio ecosystem and tapioMachineId will be genera
 
 ```json
 {
-  "tmid":"tdmtest1122334455667788"
+  "tmid": "tdmtest1122334455667788"
 }
 ```
 
@@ -301,10 +301,7 @@ For connected machines you have to check if the capabilities array contains `Mac
 
 ```json
 {
-  "capabilities": [
-    "MachineAssignable",
-    "LimitedMachineAssignable"
-  ]
+  "capabilities": ["MachineAssignable", "LimitedMachineAssignable"]
 }
 ```
 
@@ -370,7 +367,7 @@ To change the machines display name for the customer use
 {
   "displayName": "Test Machine", // Display name of the cloud connector
   "tmids": ["1122334455667788"], //  Serial number of the associated machines. Usually a cloud connector serves just a single machine.
-  "publicClientCertificate": "<your certificate here, which will expire in 50 years>", // Public key of the client certificate, which will be used to secure communication between cloud connector and cloud. In case that this property is not specified, the certificate will be generated automatically. The client certificate should expire in 50 years (optional).
+  "publicClientCertificate": "<your certificate here, which will expire in 50 years>" // Public key of the client certificate, which will be used to secure communication between cloud connector and cloud. In case that this property is not specified, the certificate will be generated automatically. The client certificate should expire in 50 years (optional).
 }
 ```
 
@@ -380,7 +377,7 @@ CloudConnectorId
 
 ```json
 {
-  "ccid":"Nob9tAIG6z6QnS4-GeF_KVPS3j-eGQnMKA9A8b4KA0Jvb5WtAlE6-T2eA2hk5MkEBj1_pB9GJANdCgO261bZZw"
+  "ccid": "Nob9tAIG6z6QnS4-GeF_KVPS3j-eGQnMKA9A8b4KA0Jvb5WtAlE6-T2eA2hk5MkEBj1_pB9GJANdCgO261bZZw"
 }
 ```
 
@@ -414,9 +411,7 @@ As a response to this query, you will retrieve cloud connector configuration fil
   "displayName": "CloudConnector",
   "manufacturerSubscriptionId": "cbadb5b3-2b4c-47ec-96de-b2a1126f186a",
   "createdDate": "2020-05-12T12:35:10.5247486+00:00",
-  "tmids": [
-    "tdmtest1122334455667788"
-  ] // The list of machines, which cloud connector serves
+  "tmids": ["tdmtest1122334455667788"] // The list of machines, which cloud connector serves
 }
 ```
 
@@ -461,7 +456,7 @@ Updates or creates metadata for a specific manufacturer machine and all applicat
 
 ```json
 {
-    // Display template
+  // Display template
 }
 ```
 
@@ -483,7 +478,7 @@ Updates or creates metadata for a specific manufacturer machine and specific app
 
 ```json
 {
-    // Display template
+  // Display template
 }
 ```
 
@@ -502,7 +497,7 @@ Retrieving metadata for a specific manufacturer machine and all applications:
 
 ```json
 {
-    // Display template
+  // Display template
 }
 ```
 
@@ -520,7 +515,7 @@ Retrieving metadata for a specific manufacturer machine and application:
 
 ```json
 {
-    // Display template
+  // Display template
 }
 ```
 
