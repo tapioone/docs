@@ -46,4 +46,3 @@ The `applicationId` parameter can be omitted if the caller is only associated wi
 | 200         | The request has succeeded (OK).                                                         |
 | 400         | Invalid request. Most likely if the `applicationId` was omitted but is actually needed. |
 | 401         | The client must authenticate itself to get the requested response (Unauthorized).       |
-

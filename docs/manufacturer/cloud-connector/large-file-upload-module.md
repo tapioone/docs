@@ -1,21 +1,22 @@
 # Large file upload module
 
 The large file upload module transfers files from a directory in the local filesystem to tapio. With this module you can upload any binary file. Data uploaded to tapio via this module will be transferred directly to the configured applications. The data is not persisted in our historic data store and therefore **cannot** be retrieved via the [Historic Data API](./../../machine-data/historical-data). The application will only retrieve the [`Generic data`](./../../machine-data/tapio-data-categories#generic-data) once.
+
 ## Large file upload module `FileCollectorConfig`
 
 ```xml
 <Module xsi:type="FileCollectorConfig">
     <Id>FileCollectorModule_1</Id>
-    <BaseDirectory>%TEMP%\tapio\CloudConnector\fileupload</BaseDirectory> 
+    <BaseDirectory>%TEMP%\tapio\CloudConnector\fileupload</BaseDirectory>
     <CheckIntervalInSec>60</CheckIntervalInSec>
     <Directories>
         <Directory>
-            <Name>Cnc-4711</Name> 
+            <Name>Cnc-4711</Name>
             <TapioMachineId>e04df252-f9cd-4f6e-853b-dfe2881bc231</TapioMachineId>
             <SourceKey>Spindle.Health</SourceKey>
             <Mode>UploadAllExceptLatest</Mode>
-            <MaxFileSizeForUploadInKb>25000</MaxFileSizeForUploadInKb> 
-            <MaxAgeOfFilesInHours>192</MaxAgeOfFilesInHours> 
+            <MaxFileSizeForUploadInKb>25000</MaxFileSizeForUploadInKb>
+            <MaxAgeOfFilesInHours>192</MaxAgeOfFilesInHours>
             <FilePattern>*.zip</FilePattern>
             <FileNameHandling>UniqueFilenameWithConfirmation</FileNameHandling>
         </Directory>
@@ -24,15 +25,15 @@ The large file upload module transfers files from a directory in the local files
             <TapioMachineId>e04df252-f9cd-4f6e-853b-dfe2881bc231</TapioMachineId>
             <SourceKey>Engine.Health</SourceKey>
             <Mode>FileMarkedAsReady</Mode>
-            <MaxFileSizeForUploadInKb>25000</MaxFileSizeForUploadInKb> 
+            <MaxFileSizeForUploadInKb>25000</MaxFileSizeForUploadInKb>
             <MaxAgeOfFilesInHours>192</MaxAgeOfFilesInHours>
         </Directory>
     </Directories>
     <Cleanup>
         <IntervalInSec>3600</IntervalInSec>
-        <DeleteAllUnknownFolders>true</DeleteAllUnknownFolders> 
-        <DeleteOldFiles>true</DeleteOldFiles> 
-        <MinFreeSpaceInGb>5</MinFreeSpaceInGb>  
+        <DeleteAllUnknownFolders>true</DeleteAllUnknownFolders>
+        <DeleteOldFiles>true</DeleteOldFiles>
+        <MinFreeSpaceInGb>5</MinFreeSpaceInGb>
     </Cleanup>
 
     <Destinations>
@@ -56,17 +57,17 @@ Inside the configuration there are the following options:
 
 `Directories` contains a list of defined directories that are monitored by the CloudConnector. If there is a file that matches the pattern, that file is uploaded.
 
-| Entry                       | Type    | Description                                                                                                                                                   |
-| --------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Name`                      | string  | The name of the directory.                                                                                                                                    |
-| `TapioMachineId`            | string  | The tapio machine id for this subscription group, all data received via this group will be tagged with the configured tapio machine id.                       |
-| `SourceKey`                 | string  | Key that is used to identify the data in tapio.                                                                                                               |
-| `Mode`                      | string  | Mode when the file will be uploaded. `UploadAllExceptLatest`, `FileMarkedAsReady`, default: `UploadAll`.                                                      |
-| `MaxFileSizeForUploadInKb`  | integer | Max. file size. If the file is larger it will be deleted (and upload fails).                                                                                  |
-| `MaxAgeOfFilesInHours`      | integer | Max. age of files before they get deleted, even if not uploaded.                                                                                              |
-| `FilePattern`               | string  | Opt.: Restrict to specific file pattern. Default value is `*.*`.                                                                                              |
-| `FileNameHandling`          | string  | `UniqueFilenameWithConfirmation`: Uses the original file name for upload and creates confirm or error files. CC creates a `filename.confirm` or `filename.error` file for success / failure. These files are also automatically deleted with the "max-age" parameter. Filenames must be unique. `GenerateUniqueFilename`: Generates a unique filename on upload. No confirm or error files are created. default: `UniqueFilenameWithConfirmation`                                                        |
-| `CompressFilesBeforeUpload` | boolean | If set to true the files will be zip compressed before they are uploaded. Default `false`.                                                                    |
+| Entry                       | Type    | Description                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| --------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Name`                      | string  | The name of the directory.                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `TapioMachineId`            | string  | The tapio machine id for this subscription group, all data received via this group will be tagged with the configured tapio machine id.                                                                                                                                                                                                                                                                                                           |
+| `SourceKey`                 | string  | Key that is used to identify the data in tapio.                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `Mode`                      | string  | Mode when the file will be uploaded. `UploadAllExceptLatest`, `FileMarkedAsReady`, default: `UploadAll`.                                                                                                                                                                                                                                                                                                                                          |
+| `MaxFileSizeForUploadInKb`  | integer | Max. file size. If the file is larger it will be deleted (and upload fails).                                                                                                                                                                                                                                                                                                                                                                      |
+| `MaxAgeOfFilesInHours`      | integer | Max. age of files before they get deleted, even if not uploaded.                                                                                                                                                                                                                                                                                                                                                                                  |
+| `FilePattern`               | string  | Opt.: Restrict to specific file pattern. Default value is `*.*`.                                                                                                                                                                                                                                                                                                                                                                                  |
+| `FileNameHandling`          | string  | `UniqueFilenameWithConfirmation`: Uses the original file name for upload and creates confirm or error files. CC creates a `filename.confirm` or `filename.error` file for success / failure. These files are also automatically deleted with the "max-age" parameter. Filenames must be unique. `GenerateUniqueFilename`: Generates a unique filename on upload. No confirm or error files are created. default: `UniqueFilenameWithConfirmation` |
+| `CompressFilesBeforeUpload` | boolean | If set to true the files will be zip compressed before they are uploaded. Default `false`.                                                                                                                                                                                                                                                                                                                                                        |
 
 ### `Mode`
 
@@ -93,9 +94,8 @@ This section is needed to define how the cleanup of the directory should be done
 
 ### `Destinations`
 
-| Entry         | Type   | Description                                                                                                           |
-| ------------- | ------ | --------------------------------------------------------------------------------------------------------------------- |
+| Entry         | Type   | Description                                                                                         |
+| ------------- | ------ | --------------------------------------------------------------------------------------------------- |
 | `Destination` | string | Module Id of a module which uploads the files. **This module must be of type `BatchUploadConfig`.** |
 
 > If the destination is not set correct the module can not upload the files to tapio.
-

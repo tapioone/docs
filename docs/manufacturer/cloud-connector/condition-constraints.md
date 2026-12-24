@@ -32,4 +32,3 @@ When a condition active/inactive message is received with non matching propertie
 ![Condition lifetime assumed end](../../../static/img/docs/opcua-condition-lifetime-3.png "Condition lifetime assumed end")
 
 When for condition no updates or refreshes are received the condition will be marked as inactive 10.5 minutes after the last matching message.
-

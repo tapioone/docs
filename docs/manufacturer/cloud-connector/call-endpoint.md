@@ -83,4 +83,3 @@ The endpoint does receive two additional HTTP headers from the tapio system:
 | ----------------- | --------------------------------------------- |
 | Tapio-Tmid        | The tapio machine id which calls the endpoint |
 | Tapio-Endpoint-Id | The endpoint which is used for this call      |
-

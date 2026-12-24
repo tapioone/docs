@@ -68,16 +68,16 @@ The following properties can be set via query parameter.
 | Property               | Description                                                                                                                                                                      | Default | Datatype |
 | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- | -------- |
 | includeLimitedMachines | If **false**, will only return machines with an existing manufacturer machine, if **true** the response will return limited machines that exist only in a customer subscription. | false   | bool     |
-| page                   | Number of the page  **Obsolete** use the offset parameter instead                                                                                                                | 0       | int      |
+| page                   | Number of the page **Obsolete** use the offset parameter instead                                                                                                                 | 0       | int      |
 | offset                 | Offset for paging                                                                                                                                                                | 0       | int      |
-| size                   | Number of items per page **Obsolete**  use the limit parameter instead                                                                                                           | 200     | int      |
+| size                   | Number of items per page **Obsolete** use the limit parameter instead                                                                                                            | 200     | int      |
 | limit                  | Number of items per request                                                                                                                                                      | 200     | int      |
 
 ### Response model
 
 An example `JSON` response will then look like this:
 
-``` json
+```json
 {
   "ManufacturerMachineInformations" : [
     {
@@ -114,16 +114,16 @@ The following properties can be set via query parameter.
 | Property               | Description                                                                                                                                                                      | Default | Datatype |
 | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- | -------- |
 | includeLimitedMachines | If **false**, will only return machines with an existing manufacturer machine, if **true** the response will return limited machines that exist only in a customer subscription. | false   | bool     |
-| page                   | Number of the page **Obsolete**  use the offset parameter instead                                                                                                                | 0       | int      |
+| page                   | Number of the page **Obsolete** use the offset parameter instead                                                                                                                 | 0       | int      |
 | offset                 | Offset for paging                                                                                                                                                                | 0       | int      |
-| size                   | Number of items per page **Obsolete**  use the limit parameter instead                                                                                                           | 200     | int      |
+| size                   | Number of items per page **Obsolete** use the limit parameter instead                                                                                                            | 200     | int      |
 | limit                  | Number of items per request                                                                                                                                                      | 200     | int      |
 
 **Request body**
 
 An example `JSON` request looks like this:
 
-``` json
+```json
 {
   "tmids" : ["testmachine12", "testmachine13"]
 }
@@ -133,7 +133,7 @@ An example `JSON` request looks like this:
 
 An example `JSON` response will then look like this:
 
-``` json
+```json
 {
   "validMachineInformation" : [
     {
@@ -169,10 +169,10 @@ An example `JSON` response will then look like this:
 
 The legacy POST response contains the following properties:
 
-| Property                   | Description                                                 | Datatype                                                            |
-| -------------------------- | ----------------------------------------------------------- | ------------------------------------------------------------------- |
-| validMachineInformation    | List of valid manufacturer machine information              | [ManufacturerMachineInformation](#manufacturermachineinformation)[] |
-| invalidMachineInformation  | Errors for requested machine IDs not found                  | [ErrorInformation](#errorinformation)[]                             |
+| Property                  | Description                                    | Datatype                                                            |
+| ------------------------- | ---------------------------------------------- | ------------------------------------------------------------------- |
+| validMachineInformation   | List of valid manufacturer machine information | [ManufacturerMachineInformation](#manufacturermachineinformation)[] |
+| invalidMachineInformation | Errors for requested machine IDs not found     | [ErrorInformation](#errorinformation)[]                             |
 
 #### ManufacturerMachineInformation
 

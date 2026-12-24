@@ -45,9 +45,9 @@ By calling the route you can create a new customer in tapio ecosystem.
   "companyZipCode": "72202",
   "companyCountry": "DE",
   "companyVat": "DE 318235124", // VAT number of the customer.
-  "localeId": "de-de",  
+  "localeId": "de-de",
   "telVoice": "0020 001221312312", // Telephone number has to start with 00xx.
-  "applicationSettings": {          
+  "applicationSettings": {
     "timeZone": "Central America Standard Time" // Has to be timezone of windows standard (optional).
   },
   "customerNumber" : "4711" // Customer number.
@@ -117,7 +117,7 @@ By calling the route you can create a new customer in tapio ecosystem.
 
 An example JSON response will then look something like this:
 
-``` json
+```json
 {
     "subscriptionId": "b11fb489-6814-43b4-9803-b152812f441d",
     "countryId": "DE",
@@ -287,7 +287,7 @@ To update machine, this route can be used. It uses JsonPatch approach, which all
 
 To check if you can assign a machine to an application. A distinction is made between limited and connected machines.
 
-For connected machines you have to check if the capabilities array contains  `MachineAssignable`. For limited machines you have to check if the array contains the capability `LimitedMachineAssignable`. 
+For connected machines you have to check if the capabilities array contains `MachineAssignable`. For limited machines you have to check if the array contains the capability `LimitedMachineAssignable`.
 
 > GET `https://api.tapio.one/management/manufacturer/applications/{applicationId}`
 
@@ -453,7 +453,7 @@ Updates or creates metadata for a specific manufacturer machine and all applicat
 | tapioMachineId | The id of machine in tapio ecosystem       | string   |
 | key            | The key of metadata e.g. "displaytemplate" | string   |
 
-| Header       | Description                                                 |
+| Header | Description |
 | ------------ | ----------------------------------------------------------- | ------ |
 | Content-Type | "application/json", other MIME types are not supported yet. | string |
 
@@ -475,7 +475,7 @@ Updates or creates metadata for a specific manufacturer machine and specific app
 | key            | The key of metadata e.g. "displaytemplate" | string   |
 | applicationId  | The id of the application                  | string   |
 
-| Header       | Description                                                 |
+| Header | Description |
 | ------------ | ----------------------------------------------------------- | ------ |
 | Content-Type | "application/json", other MIME types are not supported yet. | string |
 
@@ -572,4 +572,3 @@ Retrieving metadata keys for specific machine and application:
   ]
 }
 ```
-

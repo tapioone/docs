@@ -34,7 +34,7 @@ pi@raspberrypi:~ $ which dotnet
 /usr/bin/dotnet
 ```
 
-To check if you installed the correct runtime versions of  `.NET Core` and `ASP.NET Core` run `dotnet --info`:
+To check if you installed the correct runtime versions of `.NET Core` and `ASP.NET Core` run `dotnet --info`:
 
 ```shell
 pi@raspberrypi:~ $ dotnet --info

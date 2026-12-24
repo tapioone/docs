@@ -1,6 +1,6 @@
 # General licensing workflow
 
-This document describes:  
+This document describes:
 
 1. how licenses that are bound to a machine can be created,
 2. how to retrieve created licenses and
@@ -37,7 +37,7 @@ To create the license use the following route:
 
 ```json
 {
-  "data": {  
+  "data": {
     "name": "Example license",  // Name of your license (required).
     "issuedAt": "2020-04-03T00:00:00", // Time the license was issued (required).
     "machineCount": 1, // Number of machines, that can be assigned to this license (usually 1) (required).
@@ -156,20 +156,20 @@ To create a bundle for a customer you first have to retrieve a bundle definition
   "continuationToken": "",
   "data": [
     {
-      "id": "78ff519c-9c58-405c-a41e-6d8f5150f44e",   
-      "displayName": "Edgeband Management Set 'Classic'", 
+      "id": "78ff519c-9c58-405c-a41e-6d8f5150f44e",
+      "displayName": "Edgeband Management Set 'Classic'",
       "supportedPeriods": [
-          "R/P1Y" // Supported periods like R/P1Y (ISO 8601 repeating intervals) 
+          "R/P1Y" // Supported periods like R/P1Y (ISO 8601 repeating intervals)
           ],
-      "licenses": [ 
+      "licenses": [
         {
-          "applicationId": "60dfa00f-1245-425d-83cd-d20bd638c15b",  
-          "displayName": "materialAssist Boards Classic",           
-          "minimalCount": 1,                                        
-          "maximumCount": null                                      
+          "applicationId": "60dfa00f-1245-425d-83cd-d20bd638c15b",
+          "displayName": "materialAssist Boards Classic",
+          "minimalCount": 1,
+          "maximumCount": null
         },
         {
-          "applicationId": "4940f484-1c04-439e-a084-18358d540725", 
+          "applicationId": "4940f484-1c04-439e-a084-18358d540725",
           "displayName": "twinio",
           "minimalCount": 1,
           "maximumCount": null
@@ -218,7 +218,7 @@ To create a bundle you have to call the route with the following information. Af
 
 ```json
 {
-  "id": "c91d01ba-b4b8-4510-99d6-0c984f26420e" 
+  "id": "c91d01ba-b4b8-4510-99d6-0c984f26420e"
 }
 ```
 
@@ -258,7 +258,7 @@ You can call this route to query all your created bundles.
         ],
         "provisioningState": "Creating", // Provisioning state of the bundle (Creating, Updating, Succeeded, Failed, Deleting, Deleted)
         "bundleState": "Active", // State of the bundle (Active, Paused)
-        "comment": "string" 
+        "comment": "string"
     }
   ]
 }
@@ -297,7 +297,7 @@ After you created a bundle you can query the bundle and can check the state of t
   ],
   "provisioningState": "Creating", // Provisioning state of the bundle (Creating, Updating, Succeeded, Failed, Deleting, Deleted)
   "bundleState": "Active", // State of the bundle (Active, Paused)
-  "comment": "string" 
+  "comment": "string"
 }
 ```
 

@@ -14,13 +14,18 @@ If you are also an app developer, you are able to issue licenses for the applica
 
 ## General
 
-To be able to make requests to the manufacturer API, you first need to [register a tapio application](../general/register-tapio-application) for your manufacturer subscription. **You won't be able to manage machines**  which are not machines you created.  
+To be able to make requests to the manufacturer API, you first need to [register a tapio application](../general/register-tapio-application) for your manufacturer subscription.
+**You won't be able to manage machines** which are not machines you created.\
 **Authentication** for Management API is done via Azure AAD. See our [guide on authentication](../general/authentication#non-interactive-authentication) for more details.
 
 > Use `Content-Type: application/json;charset=UTF-8` in your request headers for all requests
+
 <!-- -->
+
 > To request a token, use the ResourceId `https://tapiousers.onmicrosoft.com/ManagementApiGateway` otherwise you'll get an unauthorized.
+
 <!-- -->
+
 > Use the `Authorization: Bearer ey...` header with your token for all requests.
 
 ## Overview
@@ -35,4 +40,3 @@ If you're a developer and want to issue licenses for your applications, see the
 [licensing workflow](./licensing-workflow)
 
 Finally, if you're an app developer and want to know if a certain machine is assigned to one of your applications, refer to [accessing assigned machines](./access-assigned-machines).
-

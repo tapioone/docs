@@ -41,12 +41,12 @@ Basic structure of request body is a `JSON` array of machine queries:
 
 Each machine query has the following properties:
 
-| Property | Description                                                                                                                  |
-| -------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| tmid     | string: The tapio machine id                                                                                                 |
-| ks       | array of strings: List of [item data](./tapio-data-categories#item-data)  keys to return, returns **ALL** item data when empty |
-| excond   | optional bool: return also [condition](./tapio-data-categories#condition) states in response                                   |
-| exitd    | optional bool: do not return any data item information in response, overrules `ks`                                           |
+| Property | Description                                                                                                                   |
+| -------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| tmid     | string: The tapio machine id                                                                                                  |
+| ks       | array of strings: List of [item data](./tapio-data-categories#item-data) keys to return, returns **ALL** item data when empty |
+| excond   | optional bool: return also [condition](./tapio-data-categories#condition) states in response                                  |
+| exitd    | optional bool: do not return any data item information in response, overrules `ks`                                            |
 
 Example request:
 
@@ -83,9 +83,9 @@ Basic structure of response body is a `JSON` array of machine queries:
 
 Each machine query has the following properties:
 
-| Property | Description                                                               |
-| -------- | ------------------------------------------------------------------------- |
-| tmid     | string: The tapio machine id                                              |
+| Property | Description                                                                 |
+| -------- | --------------------------------------------------------------------------- |
+| tmid     | string: The tapio machine id                                                |
 | itds     | array of [item date](./tapio-data-categories#item-data): List of item data. |
 | conds    | array of [condition](./tapio-data-categories#condition): List of condition. |
 
@@ -233,12 +233,12 @@ Basic structure of request body is a `JSON` array of machine queries:
 
 Each machine query has the following properties:
 
-| Property | Description                                                                                                                  |
-| -------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| tmid     | string: The tapio machine id                                                                                                 |
-| ks       | array of strings: List of [item data](./tapio-data-categories#item-data)  keys to return, returns **ALL** item data when empty |
-| excond   | optional bool: return also [condition](./tapio-data-categories#condition) states in response                                   |
-| exitd    | optional bool: do not return any data item information in response, overrules `ks`                                           |
+| Property | Description                                                                                                                   |
+| -------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| tmid     | string: The tapio machine id                                                                                                  |
+| ks       | array of strings: List of [item data](./tapio-data-categories#item-data) keys to return, returns **ALL** item data when empty |
+| excond   | optional bool: return also [condition](./tapio-data-categories#condition) states in response                                  |
+| exitd    | optional bool: do not return any data item information in response, overrules `ks`                                            |
 
 Example request:
 

@@ -23,4 +23,3 @@ For example execute the command in the correct directory "Activation.exe -Maximi
 You are also able to pass this parameters, when you use short cut. Just add it at the end of your Activator .exe path.
 
 ![Active](../../../../static/img/docs/activator-normal-size.zip.png)
-

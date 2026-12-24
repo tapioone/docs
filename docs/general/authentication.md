@@ -19,7 +19,7 @@ This table contains information which applies across all authorization types.
 ### Interactive Authentication
 
 When creating an application with user login, the user must authenticate against the tapio directory while in the context of your application.
-Most of the critical configuration is provided by your application during the *Login* redirect. For the user login, your application should redirect the user to a login page where they authenticate. After authentication, the user will be redirected back to your application, and the application will receive the authentication details in the redirect.
+Most of the critical configuration is provided by your application during the _Login_ redirect. For the user login, your application should redirect the user to a login page where they authenticate. After authentication, the user will be redirected back to your application, and the application will receive the authentication details in the redirect.
 
 A login url should look something like this:
 
@@ -33,20 +33,20 @@ GET https://login.mytapio.one/32896ed7-d559-401b-85cf-167143d61be0/TAPIO_SIGNIN_
 ```
 
 - **ClientId**: Your client id (guid)
-- **TAPIO_SIGNIN_POLICY_NAME**: The policy to use: *B2C_1A_Tapio_Signin* for signin.
-- **response_type**: Either*"code"*for*Authorization Code Grant*or*"id_token"* for *Implicit Grant*.
-- **Scope**: A list of resources separated with a space (" "). Must include *"openid"*.
+- **TAPIO_SIGNIN_POLICY_NAME**: The policy to use: _B2C_1A_Tapio_Signin_ for signin.
+- **response_type**: Either*"code"*for*Authorization Code Grant*or*"id_token"* for _Implicit Grant_.
+- **Scope**: A list of resources separated with a space (" "). Must include _"openid"_.
 - **redirect_uri**: A valid redirect URI of your application. This list is managed by tapio and can be updated upon request. We recommend keeping this list short.
-- **response_mode**: How your application would like to receive the authentication information in the redirect back to your application.*"query"*,*"fragment"*and*"form_post"* are valid values.
+- **response_mode**: How your application would like to receive the authentication information in the redirect back to your application._"query"_,_"fragment"*and*"form_post"_ are valid values.
 - **theme**: Optional. By default a light theme is used, if you set the `theme` query parameter to `dark` a dark theme is used.
 
 #### Authorization Code Grant
 
-This is the recommended flow for all web applications which have code executing on a server (e.g. ASP .NET, PHP). After the login redirect, the application receives a *code* which can be exchanged for an *Access Token* with a *POST* request.
+This is the recommended flow for all web applications which have code executing on a server (e.g. ASP .NET, PHP). After the login redirect, the application receives a _code_ which can be exchanged for an _Access Token_ with a _POST_ request.
 
 ##### Exchanging the code for an Access Token
 
-To exchange the *Authorization Code* for tokens, you have to perform this request:
+To exchange the _Authorization Code_ for tokens, you have to perform this request:
 
 ```bash
 
@@ -77,8 +77,9 @@ A successful response will look like this:
 
 ##### Refreshing an Access Token
 
-To refresh an *Access Token*, you can use the *Refresh Token* you received when exchanging the *Authorization Code*.
-> You will only receive a *Refresh Token* if your scope included *"offline_access*".
+To refresh an _Access Token_, you can use the _Refresh Token_ you received when exchanging the _Authorization Code_.
+
+> You will only receive a _Refresh Token_ if your scope included _"offline_access_".
 
 ```bash
 curl -X POST \
@@ -93,11 +94,11 @@ curl -X POST \
   -F 'client_secret=YOUR_CLIENT_SECRET'
 ```
 
-The response will include a new *Refresh Token* which can be used for further requests.
+The response will include a new _Refresh Token_ which can be used for further requests.
 
 #### Authorization Code Grant + PKCE
 
-Native apps (Xamarin, UWP, ...) and since MSAL 2.0 also Single Page Applications (React, Angular) should use the *Authorization Code* flow with *PKCE* extensions. The advantage of using this flow is that you have all the benefits of silent token renewal without needing to expose the *Client Secret* to your application or providing additional infrastructure for authentication. For React we created a sample application with a basic implementation of MSAL.JS with PKCE. You can try to login with your tapio Account on this website:
+Native apps (Xamarin, UWP, ...) and since MSAL 2.0 also Single Page Applications (React, Angular) should use the _Authorization Code_ flow with _PKCE_ extensions. The advantage of using this flow is that you have all the benefits of silent token renewal without needing to expose the _Client Secret_ to your application or providing additional infrastructure for authentication. For React we created a sample application with a basic implementation of MSAL.JS with PKCE. You can try to login with your tapio Account on this website:
 
 - [Sample](https://tapioone.github.io/samples/auth-react/)
 
@@ -112,13 +113,13 @@ Useful links:
 
 #### Implicit Grant
 
-The *Implicit Grant* uses the users session with the authentication server and hidden iFrames to acquire and renew tokens.
+The _Implicit Grant_ uses the users session with the authentication server and hidden iFrames to acquire and renew tokens.
 
-If you are creating a single page application (SPA), we currently recommend using the *Authorization Code Grant with PKCE*.
+If you are creating a single page application (SPA), we currently recommend using the _Authorization Code Grant with PKCE_.
 
 #### Edge cases to implement in your client application
 
-In general, AAD B2C will redirect the user back to your application if the authentication did not complete as expected. You will receive information about the error the same way you would receive the *Access Token*. If the user is not redirected back, there is usually a configuration error like an invalid redirect url.
+In general, AAD B2C will redirect the user back to your application if the authentication did not complete as expected. You will receive information about the error the same way you would receive the _Access Token_. If the user is not redirected back, there is usually a configuration error like an invalid redirect url.
 
 Your application code needs to handle these errors and react accordingly.
 
@@ -134,7 +135,7 @@ The suggested behavior in this case is to return the user to the home page of yo
 
 ##### Social login without proper registration
 
-To ensure a user really has consented to the tapio terms of use, the user must register through tapio. If a user selects *Extranet* and is not registered, they will be shown an error. The user will then be returned to your application as if they canceled the signin (see above). In rare situations, you might also get this error:
+To ensure a user really has consented to the tapio terms of use, the user must register through tapio. If a user selects _Extranet_ and is not registered, they will be shown an error. The user will then be returned to your application as if they canceled the signin (see above). In rare situations, you might also get this error:
 
 ```text
 Error while Login: server_error / AADB2C: 'B2C_1A_Tapio_Signin' policy in 'tapiousers.onmicrosoft.com'
@@ -147,14 +148,14 @@ You should handle this error like a canceled signin.
 
 #### Client Credentials Grant
 
-If your use case does not include a user context, you can use the *Client Credentials Grant*. A main use case for this would be services which are triggered by events and communicate without any user interaction.
-Be aware that this flow should only be used if you are in complete control over the client. It should not be used in native applications. Key parts of this flow are your *Client ID* and the *Client Secret*.
+If your use case does not include a user context, you can use the _Client Credentials Grant_. A main use case for this would be services which are triggered by events and communicate without any user interaction.
+Be aware that this flow should only be used if you are in complete control over the client. It should not be used in native applications. Key parts of this flow are your _Client ID_ and the _Client Secret_.
 
 You will need:
 
-- Your *Client ID*
-- Your *Client Secret*
-- The *Application URI* of the resource you want to call
+- Your _Client ID_
+- Your _Client Secret_
+- The _Application URI_ of the resource you want to call
 
 ##### Sample request (cURL)
 
@@ -221,7 +222,7 @@ var confidentialClientApplication = ConfidentialClientApplicationBuilder
     .WithAuthority(authority)
     .WithClientSecret(clientSecret)
     .Build();
-    
+
 var httpClient = new HttpClient
 {
     BaseAddress = targetUrl,

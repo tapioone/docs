@@ -111,7 +111,7 @@ The CommandMethodCall command type contains:
 
 > You cannot overwrite argument values that are predefined in the CloudConnector configuration. If there is no values predefined for an argument, you can pass the value of it within the actual command call.
 >
-> When you transfer a value in a command you must set the type of your command for example *"commandType" : "itemWrite"*
+> When you transfer a value in a command you must set the type of your command for example _"commandType" : "itemWrite"_
 
 #### Available command types
 
@@ -295,6 +295,7 @@ The table below describes the status codes which you can get by calling a comman
 
 You can override the default response timeout for scheduling jobs and the connection timeout for each command.  
 The timeouts can be set independently. If no timeouts are set, the default values are used.
+
 > Be aware, that the connection timeout needs to be smaller than the response timeout. Also both values need to be set in a timerange from 00:00:05 - 00:05:00
 
 #### Supported value types
@@ -677,4 +678,3 @@ The following sample shows a response containing detailed error information:
   }
 ]
 ```
-

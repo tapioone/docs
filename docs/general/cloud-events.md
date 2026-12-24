@@ -5,6 +5,7 @@
 For tapio, CloudEvents present the desired message format for decoupling systems and facilitate event driven architectures. They allow us to have common guidelines about how distributed messages should be formatted, so we can focus on the actual content of the message.
 
 Extracts from the [CloudEvents Primer](https://github.com/cloudevents/spec/blob/v1.0/primer.md):
+
 > CloudEvents are typically used in a distributed system to allow for services to be loosely coupled during development, deployed independently, and later can be connected to create new applications.
 >
 > The goal of the CloudEvents specification is to define interoperability of event systems that allow services to produce or consume events, where the producer and consumer can be developed and deployed independently.
@@ -23,7 +24,7 @@ We recommend you take a look at the specification first:
 # Why you may want to use CloudEvents
 
 The main purpose of CloudEvents is for applications to be able to show users the most up-to-date data available, without constantly needing to call tapio for data which did not change.
-As such, CloudEvents mainly enable a poke/pull style of architecture: We tell you that something has changed (*poke*), and you call our APIs to get the new data (*pull*). The most common use case is caching the user profile returned by GlobalDiscoveryService. When the customer assigns a new machine to your application, you get an event and know that there is updated data.
+As such, CloudEvents mainly enable a poke/pull style of architecture: We tell you that something has changed (_poke_), and you call our APIs to get the new data (_pull_). The most common use case is caching the user profile returned by GlobalDiscoveryService. When the customer assigns a new machine to your application, you get an event and know that there is updated data.
 With this style of architecture, we strive to tell you just enough about **what** changed, but not **how** it changed. You will always need to pull the new data. This way, you don't have to worry about preserving the order of events, since calling the API will always yield you the result you need.
 
 # How Your Application can Receive CloudEvents
@@ -114,7 +115,7 @@ await queueClient.CloseAsync();
 
 > ⚠
 >
-> You might receive CloudEvents that are not (yet) documented on this page. You can consider these *preview* events which are not supported for production use. Your application should not reject unknown events, they should be treated as successfully processed.
+> You might receive CloudEvents that are not (yet) documented on this page. You can consider these _preview_ events which are not supported for production use. Your application should not reject unknown events, they should be treated as successfully processed.
 >
 > You might see some additional properties in the payloads you receive. Any undocumented properties may change without prior notice and should be considered unsafe for production use.
 
@@ -299,11 +300,11 @@ Fired when something about the service partner relation of a subscription has be
 
 `one.tapio.selfservice.servicepartner.relation.changed`
 
-| Field | Description |
-|---|---|
-| `subscriptionId` | The subscription id of the actor who triggered the event — either the customer or the service partner, depending on who emitted the event. |
-| `customerSubscriptionId` | The customer subscription id. |
-| `servicePartnerSubscriptionId` | The service partner subscription id. |
+| Field                          | Description                                                                                                                                |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `subscriptionId`               | The subscription id of the actor who triggered the event — either the customer or the service partner, depending on who emitted the event. |
+| `customerSubscriptionId`       | The customer subscription id.                                                                                                              |
+| `servicePartnerSubscriptionId` | The service partner subscription id.                                                                                                       |
 
 ```json
 {

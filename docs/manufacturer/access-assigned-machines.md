@@ -8,15 +8,15 @@ As an application developer you can query whether a specific machine is assigned
 
 The following properties can be set via query parameter.
 
-| Property | Required | Description                                                           | Datatype |
-| -------- | ---------| --------------------------------------------------------------------- | -------- |
-| tmid     | yes      |  Tapio machine id to query                                            | string   |
+| Property | Required | Description               | Datatype |
+| -------- | -------- | ------------------------- | -------- |
+| tmid     | yes      | Tapio machine id to query | string   |
 
 ### Response model
 
 An example `JSON` response will then look like this:
 
-``` json
+```json
 {
   "totalCount": 2,
   "data": [
@@ -33,6 +33,7 @@ An example `JSON` response will then look like this:
   ]
 }
 ```
-The response contains the tapio machine id in question (`tmid`), as well as the `subscriptionId` of the subscription(s) in which the machine is onboarded. Most of the time, the response will only contain a single subscription. 
+
+The response contains the tapio machine id in question (`tmid`), as well as the `subscriptionId` of the subscription(s) in which the machine is onboarded. Most of the time, the response will only contain a single subscription.
 
 Additionally the `applicationId` is returned. This is automatically inferred from the access token you use. In certain licensing scenarios (e.g. Basic and Advanced licenses) multiple application ids can be returned. In this case it is the responsibility of your application to ensure that the desired license is contained in the response.

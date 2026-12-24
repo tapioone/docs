@@ -301,13 +301,13 @@ The message has the following content:
 }
 ```
 
-| Property    | Type   | Description                                                                                                                                                 |
-| ----------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| tmid        | string | The tapio machine id                                                                                                                                        |
-| downloadUri | string | An HTTPS URI to download the generic data file                                                                                                              |
-| expiry      | string | An ISO8601 string to specify the lifetime of the download link                                                                                              |
-| messageType | string | The type of the message. Available values `batch` or `generic`. |
-| sourceKey   | string | Key that is used to identify the data, which is defined in the [XML module configuration](./../manufacturer/cloud-connector/large-file-upload-module).       |
+| Property    | Type   | Description                                                                                                                                            |
+| ----------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| tmid        | string | The tapio machine id                                                                                                                                   |
+| downloadUri | string | An HTTPS URI to download the generic data file                                                                                                         |
+| expiry      | string | An ISO8601 string to specify the lifetime of the download link                                                                                         |
+| messageType | string | The type of the message. Available values `batch` or `generic`.                                                                                        |
+| sourceKey   | string | Key that is used to identify the data, which is defined in the [XML module configuration](./../manufacturer/cloud-connector/large-file-upload-module). |
 
 ## Last known state
 
@@ -453,4 +453,3 @@ An array of machine data values:
 ## Notes
 
 If you have further questions on data categories, don't hesitate to contact [developer@tapio.one](mailto:developer@tapio.one).
-
