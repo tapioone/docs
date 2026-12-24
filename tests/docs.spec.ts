@@ -1,18 +1,21 @@
 import { expect, test } from '@playwright/test';
 import { globSync, readFileSync } from 'node:fs';
 
+const operations = globSync('api/**/*.api.mdx', { cwd: 'docs' }).sort();
+if (operations.length === 0) {
+  throw new Error('No OpenAPI operations found in docs/api');
+}
+
 // SWA CLI routes direct /api/* requests to Azure Functions, even on a static site.
-test('every OpenAPI operation has a pre-rendered page', () => {
-  const operations = globSync('api/**/*.api.mdx', { cwd: 'docs' });
-  expect(operations.length).toBeGreaterThan(0);
-  for (const operation of operations) {
-    const route = operation.replace(/\.api\.mdx$/, '');
+operations.forEach(operation => {
+  const route = operation.replace(/\.api\.mdx$/, '');
+  test(`/${route} has a pre-rendered operation page`, () => {
     const html = readFileSync(`build/${route}/index.html`, 'utf8');
-    expect(html, route).toContain('>Responses<');
-  }
+    expect(html).toContain('>Responses<');
+  });
 });
 
-for (const { api, category, operation, endpoint } of [
+[
   {
     api: 'Global Discovery Service API',
     category: 'UserProfile',
@@ -25,7 +28,7 @@ for (const { api, category, operation, endpoint } of [
     operation: 'Gets Consent Subjects',
     endpoint: '/consentSubjects',
   },
-]) {
+].forEach(({ api, category, operation, endpoint }) => {
   test(`${api} links to an interactive operation`, async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('html')).toHaveAttribute('data-has-hydrated', 'true');
@@ -43,7 +46,7 @@ for (const { api, category, operation, endpoint } of [
     await unauthorized.click();
     await expect(unauthorized).toHaveAttribute('aria-selected', 'true');
   });
-}
+});
 
 test('search opens a generated API result', async ({ page }) => {
   await page.goto('/');
