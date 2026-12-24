@@ -3,4 +3,6 @@ allowBuilds:
   '@parcel/watcher': true
   '@swc/core': true
   core-js: true
+  # Local SWA emulation doesn't use the native deployment credential store.
+  keytar: false
   postman-code-generators: true

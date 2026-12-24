@@ -26,8 +26,7 @@ stages:
   - stage: build
     dependsOn: []
     jobs:
-      - job:
-        displayName: build
+      - job: build
         steps:
           - checkout: self
             clean: true
@@ -48,6 +47,34 @@ stages:
           - publish: ${{ variables.appDirectory }}/build
             artifact: ${{ variables.appArtifactName }}
             displayName: publish artifact ${{ variables.appArtifactName }}
+
+      - job: test
+        timeoutInMinutes: 3
+        steps:
+          - template: template.install-dependencies.yml
+
+          - pwsh: pnpm exec playwright install chromium --only-shell
+            displayName: Install Chromium headless shell
+
+          - pwsh: pnpm run build
+            displayName: pnpm run build
+            env:
+              DOCUSAURUS_NO_PERSISTENT_CACHE: 'true'
+
+          - pwsh: pnpm test --reporter=list,junit
+            displayName: Run Playwright against Azure Static Web Apps
+            env:
+              PLAYWRIGHT_JUNIT_OUTPUT_FILE: test-results/playwright.xml
+
+          - task: PublishTestResults@2
+            displayName: Publish Playwright test results
+            condition: succeededOrFailed()
+            inputs:
+              testResultsFormat: JUnit
+              testResultsFiles: test-results/playwright.xml
+              testRunTitle: Playwright
+              failTaskOnMissingResultsFile: true
+              failTaskOnFailureToPublishResults: true
 
   - stage: whitesource
     dependsOn: []
