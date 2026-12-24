@@ -1,0 +1,12 @@
+steps:
+  - template: BuildTemplates/steps/install-node-from-nvmrc.yml@deployment
+    parameters:
+      versionFilePath: $(System.DefaultWorkingDirectory)/.nvmrc
+
+  - template: BuildTemplates/steps/install-pnpm.yml@deployment
+    parameters:
+      workingDirectory: $(System.DefaultWorkingDirectory)
+      enableCache: false
+
+  - script: pnpm install --frozen-lockfile
+    displayName: pnpm install

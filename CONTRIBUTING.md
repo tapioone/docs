@@ -28,10 +28,9 @@ Scan through our [existing issues](https://github.com/tapioone/docs/issues) to f
 #### Make Changes
 
 1. Clone the repository with `git clone https://github.com/tapioone/docs.git` and run `cd docs`.
-2. Run `nvm install` to install and use the Node.js version in `.nvmrc`.
-3. Install all dependencies `npm install`.
-4. Start the development server `npm run start`.
-5. Make your changes.
+2. Follow the [local setup instructions](./README.md#run-locally) to install Node.js, enable pnpm, and install dependencies.
+3. Start the development server with `pnpm start`.
+4. Make your changes.
 
 #### Commit your update
 

@@ -22,27 +22,30 @@ Go to the project directory
 cd docs
 ```
 
-Install dependencies
+Install Node.js and enable the pinned pnpm version with Corepack
 
 ```bash
-npm install
+nvm install
+npm install --global corepack@latest
+corepack enable
+pnpm install
 ```
 
 Start the server
 
 ```bash
-npm run start
+pnpm start
 ```
 
 ## Contributing
 
-Run `npm run format` to format all Markdown and MDX files with Oxfmt, including regenerated OpenAPI pages.
-Run `npm run format:check` to check formatting without changing files.
-Run `npm run typecheck` to check the TypeScript configuration and sidebars before building.
+Run `pnpm run format` to format all Markdown and MDX files with Oxfmt, including regenerated OpenAPI pages.
+Run `pnpm run format:check` to check formatting without changing files.
+Run `pnpm run typecheck` to check the TypeScript configuration and sidebars before building.
 
 Contributions are always welcome!
 
-See [CONTRIBUTING.md](./.github/CONTRIBUTING.md) for ways to get started.
+See [CONTRIBUTING.md](./CONTRIBUTING.md) for ways to get started.
 
 Please adhere to our [code of conduct](./.github/CODE_OF_CONDUCT.md).
 
