@@ -2,9 +2,6 @@
   "name": "tapio-docs",
   "version": "0.0.0",
   "private": true,
-  "engines": {
-    "node": ">=20.0.0 <25.0.0"
-  },
   "scripts": {
     "docusaurus": "docusaurus",
     "start": "docusaurus start",
