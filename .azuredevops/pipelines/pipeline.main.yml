@@ -40,6 +40,12 @@ stages:
           - pwsh: pnpm run typecheck
             displayName: pnpm run typecheck
 
+          - task: Cache@2
+            displayName: Cache Docusaurus webpack builds
+            inputs:
+              key: '"docusaurus-webpack" | "$(Agent.OS)" | .nvmrc | pnpm-lock.yaml | docusaurus.config.ts'
+              path: $(System.DefaultWorkingDirectory)/node_modules/.cache/webpack
+
           - pwsh: pnpm run build
             displayName: pnpm run build
 
