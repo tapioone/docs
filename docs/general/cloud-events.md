@@ -310,7 +310,7 @@ Fired when something about the service partner relation of a subscription has be
 
 ## Data Deletion Required Event
 
-See [Customer Data](./customer-data).
+See [Customer Data](./customer-data.md).
 
 `one.tapio.selfservice.application.customerdatadeletionrequired`
 

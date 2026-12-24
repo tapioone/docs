@@ -393,7 +393,7 @@ CloudConnectorId
 
 ### Response Model Description
 
-As a response to this query, you will retrieve cloud connector configuration file. For more information please follow this [link](./cloud-connector/configuration).
+As a response to this query, you will retrieve cloud connector configuration file. For more information please follow this [link](./cloud-connector/configuration.md).
 
 ## Get CloudConnector by Id
 

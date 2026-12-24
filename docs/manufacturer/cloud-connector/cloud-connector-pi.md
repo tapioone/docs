@@ -59,7 +59,7 @@ To install additional .NET Core runtimes or SDKs:
 
 ## Install CloudConnector
 
-Follow the [installation guide for linux](./#installation-guide-for-linux).
+Follow the [installation guide for linux](./index.md#installation-guide-for-linux).
 
 ## Access CloudConnector UI
 

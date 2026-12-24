@@ -72,7 +72,7 @@ In this step we have to download the cloud connector configuration file in xml f
 
 ### Response Model Description
 
-As a response to this query, you will retrieve the cloud connector configuration file. For more information, see [documentation of cloud connector configuration](./cloud-connector/configuration).
+As a response to this query, you will retrieve the cloud connector configuration file. For more information, see [documentation of cloud connector configuration](./cloud-connector/configuration.md).
 
 ## Create Metadata for Application
 
@@ -103,7 +103,7 @@ If we want to create global metadata, we have to use this route:
 
 If we want to create metadata for a specific application, we have to use the route below.
 
-> Note that you need to know the application id, which is provided to you by tapio if you're an application developer. See also: [register a tapio application](../general/register-tapio-application)
+> Note that you need to know the application id, which is provided to you by tapio if you're an application developer. See also: [register a tapio application](../general/register-tapio-application.md)
 > POST `https://api.tapio.one/management/manufacturer/machines/{tapioMachineId}/metadata/{applicationId}/keys/{key}`
 
 | Property       | Description                                | Datatype |
@@ -149,7 +149,7 @@ Then we can onboard machine for a customer. To do that we have to use the route:
 
 200 - Ok. If machine is already onboarded.
 
-> If you're a manufacturer and your customers have already onboarded machines in tapio, you can infer the customer subscription ids using the [reporting route](./reporting-workflow)
+> If you're a manufacturer and your customers have already onboarded machines in tapio, you can infer the customer subscription ids using the [reporting route](./reporting-workflow.md)
 
 ## Rename a Machine on behalf of the customer
 
