@@ -13,6 +13,14 @@ const config: Config = {
   tagline: 'digital. wood. works.',
   url: 'https://developer.tapio.one',
   baseUrl: '/',
+  future: {
+    faster: {
+      rspackBundler: true,
+      rspackPersistentCache: true,
+      swcJsLoader: true,
+      swcJsMinimizer: true,
+    },
+  },
   onBrokenLinks: 'throw',
   markdown: {
     hooks: {

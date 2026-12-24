@@ -1,5 +1,6 @@
 saveExact: true
 allowBuilds:
   '@parcel/watcher': true
+  '@swc/core': true
   core-js: true
   postman-code-generators: true

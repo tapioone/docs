@@ -42,6 +42,8 @@ stages:
 
           - pwsh: pnpm run build
             displayName: pnpm run build
+            env:
+              DOCUSAURUS_NO_PERSISTENT_CACHE: 'true'
 
           - publish: ${{ variables.appDirectory }}/build
             artifact: ${{ variables.appArtifactName }}
