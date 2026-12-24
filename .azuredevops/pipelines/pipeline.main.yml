@@ -73,7 +73,7 @@ stages:
                 command: ci
                 workingDir: ${{ variables.appDirectory }}
 
-  - stage: deploy_preview
+  - stage: preview
     dependsOn: build
     condition: and(succeeded(), ne(variables['Build.Reason'], 'PullRequest'))
     variables:
@@ -92,8 +92,8 @@ stages:
                   parameters:
                     artifactName: ${{ variables.appArtifactName }}
 
-  - stage: deploy_prod
-    dependsOn: deploy_preview
+  - stage: prod
+    dependsOn: preview
     variables:
       - group: Docs-common
       - group: Docs-prod
