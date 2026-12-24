@@ -12,20 +12,20 @@
     "generate-openapi-docs": "docusaurus clean-api-docs all && docusaurus gen-api-docs all"
   },
   "dependencies": {
-    "@docusaurus/core": "^3.10.2",
-    "@docusaurus/preset-classic": "^3.10.2",
-    "@easyops-cn/docusaurus-search-local": "^0.55.3",
-    "@mdx-js/react": "^3.1.1",
-    "@svgr/webpack": "^8.1.0",
-    "clsx": "^2.1.1",
-    "docusaurus-plugin-openapi-docs": "^5.3.0",
-    "docusaurus-plugin-sass": "^0.2.7",
-    "docusaurus-theme-openapi-docs": "^5.3.0",
-    "file-loader": "^6.2.0",
-    "prism-react-renderer": "^2.4.1",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "url-loader": "^4.1.1"
+    "@docusaurus/core": "3.10.2",
+    "@docusaurus/preset-classic": "3.10.2",
+    "@easyops-cn/docusaurus-search-local": "0.55.3",
+    "@mdx-js/react": "3.1.1",
+    "@svgr/webpack": "8.1.0",
+    "clsx": "2.1.1",
+    "docusaurus-plugin-openapi-docs": "5.3.0",
+    "docusaurus-plugin-sass": "0.2.7",
+    "docusaurus-theme-openapi-docs": "5.3.0",
+    "file-loader": "6.2.0",
+    "prism-react-renderer": "2.4.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "url-loader": "4.1.1"
   },
   "browserslist": {
     "production": [
