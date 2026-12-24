@@ -4,7 +4,11 @@ As a manufacturer, you can query information about your manufactured machines, t
 
 ## Reporting with cursor pagination
 
-> POST `https://api.tapio.one/management/v2/manufacturer/machineinfo`
+:::info[Endpoint]
+
+POST `https://api.tapio.one/management/v2/manufacturer/machineinfo`
+
+:::
 
 This endpoint returns a page of machine information, ordered by tapio machine ID. It supports both querying all eligible machines and filtering by a list of IDs. A JSON request body is required; use `{}` to request the first page with the default settings.
 
@@ -59,7 +63,11 @@ An invalid machine ID format, cursor, or limit results in a `400 Bad Request`. A
 
 ## Reporting
 
-> GET `https://api.tapio.one/management/manufacturer/machineinfo`
+:::info[Endpoint]
+
+GET `https://api.tapio.one/management/manufacturer/machineinfo`
+
+:::
 
 This legacy endpoint is deprecated. Use [cursor pagination](#reporting-with-cursor-pagination) for new integrations.
 
@@ -105,7 +113,11 @@ An example `JSON` response will then look like this:
 
 ## Reporting defined list of Tapio machine Ids
 
-> POST `https://api.tapio.one/management/manufacturer/machineinfo`
+:::info[Endpoint]
+
+POST `https://api.tapio.one/management/manufacturer/machineinfo`
+
+:::
 
 This legacy endpoint is deprecated. Use [cursor pagination](#reporting-with-cursor-pagination) for new integrations.
 

@@ -2,7 +2,11 @@
 
 When your company has successfully registered as a tapio partner, someone in your organization will receive access to a tapio subscription. This subscription is the basis for the administration of applications, machines and users trough [my tapio](https://my.tapio.one). The administrator of your company's subscription can [invite you to the subscription](https://www.youtube.com/watch?v=GDBBNllL-Q8).
 
-> If you're not already a tapio partner, don't hesitate to get in touch with us via `partner@tapio.one`.
+:::tip
+
+If you're not already a tapio partner, don't hesitate to get in touch with us via `partner@tapio.one`.
+
+:::
 
 Since you're here to develop an application, we first need to ensure that your application appears in your subscription in [my tapio](https://my.tapio.one), so you can assign machines and users to it.
 

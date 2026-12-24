@@ -7,9 +7,14 @@ The tapio CloudConnector can be configured through a [.xml](https://www.w3.org/T
 1. Store all information in one xml file. (see example 1)
 2. Use a [Distributed Configuration](#distributed-configuration) where different sections are in different files. See example 2 with `ManufacturerConfig` and `CloudConnectorConfig` in different files.
 
-> If a section, e.g. `Modules` contains content in the `GlobalConfig` the tapio CloudConnector will take these information and will ignore the file behind the given file path. If you want to use the information from the file, you need to remove the content from the `GlobalConfig` file in the specific section like `Modules`.
+:::note
 
-> By default it's located at `C:\ProgramData\tapio\CloudConnector\` for Windows and `/opt/tapio/cloudconnector/config` for Linux.
+If a section such as `Modules` contains settings in `GlobalConfig`, the tapio CloudConnector uses those settings and ignores the file at the specified path.
+If you want to use the information from the file, you need to remove the content from the `GlobalConfig` file in the specific section like `Modules`.
+
+By default it's located at `C:\ProgramData\tapio\CloudConnector\` for Windows and `/opt/tapio/cloudconnector/config` for Linux.
+
+:::
 
 Example 1:
 
@@ -153,7 +158,11 @@ It is also possible to disable logging on the file system. You need to add the p
 | AiAndFile | Logs are stored in the application insights and file log on the device |
 | Ai        | Logs are stored in the application insights                            |
 
-> If no location is set in the configuration, the CloudConnector will use the `AiAndFile` location.
+:::note
+
+If no location is set in the configuration, the CloudConnector will use the `AiAndFile` location.
+
+:::
 
 ## Module Configuration
 
@@ -167,7 +176,11 @@ Some modules like the [file transfer](../../machine-data/file-transfer.md) or [c
 
 There are three different ways for authentication. Set the `xsi:type` property of the `Authentication` XML tag to either [AuthenticationUserName](#authentication-with-username-and-password), [AuthenticationCertificate](#authentication-with-certificates) or [AuthenticationNone](#no-authentication) and configure accordingly.
 
-> Currently used in `BackupModule`, `DataModule` and `FileTransferModule`.
+:::info
+
+Currently used in `BackupModule`, `DataModule` and `FileTransferModule`.
+
+:::
 
 ##### Authentication with username and password
 
@@ -220,7 +233,11 @@ Example:
 
 There are many ways to format a `NodeId`. We support the following notations:
 
-> Currently used in `DataModule` and `FileTransferModule`.
+:::info
+
+Currently used in `DataModule` and `FileTransferModule`.
+
+:::
 
 ##### Full notation
 

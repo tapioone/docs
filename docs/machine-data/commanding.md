@@ -4,11 +4,19 @@
 
 Commanding is about sending synchronous specific commands from an application to a tapio connected machine.
 
-> One example use case for commanding would be an operator, who starts the glue heating of a machine from home, in order to start working without any delay.
+:::info
+
+One example use case for commanding would be an operator, who starts the glue heating of a machine from home, in order to start working without any delay.
+
+:::
 
 Sending specific commands in an synchronous manner, allows to execute a command on one or even multiple machines. For more information about executing commands see [Execute a new command](#execute-a-new-command).
 
-> The commanding feature is only available from the version '6.0.19015.58385' or higher.
+:::note
+
+The commanding feature is only available from the version '6.0.19015.58385' or higher.
+
+:::
 
 ## Configuration
 
@@ -25,7 +33,12 @@ A tapio connected machine can only accept commands if the configuration of the C
             <RemoteLds />
 ```
 
-> If required fields are not set, no error occurs at CloudConnector startup. Instead, when you invoke this command, you receive an "Unsupported" response [Predefined command misconfigured](#predefined-command-misconfigured)
+:::warning
+
+If required fields are not set, no error occurs at CloudConnector startup.
+Instead, when you invoke this command, you receive an "Unsupported" response [Predefined command misconfigured](#predefined-command-misconfigured)
+
+:::
 
 Insert the `Commanding` section as shown in the following example:
 
@@ -109,9 +122,14 @@ The CommandMethodCall command type contains:
 - Name (string; the name of the argument)
 - Value (string; the value of the argument; this has also a attribute of "valueType" which matches the supported values types from the JSON interface (see above))
 
-> You cannot overwrite argument values that are predefined in the CloudConnector configuration. If there is no values predefined for an argument, you can pass the value of it within the actual command call.
->
-> When you transfer a value in a command you must set the type of your command for example _"commandType" : "itemWrite"_
+:::note
+
+You cannot overwrite argument values that are predefined in the CloudConnector configuration.
+If there is no values predefined for an argument, you can pass the value of it within the actual command call.
+
+When you transfer a value in a command you must set the type of your command for example _"commandType" : "itemWrite"_
+
+:::
 
 #### Available command types
 
@@ -146,10 +164,13 @@ The CommandItemRead command type contains:
 
 Example can be found in excerpt above.
 
-> The available commands (and the parameters required by each command) are depending on the
-> manufacturer and the type of the machine.
->
-> For more information on this matter, please contact the manufacturer of the machine.
+:::note
+
+The available commands (and the parameters required by each command) are depending on the manufacturer and the type of the machine.
+
+For more information on this matter, please contact the manufacturer of the machine.
+
+:::
 
 ## Execute command
 
@@ -157,17 +178,26 @@ Execute a command using the REST API requires you to execute:
 
 - A `POST` request to execute the command on the following end-point `https://core.tapio.one/api/commanding`.
 
-> A [JWT Bearer token](https://tools.ietf.org/html/rfc7519) is required as authentication header and the `MachineCommanding`-Capability should be set, see [Register tapio Application](../general/register-tapio-application.md) and [-authentication](../general/authentication.md) for details.
-> This function ensures that only one of the same command, e.g. EdgeHeating-On can be execute at the same time.
-> Use the ResourceId `https://tapiousers.onmicrosoft.com/CoreApi` for the token request otherwise you get an Unauthorized.
->
-> The execution time of a command cannot be longer than 5 minutes. After this time span, a "timeout" error will occur.
+:::note
+
+A [JWT Bearer token](https://tools.ietf.org/html/rfc7519) is required as authentication header and the `MachineCommanding`-Capability should be set, see [Register tapio Application](../general/register-tapio-application.md) and [-authentication](../general/authentication.md) for details.
+This function ensures that only one instance of a command, such as `EdgeHeating-On`, can run at a time.
+Use the ResourceId `https://tapiousers.onmicrosoft.com/CoreApi` for the token request otherwise you get an Unauthorized.
+
+The execution time of a command cannot be longer than 5 minutes.
+After this time span, a "timeout" error will occur.
+
+:::
 
 ### Execute a new command
 
 In the body of the `POST` request from above, the following `JSON` entity should be passed.
 
-> Use the ResourceId `https://tapiousers.onmicrosoft.com/CoreApi` for the token request otherwise you get an Unauthorized.
+:::note
+
+Use the ResourceId `https://tapiousers.onmicrosoft.com/CoreApi` for the token request otherwise you get an Unauthorized.
+
+:::
 
 ```json
 {
@@ -218,7 +248,11 @@ The response of a command execution, is a json array of command objects. You wil
 | statusDescription | string: additional status information when job handling fails |
 | commandResponse   | object: the command response when available                   |
 
-> Possible status values: `200`, `400`, `409`, `429`, `500` (**has no relation to HTTP Status Codes!**)
+:::note
+
+Possible status values: `200`, `400`, `409`, `429`, `500` (**has no relation to HTTP Status Codes!**)
+
+:::
 
 | IoT hub status code | Description                                                                                                                                                 |
 | ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -293,7 +327,12 @@ The table below describes the status codes which you can get by calling a comman
 You can override the default response timeout for scheduling jobs and the connection timeout for each command.  
 The timeouts can be set independently. If no timeouts are set, the default values are used.
 
-> Be aware, that the connection timeout needs to be smaller than the response timeout. Also both values need to be set in a timerange from 00:00:05 - 00:05:00
+:::warning
+
+Be aware, that the connection timeout needs to be smaller than the response timeout.
+Also both values need to be set in a timerange from 00:00:05 - 00:05:00
+
+:::
 
 #### Supported value types
 
@@ -326,7 +365,11 @@ Below is an example of a "write"-command, which changes the state of the edge he
 }
 ```
 
-> When the value to write is not pre-configured inside the config, it should be passed as an single value input parameter, see example (above).
+:::note
+
+When the value to write is not pre-configured inside the config, it should be passed as an single value input parameter, see example (above).
+
+:::
 
 The "inArguments" have the following format:
 
@@ -481,7 +524,11 @@ An example of a successful method command:
 ]
 ```
 
-> When you try to overwrite the first parameter (in this example "Parameter1") an error will occur, because it is not allowed to override parameter values, which have a predefined value in the CloudConnector configuration.
+:::warning
+
+When you try to overwrite the first parameter (in this example "Parameter1") an error will occur, because it is not allowed to override parameter values, which have a predefined value in the CloudConnector configuration.
+
+:::
 
 #### CloudConnector is busy
 

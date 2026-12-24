@@ -10,7 +10,11 @@
 pi@raspberrypi:~ $ sudo apt update && sudo apt upgrade -y
 ```
 
-> Tip: You can use `rsync` to copy files to your Pi for further installation steps!
+:::tip
+
+You can use `rsync` to copy files to your Pi for further installation steps!
+
+:::
 
 ```shell
 user@host: ~ $ rsync -v TapioCloudConnector.xml pi@host:/home/pi

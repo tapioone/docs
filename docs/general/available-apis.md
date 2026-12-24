@@ -6,7 +6,11 @@ sidebar_label: Available APIs
 
 This page contains an overview on all APIs that are currently available for third party developers, to integrate tapio ecosystem features within their applications.
 
-> Before using one of the APIs below, we highly recommend to read our [authentication guide](./authentication.md)
+:::tip
+
+Before using one of the APIs below, we highly recommend to read our [authentication guide](./authentication.md)
+
+:::
 
 ## Common URLs used to Authenticate
 

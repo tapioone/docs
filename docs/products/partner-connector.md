@@ -312,7 +312,12 @@ The only difference is that the "type" of the cloud event operation should be se
 | downloadLink       | URL to download the document.                                              |
 | localizeddocuments | Optional additional files, representing localized instances of a document. |
 
-> **Warning:** The `externalEntityId` is mandatory and should be unique within the scope of the service case. This ensures that each attachment can be uniquely identified and managed correctly.
+:::warning
+
+The `externalEntityId` is mandatory and should be unique within the scope of the service case.
+This ensures that each attachment can be uniquely identified and managed correctly.
+
+:::
 
 **Response**
 
@@ -388,7 +393,12 @@ The only difference is that the "type" of the cloud event operation should be se
 | externalEntityId   | Unique identifier for the comment in the partner system.     |
 | externalCustomerId | Unique identifier for the customer in the partner system.    |
 
-> **Warning:** The `externalEntityId` is mandatory and should be unique within the scope of the service case. This ensures that each comment can be uniquely identified and managed correctly.
+:::warning
+
+The `externalEntityId` is mandatory and should be unique within the scope of the service case.
+This ensures that each comment can be uniquely identified and managed correctly.
+
+:::
 
 **Response**
 

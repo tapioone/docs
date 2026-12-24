@@ -6,19 +6,33 @@ It can be used to get the current state of tapio machines.
 
 ## Query Machine State
 
-> To be able to make requests to the State API, you first need to [register a tapio application](../general/register-tapio-application.md) and assign machines to the application. **You won't receive data** for machines that are not assigned to your application.  
-> **Authentication** for State API is done via Azure AD B2C. See our [guide on authentication](../general/authentication.md#non-interactive-authentication) for more details.
+:::note
+
+To be able to make requests to the State API, you first need to [register a tapio application](../general/register-tapio-application.md) and assign machines to the application. **You won't receive data** for machines that are not assigned to your application.
+
+**Authentication** for State API is done via Azure AD B2C.
+See our [guide on authentication](../general/authentication.md#non-interactive-authentication) for more details.
+
+:::
 
 You can retrieve the latest state of a machine using the following request:
 
 `POST https://core.tapio.one/api/machines/state`
 
-> Use the ResourceId `https://tapiousers.onmicrosoft.com/CoreApi` for the token request otherwise you get an Unauthorized.
+:::note
+
+Use the ResourceId `https://tapiousers.onmicrosoft.com/CoreApi` for the token request otherwise you get an Unauthorized.
+
+:::
 
 You may wonder, why we are using an `HTTP POST` request to query data. We're using `HTTP POST` because, we're passing the actual query (containing machine id's etc.) in the request body. State API is even capable of processing multiple queries in one request.
 This means, our request body will contain an array of `JSON` object, each representing a query:
 
-> NOTE: Use `Content-Type: application/json;charset=UTF-8` in your request headers
+:::note
+
+Use `Content-Type: application/json;charset=UTF-8` in your request headers
+
+:::
 
 Basic structure of request body is a `JSON` array of machine queries:
 
