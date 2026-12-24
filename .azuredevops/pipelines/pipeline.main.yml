@@ -50,6 +50,13 @@ stages:
               workingDir: ${{ variables.appDirectory }}
 
           - task: Npm@1
+            displayName: "npm run typecheck"
+            inputs:
+              command: custom
+              customCommand: "run typecheck"
+              workingDir: ${{ variables.appDirectory }}
+
+          - task: Npm@1
             displayName: "npm run build"
             inputs:
               command: custom

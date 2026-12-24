@@ -1,5 +1,7 @@
 import type { Config } from '@docusaurus/types';
-import type { Options, ThemeConfig } from '@docusaurus/preset-classic';
+import type { Options as DocsOptions } from '@docusaurus/plugin-content-docs';
+import type { Options as ThemeOptions } from '@docusaurus/theme-classic';
+import type { UserThemeConfig } from '@docusaurus/theme-common';
 import { themes } from 'prism-react-renderer';
 
 const lightCodeTheme = themes.github;
@@ -117,7 +119,7 @@ const config: Config = {
       darkTheme: darkCodeTheme,
       additionalLanguages: ['csharp', 'xml-doc']
     },
-  } satisfies ThemeConfig,
+  } satisfies UserThemeConfig,
   presets: [
     [
       '@docusaurus/preset-classic',
@@ -132,7 +134,7 @@ const config: Config = {
         theme: {
           customCss: './src/css/custom.css',
         },
-      } satisfies Options,
+      } satisfies { docs: DocsOptions; theme: ThemeOptions },
     ],
   ],
   plugins: [

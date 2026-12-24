@@ -38,6 +38,7 @@ npm run start
 
 Run `npm run format` to format all Markdown and MDX files with Oxfmt, including regenerated OpenAPI pages.
 Run `npm run format:check` to check formatting without changing files.
+Run `npm run typecheck` to check the TypeScript configuration and sidebars before building.
 
 Contributions are always welcome!
 

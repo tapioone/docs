@@ -6,6 +6,7 @@
     "docusaurus": "docusaurus",
     "start": "docusaurus start",
     "build": "docusaurus build",
+    "typecheck": "tsc",
     "format": "oxfmt --write \"**/*.{md,mdx}\"",
     "format:check": "oxfmt --check \"**/*.{md,mdx}\"",
     "clear": "docusaurus clear",
@@ -32,12 +33,19 @@
   },
   "devDependencies": {
     "@docusaurus/core": "3.10.2",
+    "@docusaurus/plugin-content-docs": "3.10.2",
     "@docusaurus/preset-classic": "3.10.2",
+    "@docusaurus/theme-classic": "3.10.2",
+    "@docusaurus/theme-common": "3.10.2",
+    "@docusaurus/types": "3.10.2",
     "@easyops-cn/docusaurus-search-local": "0.55.3",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
     "docusaurus-plugin-openapi-docs": "5.3.0",
     "docusaurus-plugin-sass": "0.2.7",
     "docusaurus-theme-openapi-docs": "5.3.0",
     "oxfmt": "0.84.0",
-    "prism-react-renderer": "2.4.1"
+    "prism-react-renderer": "2.4.1",
+    "typescript": "7.1.2"
   }
 }
