@@ -34,13 +34,13 @@ stages:
 
           - template: template.install-dependencies.yml
 
-          - script: pnpm run format:check
+          - pwsh: pnpm run format:check
             displayName: pnpm run format:check
 
-          - script: pnpm run typecheck
+          - pwsh: pnpm run typecheck
             displayName: pnpm run typecheck
 
-          - script: pnpm run build
+          - pwsh: pnpm run build
             displayName: pnpm run build
 
           - publish: ${{ variables.appDirectory }}/build

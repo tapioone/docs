@@ -8,5 +8,5 @@ steps:
       workingDirectory: $(System.DefaultWorkingDirectory)
       enableCache: false
 
-  - script: pnpm install --frozen-lockfile
+  - pwsh: pnpm install --frozen-lockfile
     displayName: pnpm install
