@@ -1,15 +1,8 @@
-/**
- * Creating a sidebar enables you to:
- - create an ordered group of docs
- - render a sidebar for each doc of that group
- - provide next/previous navigation
+import type { SidebarsConfig } from '@docusaurus/plugin-content-docs';
+import applicationApi from './docs/api/application-api/sidebar';
+import gds from './docs/api/gds/sidebar';
 
- The sidebars can be generated from the filesystem, or explicitly defined here.
-
- Create as many sidebars as you want.
- */
-
-module.exports = {
+const sidebars: SidebarsConfig = {
   docs: [
     'index',
     {
@@ -95,7 +88,7 @@ module.exports = {
             title: "Global Discovery Service API",
             slug: "/api/gds",
           },
-          items: require("./docs/api/gds/sidebar.ts").default,
+          items: gds,
         },
         {
           type: "category",
@@ -105,7 +98,7 @@ module.exports = {
             title: "Application API",
             slug: "/api/application-api",
           },
-          items: require("./docs/api/application-api/sidebar.ts").default,
+          items: applicationApi,
         },
       ],
     },
@@ -134,3 +127,5 @@ module.exports = {
     },
   ]
 };
+
+export default sidebars;
